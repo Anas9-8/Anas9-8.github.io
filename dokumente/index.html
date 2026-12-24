@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sovereign Document Agent – Anas Haj Naeif</title>
+<meta name="description" content="Fragen an eigene Dokumente, beantwortet von einem Sprachmodell auf dem eigenen Rechner, mit Textstelle zum Nachprüfen.">
+<link rel="canonical" href="https://anas9-8.github.io/dokumente/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://anas9-8.github.io/dokumente/"><meta property="og:title" content="Sovereign Document Agent – Anas Haj Naeif">
+<meta property="og:description" content="Fragen an eigene Dokumente, beantwortet von einem Sprachmodell auf dem eigenen Rechner, mit Textstelle zum Nachprüfen."><meta property="og:image" content="https://anas9-8.github.io/dokumente/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="dokumente.css">
+</head>
+<body>
+<a class="skip" href="#demo">Demo</a>
+<header class="top"><div class="wrap"><a class="brand" href="../">Anas Haj Naeif</a><a href="#ablauf"><span class="de">Ablauf</span><span class="en">Flow</span></a><a href="#demo">Demo</a><button class="btn lang" id="lang" type="button">English</button></div></header>
+<div class="strip"></div>
+<main>
+<section class="intro"><div class="wrap">
+<h1><span class="de">Fragen an Dokumente, ohne sie in die Cloud zu geben</span><span class="en">Ask your documents without sending them to the cloud</span></h1>
+<p class="lead"><span class="de">Ein Sprachmodell auf dem eigenen Rechner beantwortet Fragen zu Rechnungen, Verträgen und Richtlinien. Zu jeder Antwort zeigt es die Textstellen, damit man sie prüfen kann.</span><span class="en">A language model on your own computer answers questions about invoices, contracts and policies. It shows the passages behind every answer, so you can check it.</span></p>
+</div></section>
+
+<section class="play" id="demo">
+<div class="stage" id="stage"><p class="stage-off"><span class="de">Dieses Gerät zeigt keine 3D-Grafik. Alle Funktionen der Seite gehen trotzdem.</span><span class="en">This device shows no 3D graphics. Everything on this page still works.</span></p><p class="stage-hint"><span class="de">Zum Drehen ziehen</span><span class="en">Drag to turn</span></p></div>
+<div class="panel"><div id="fehler" class="error" role="alert" hidden></div>
+<h2 class="ph"><span class="de">Frage auswählen</span><span class="en">Choose a question</span></h2>
+<p><span class="tag off"><span class="de">Aufgezeichnete Demo</span><span class="en">Recorded demo</span></span></p>
+<div id="questions"></div>
+</div>
+</section>
+
+<section class="alt" id="ablauf"><div class="wrap">
+<h2><span class="de">Vom Dokument zur Antwort</span><span class="en">From document to answer</span></h2>
+<ol class="steps">
+<li><button type="button" aria-pressed="true"><b><span class="de">Alles zeigen</span><span class="en">Show everything</span></b><span><span class="de">Die ganze Anlage auf einen Blick</span><span class="en">The whole machine at a glance</span></span></button></li>
+<li><button type="button" aria-pressed="false"><span class="kind"><span class="de">Eingabe</span><span class="en">Input</span></span><b><span class="de">Dokumente</span><span class="en">Documents</span></b><span><span class="de">PDF, Word, Text oder CSV</span><span class="en">PDF, Word, text or CSV</span></span></button></li>
+<li><button type="button" aria-pressed="false"><b><span class="de">Zerlegen</span><span class="en">Split</span></b><span><span class="de">Der Text wird in kurze Abschnitte geteilt.</span><span class="en">The text is cut into short passages.</span></span></button></li>
+<li><button type="button" aria-pressed="false"><b><span class="de">Suchen</span><span class="en">Find</span></b><span><span class="de">Ein Suchmodell wählt die drei Abschnitte, die am besten zur Frage passen.</span><span class="en">A search model picks the three passages that fit the question best.</span></span></button></li>
+<li><button type="button" aria-pressed="false"><b><span class="de">Antworten</span><span class="en">Answer</span></b><span><span class="de">Das Sprachmodell formuliert die Antwort nur aus diesen Abschnitten.</span><span class="en">The language model answers from these passages only.</span></span></button></li>
+<li><button type="button" aria-pressed="false"><span class="kind"><span class="de">Ausgabe</span><span class="en">Output</span></span><b><span class="de">Antwort mit Beleg</span><span class="en">Answer with evidence</span></b><span><span class="de">Datei und Textstelle stehen darunter.</span><span class="en">File and passage are shown below it.</span></span></button></li>
+</ol>
+<p class="note"><span class="de">Alle Dokumente sind erfunden. Die Anlage ist ein Modell zum Verstehen, die Antworten darin sind echt aufgezeichnet.</span><span class="en">All documents are invented. The machine is a model for understanding, the answers in it are real recordings.</span></p>
+</div></section>
+
+<section><div class="wrap">
+<div class="card" aria-live="polite"><div id="answer"></div></div>
+<p class="note" id="recorded"></p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<h2><span class="de">Wie oft stimmt die Antwort?</span><span class="en">How often is the answer right?</span></h2>
+<p id="score"></p><div class="card"><div id="table"></div></div>
+</div></section>
+
+<section><div class="wrap">
+<h2><span class="de">Was das Projekt nicht kann</span><span class="en">What this project does not do</span></h2>
+<ul><li><span class="de">Gemessen wurde nur an vier kurzen Beispiel-Dokumenten. Bei echten Akten kann es schlechter sein.</span><span class="en">It was only measured on four short sample documents. Real files may give worse results.</span></li>
+<li><span class="de">Eingescannte Seiten ohne Text kann es nicht lesen.</span><span class="en">It cannot read scanned pages without text.</span></li>
+<li><span class="de">Es gibt keine Anmeldung und keine Rechte je Person. Es ist für einen einzelnen Rechner gedacht.</span><span class="en">It has no login and no permissions per person. It is meant for a single computer.</span></li>
+<li><span class="de">Lokale Verarbeitung hilft beim Datenschutz, macht ein System aber nicht von allein DSGVO-konform.</span><span class="en">Local processing helps with data protection, but does not make a system GDPR-compliant by itself.</span></li>
+</ul>
+<p><span class="de">Mit Hilfe von KI-Werkzeugen gebaut.</span><span class="en">Built with the help of AI tools.</span> <a href="https://github.com/Anas9-8/sovereign-document-agent"><span class="de">Code auf GitHub</span><span class="en">Code on GitHub</span></a></p>
+</div></section>
+</main>
+<footer><div class="wrap"><a href="../"><span class="de">Zurück zur Übersicht</span><span class="en">Back to overview</span></a></div></footer>
+<script type="module" src="dokumente.js"></script>
+</body></html>

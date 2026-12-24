@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HealthAlliance – Anas Haj Naeif</title>
+<meta name="description" content="Ein echtes, schwaches Vorhersagemodell zum Ausprobieren: Wer kommt nach der Entlassung wieder ins Krankenhaus?">
+<link rel="canonical" href="https://anas9-8.github.io/healthalliance/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://anas9-8.github.io/healthalliance/"><meta property="og:title" content="HealthAlliance – Anas Haj Naeif">
+<meta property="og:description" content="Ein echtes, schwaches Vorhersagemodell zum Ausprobieren: Wer kommt nach der Entlassung wieder ins Krankenhaus?"><meta property="og:image" content="https://anas9-8.github.io/healthalliance/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="healthalliance.css">
+</head>
+<body>
+<a class="skip" href="#demo">Demo</a>
+<header class="top"><div class="wrap"><a class="brand" href="../">Anas Haj Naeif</a><a href="#ablauf"><span class="de">Ablauf</span><span class="en">Flow</span></a><a href="#demo">Demo</a><button class="btn lang" id="lang" type="button">English</button></div></header>
+<div class="strip"></div>
+<main>
+<section class="intro"><div class="wrap">
+<h1><span class="de">Ein Modell, das ehrlich zeigt, wie oft es falsch liegt</span><span class="en">A model that shows honestly how often it is wrong</span></h1>
+<p class="lead"><span class="de">HealthAlliance schätzt, ob jemand innerhalb von 30 Tagen nach der Entlassung wieder ins Krankenhaus kommt. Das Projekt zeigt den ganzen Weg von Rohdaten über Training bis zur geprüften Antwort.</span><span class="en">HealthAlliance estimates whether someone returns to hospital within 30 days of discharge. The project shows the whole path from raw data to training to a recorded answer.</span></p>
+</div></section>
+
+<section class="play" id="demo">
+<div class="stage" id="stage"><p class="stage-off"><span class="de">Dieses Gerät zeigt keine 3D-Grafik. Alle Funktionen der Seite gehen trotzdem.</span><span class="en">This device shows no 3D graphics. Everything on this page still works.</span></p><p class="stage-hint"><span class="de">Zum Drehen ziehen</span><span class="en">Drag to turn</span></p></div>
+<div class="panel"><div id="fehler" class="error" role="alert" hidden></div>
+<form id="form" novalidate>
+<h2 class="ph"><span class="de">Eine erfundene Person einschätzen</span><span class="en">Assess an invented person</span></h2>
+<div class="slide"><label for="age"><span class="de">Alter in Jahren</span><span class="en">Age in years</span></label><output for="age"></output><input type="range" id="age" min="5" max="95" value="65"></div>
+<div class="slide"><label for="stays"><span class="de">Krankenhausaufenthalte im letzten Jahr</span><span class="en">Hospital stays in the past year</span></label><output for="stays"></output><input type="range" id="stays" min="0" max="10" value="1"></div>
+<div class="slide"><label for="diag"><span class="de">Anzahl der Diagnosen</span><span class="en">Number of diagnoses</span></label><output for="diag"></output><input type="range" id="diag" min="1" max="16" value="7"></div>
+<div class="slide"><label for="med"><span class="de">Anzahl der Medikamente</span><span class="en">Number of medications</span></label><output for="med"></output><input type="range" id="med" min="1" max="60" value="15"></div>
+<fieldset><legend class="label"><span class="de">Geschlecht im Datensatz</span><span class="en">Sex in the dataset</span></legend><label><input type="radio" name="sex" value="0" checked><span class="de">weiblich</span><span class="en">female</span></label><label><input type="radio" name="sex" value="1"><span class="de">männlich</span><span class="en">male</span></label></fieldset>
+<div class="row"><button class="btn" type="button" id="low"><span class="de">Wenige Aufenthalte</span><span class="en">Few stays</span></button><button class="btn" type="button" id="high"><span class="de">Viele Aufenthalte</span><span class="en">Many stays</span></button></div>
+</form>
+<div id="answer" aria-live="polite"><p class="empty"><span class="de">Modell wird geladen …</span><span class="en">Loading model …</span></p></div>
+</div>
+</section>
+
+<section class="alt" id="ablauf"><div class="wrap">
+<h2><span class="de">Von Rohdaten zur Vorhersage</span><span class="en">From raw data to prediction</span></h2>
+<ol class="steps">
+<li><button type="button" aria-pressed="true"><b><span class="de">Alles zeigen</span><span class="en">Show everything</span></b><span><span class="de">Die ganze Anlage auf einen Blick</span><span class="en">The whole machine at a glance</span></span></button></li>
+<li><button type="button" aria-pressed="false"><span class="kind"><span class="de">Eingabe</span><span class="en">Input</span></span><b><span class="de">101.763 Aufenthalte</span><span class="en">101,763 stays</span></b><span><span class="de">Öffentlicher Diabetes-Datensatz (UCI)</span><span class="en">Public diabetes dataset (UCI)</span></span></button></li>
+<li><button type="button" aria-pressed="false"><b><span class="de">Aufbereiten</span><span class="en">Prepare</span></b><span><span class="de">DVC führt die Schritte immer gleich aus. Fünf Merkmale bleiben übrig.</span><span class="en">DVC repeats the steps identically. Five features remain.</span></span></button></li>
+<li><button type="button" aria-pressed="false"><b><span class="de">Trainieren</span><span class="en">Train</span></b><span><span class="de">100 Entscheidungsbäume. MLflow speichert jede Version mit ihren Messwerten.</span><span class="en">100 decision trees. MLflow stores every version with its scores.</span></span></button></li>
+<li><button type="button" aria-pressed="false"><b><span class="de">Bereitstellen</span><span class="en">Serve</span></b><span><span class="de">Eine FastAPI-Schnittstelle rechnet und schreibt jede Antwort in die Datenbank.</span><span class="en">A FastAPI service calculates and writes every answer to the database.</span></span></button></li>
+<li><button type="button" aria-pressed="false"><span class="kind"><span class="de">Ausgabe</span><span class="en">Output</span></span><b><span class="de">Wert und Stufe</span><span class="en">Score and level</span></b><span><span class="de">Niedrig, mittel oder hoch, mit Modellversion</span><span class="en">Low, medium or high, with the model version</span></span></button></li>
+</ol>
+<p class="note"><span class="de">Nur zum Lernen, nicht für Patienten. Das Modell ist zu ungenau für die Medizin. Es wurde mit einem öffentlichen, anonymisierten US-Datensatz von 1999 bis 2008 trainiert.</span><span class="en">For learning only, not for patients. The model is too inaccurate for medicine. It was trained on a public, anonymised US dataset from 1999 to 2008.</span></p>
+</div></section>
+
+<section><div class="wrap">
+<h2><span class="de">Was, wenn es mehr Aufenthalte wären?</span><span class="en">What if there were more stays?</span></h2>
+<p><span class="de">Wert des Modells für dieselbe Person mit 0 bis 10 Aufenthalten im letzten Jahr.</span><span class="en">Model score for the same person with 0 to 10 stays in the past year.</span></p>
+<div class="card"><div id="whatif"></div></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<h2><span class="de">Wie gut ist das Modell wirklich?</span><span class="en">How good is the model really?</span></h2>
+<p><span class="de">Geprüft an 20.353 Aufenthalten, die das Modell beim Training nicht gesehen hat. Als Warnung zählt ein Wert ab 0,50.</span><span class="en">Tested on 20,353 stays the model never saw in training. A score of 0.50 or more counts as a warning.</span></p>
+<div class="truth"><div class="card"><h3><span class="de">Von 100 Warnungen sind richtig:</span><span class="en">Out of 100 warnings, correct:</span></h3><div class="dots" id="d1"></div><p id="t1"></p></div>
+<div class="card"><h3><span class="de">Von 100 echten Fällen erkannt:</span><span class="en">Out of 100 real cases, found:</span></h3><div class="dots" id="d2"></div><p id="t2"></p></div></div>
+<p><span class="de">Der übliche Gesamtwert ROC-AUC ist 0,63. Zufall wäre 0,50, perfekt wäre 1,00. Die Stärke des Projekts ist deshalb der saubere Weg und die Nachvollziehbarkeit, nicht die Vorhersage.</span><span class="en">The usual overall score, ROC-AUC, is 0.63. Chance would be 0.50, perfect would be 1.00. The strength of this project is therefore the clean process and traceability, not the prediction.</span></p>
+</div></section>
+
+<section><div class="wrap">
+<h2><span class="de">Was das Projekt nicht kann</span><span class="en">What this project does not do</span></h2>
+<ul><li><span class="de">Es läuft in keinem Krankenhaus und ist mit keiner Klinik verbunden.</span><span class="en">It runs in no hospital and is not connected to any clinic.</span></li>
+<li><span class="de">Der Wert ist keine echte Wahrscheinlichkeit, sondern nur zum Vergleichen gedacht.</span><span class="en">The score is not a real probability, it only helps to compare.</span></li>
+<li><span class="de">Es ist kein geprüftes Datenschutz- oder Medizinprodukt.</span><span class="en">It is not an audited data protection or medical product.</span></li>
+<li><span class="de">Kubernetes wurde nur in einem kurzlebigen Test-Cluster erprobt, Terraform nie ausgeführt.</span><span class="en">Kubernetes was only tried in a short-lived test cluster, Terraform was never applied.</span></li>
+</ul>
+<p><span class="de">Mit Hilfe von KI-Werkzeugen gebaut.</span><span class="en">Built with the help of AI tools.</span> <a href="https://github.com/Anas9-8/HealthAlliance-DataSpace-MLOps"><span class="de">Code auf GitHub</span><span class="en">Code on GitHub</span></a></p>
+</div></section>
+</main>
+<footer><div class="wrap"><a href="../"><span class="de">Zurück zur Übersicht</span><span class="en">Back to overview</span></a></div></footer>
+<script type="module" src="healthalliance.js"></script>
+</body></html>

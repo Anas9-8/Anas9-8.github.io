@@ -1,0 +1,5 @@
+.ph{font-size:1.15rem;margin-bottom:.6rem}
+#questions{display:grid;gap:.35rem}#questions button{text-align:left;min-height:2.75rem;padding:.5rem .8rem;border:1px solid transparent;border-radius:6px;background:var(--panel);cursor:pointer;line-height:1.35}
+#questions button:hover{border-color:var(--main)}#questions button[aria-pressed=true]{background:var(--main);color:#fff;font-weight:600}
+.say{font-size:1.25rem;font-weight:600;line-height:1.4;margin:.6rem 0 1rem}
+.excerpt{border-top:1px solid var(--line);padding:.8rem 0}.excerpt pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.92rem;color:var(--muted);margin:.3rem 0 0;max-height:11rem;overflow:auto}

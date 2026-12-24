@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>biosamples-mcp – Anas Haj Naeif</title>
+<meta name="description" content="Aus einem Satz werden geordnete Probendaten: Beschreibung verstehen, fehlende Angaben nachfragen, Datenbank durchsuchen.">
+<link rel="canonical" href="https://anas9-8.github.io/biosamples/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://anas9-8.github.io/biosamples/"><meta property="og:title" content="biosamples-mcp – Anas Haj Naeif">
+<meta property="og:description" content="Aus einem Satz werden geordnete Probendaten: Beschreibung verstehen, fehlende Angaben nachfragen, Datenbank durchsuchen."><meta property="og:image" content="https://anas9-8.github.io/biosamples/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="biosamples.css">
+</head>
+<body>
+<a class="skip" href="#demo">Demo</a>
+<header class="top"><div class="wrap"><a class="brand" href="../">Anas Haj Naeif</a><a href="#ablauf"><span class="de">Ablauf</span><span class="en">Flow</span></a><a href="#demo">Demo</a><button class="btn lang" id="lang" type="button">English</button></div></header>
+<div class="strip"></div>
+<main>
+<section class="intro"><div class="wrap">
+<h1><span class="de">Aus einem Satz werden saubere Probendaten</span><span class="en">One sentence becomes clean sample data</span></h1>
+<p class="lead"><span class="de">biosamples-mcp verbindet KI-Assistenten mit BioSamples, der öffentlichen Probendatenbank des EMBL-EBI. Es erkennt Organismus, Gewebe und Krankheit und fragt nach, wenn etwas fehlt.</span><span class="en">biosamples-mcp connects AI assistants to BioSamples, the public sample database of EMBL-EBI. It recognises organism, tissue and disease, and asks when something is missing.</span></p>
+</div></section>
+
+<section class="play" id="demo">
+<div class="stage" id="stage"><p class="stage-off"><span class="de">Dieses Gerät zeigt keine 3D-Grafik. Alle Funktionen der Seite gehen trotzdem.</span><span class="en">This device shows no 3D graphics. Everything on this page still works.</span></p><p class="stage-hint"><span class="de">Zum Drehen ziehen</span><span class="en">Drag to turn</span></p></div>
+<div class="panel"><div id="fehler" class="error" role="alert" hidden></div>
+<label for="text"><span class="de">Probe auf Englisch beschreiben</span><span class="en">Describe a sample in English</span></label><textarea id="text" rows="3" maxlength="500" lang="en">Human liver biopsy from a patient with cirrhosis in Berlin</textarea>
+<div class="row" id="examples" role="group" aria-label="Beispiele / Examples"></div>
+<div id="questions"></div>
+<div id="status" aria-live="polite"></div>
+<button class="btn primary" id="los" type="button"><span class="de">Röhrchen beschriften</span><span class="en">Label the tube</span></button>
+</div>
+</section>
+
+<section class="alt" id="ablauf"><div class="wrap">
+<h2><span class="de">Vom Satz zum Datensatz</span><span class="en">From sentence to record</span></h2>
+<ol class="steps">
+<li><button type="button" aria-pressed="true"><b><span class="de">Alles zeigen</span><span class="en">Show everything</span></b><span><span class="de">Die ganze Anlage auf einen Blick</span><span class="en">The whole machine at a glance</span></span></button></li>
+<li><button type="button" aria-pressed="false"><span class="kind"><span class="de">Eingabe</span><span class="en">Input</span></span><b><span class="de">Ein Satz</span><span class="en">A sentence</span></b><span><span class="de">zum Beispiel aus dem Laborbuch</span><span class="en">for example from a lab notebook</span></span></button></li>
+<li><button type="button" aria-pressed="false"><b><span class="de">Erkennen</span><span class="en">Recognise</span></b><span><span class="de">Wortlisten finden Organismus, Gewebe, Krankheit, Jahr und Land.</span><span class="en">Word lists find organism, tissue, disease, year and country.</span></span></button></li>
+<li><button type="button" aria-pressed="false"><b><span class="de">Prüfen</span><span class="en">Check</span></b><span><span class="de">Eine Checkliste zeigt, welche Pflichtangaben fehlen.</span><span class="en">A checklist shows which required details are missing.</span></span></button></li>
+<li><button type="button" aria-pressed="false"><b><span class="de">Nachfragen</span><span class="en">Ask</span></b><span><span class="de">Fehlendes wird erfragt und nie erfunden.</span><span class="en">Missing details are asked for and never made up.</span></span></button></li>
+<li><button type="button" aria-pressed="false"><span class="kind"><span class="de">Ausgabe</span><span class="en">Output</span></span><b><span class="de">Suche oder Vorschau</span><span class="en">Search or preview</span></b><span><span class="de">Treffer aus BioSamples oder ein Datensatz, den ein Mensch bestätigt</span><span class="en">Matches from BioSamples or a record that a person confirms</span></span></button></li>
+</ol>
+<p class="note"><span class="de">Die Erkennung läuft in Ihrem Browser und versteht nur Englisch. Diese Seite sendet nichts an die Datenbank. Kein Projekt des EMBL-EBI.</span><span class="en">Recognition runs in your browser and only understands English. This page sends nothing to the database. Not a project of EMBL-EBI.</span></p>
+</div></section>
+
+<section><div class="wrap">
+<h2><span class="de">Der erkannte Datensatz</span><span class="en">The recognised record</span></h2>
+<div class="card"><div id="record"></div></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<h2><span class="de">In der Datenbank suchen</span><span class="en">Search the database</span></h2>
+<p><span class="tag off"><span class="de">Aufgezeichnete Demo</span><span class="en">Recorded demo</span></span> <span id="recorded"></span></p>
+<div class="row" id="searches" role="group" aria-label="Suche / Search"></div>
+<div class="card results"><div id="results"></div></div>
+</div></section>
+
+<section><div class="wrap">
+<h2><span class="de">Was das Projekt nicht kann</span><span class="en">What this project does not do</span></h2>
+<ul><li><span class="de">Es kennt nur die Wörter auf seinen Listen: drei Organismen, zwölf Gewebe, elf Krankheiten.</span><span class="en">It only knows the words on its lists: three organisms, twelve tissues, eleven diseases.</span></li>
+<li><span class="de">Land und Jahr werden erkannt, aber bei der Suche nicht als Filter benutzt.</span><span class="en">Country and year are recognised but not used as search filters.</span></li>
+<li><span class="de">Das Einreichen ist abgeschaltet, bis ein Mensch es für echte Proben einschaltet.</span><span class="en">Submitting is switched off until a person enables it for real samples.</span></li>
+</ul>
+<p><span class="de">Mit Hilfe von KI-Werkzeugen gebaut.</span><span class="en">Built with the help of AI tools.</span> <a href="https://github.com/Anas9-8/biosamples-mcp"><span class="de">Code auf GitHub</span><span class="en">Code on GitHub</span></a></p>
+</div></section>
+</main>
+<footer><div class="wrap"><a href="../"><span class="de">Zurück zur Übersicht</span><span class="en">Back to overview</span></a></div></footer>
+<script type="module" src="biosamples.js"></script>
+</body></html>
