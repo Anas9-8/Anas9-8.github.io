@@ -5,7 +5,7 @@ const { chromium } = createRequire(process.env.PW_DIR ? `${process.env.PW_DIR}/`
 const base = process.argv[2] ?? 'http://localhost:4173';
 const only = process.argv[3] ?? '';      // run only checks whose name contains this text
 const shots = process.env.SHOTS; if (shots) mkdirSync(shots, { recursive: true });
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', ...(process.env.CHROMIUM_ARGS?.split('|') ?? [])] });
 let failed = 0;
 
 async function check(name, path, fn, options = {}) {
