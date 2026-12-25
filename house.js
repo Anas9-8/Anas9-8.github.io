@@ -19,7 +19,7 @@ const END = '\n#include <colorspace_fragment>\n}';
 /** projects: [{ dir, sign: [de, en], words() }] in the order of the rooms. */
 export async function createHouse(lab, projects) {
   const { T, info } = lab, m = createMotion(lab), sizes = await fetch(new URL('rooms.json', BASE)).then((r) => r.json()), loader = new T.TextureLoader(), small = matchMedia('(max-width: 900px), (pointer: coarse)').matches ? '_small' : '';
-  const picture = async (name) => { const map = await loader.loadAsync(new URL(`${name}${small}.webp`, BASE).href); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 8; return map; };
+  const picture = async (name) => { const map = await lab.picture(new URL(`${name}${small}.webp`, BASE).href); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 8; return map; };
   const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const map = new T.CanvasTexture(c); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 16; return [c, map]; };
   const flat = (w, h, material) => new T.Mesh(new T.PlaneGeometry(w, h), material);
 

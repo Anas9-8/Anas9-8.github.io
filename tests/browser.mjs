@@ -54,6 +54,16 @@ const room = (stops, steps = false) => [
     equal(await p.isDisabled('#next'), true, 'next at the end'); await p.focus('.route [data-i="0"]'); await p.keyboard.press('Enter'); await station(p, 0); equal(await p.isDisabled('#prev'), true, 'back at the start');
   }],
 ];
+/** Pictures per second are different on every computer. What must be true everywhere: no jolt on the way, and a new wish is taken over in flight. */
+const glide = (name, path) => visit(`${name} motion`, path, { motion: true }, [['the camera glides, also when the visitor changes his mind', async (p) => {
+    await station(p, 0, 30); await p.waitForTimeout(1500); const way = await p.evaluate(async () => { const { camera } = window.lab, list = [], click = (i) => document.querySelector(`.stop[data-i="${i}"]`).dispatchEvent(new MouseEvent('click', { bubbles: true })), begin = performance.now(); let second = false; click(1);
+      await new Promise((ok) => { const f = (t) => { list.push([t - begin, ...camera.position]); if (!second && t - begin > 700) { second = true; click(3); } if (t - begin > 3200) ok(); else requestAnimationFrame(f); }; requestAnimationFrame(f); }); return list; });
+    const speed = way.slice(1).map((x, i) => Math.hypot(...[1, 2, 3].map((k) => x[k] - way[i][k])) / Math.max(4, x[0] - way[i][0])), top = Math.max(...speed), whole = Math.hypot(...[1, 2, 3].map((k) => Math.max(...way.map((x) => x[k])) - Math.min(...way.map((x) => x[k]))));
+    if (!(whole > 0.1)) throw new Error('the camera does not move'); const start = speed.filter((_, i) => way[i + 1][0] < 100); if (!start.length) start.push(0);   // the first tenth of a second if (Math.max(...start) > top * 0.6) throw new Error(`starts with a jolt: ${start}, top ${top}`); if (speed.at(-1) > top * 0.1) throw new Error('does not come to rest');
+  }], ['the wheel moves closer, at the outer end the page scrolls', async (p) => {
+    await goTo(p, 0); await p.waitForTimeout(2200); const far = () => p.evaluate(() => window.lab.camera.position.distanceTo(window.lab.controls.target)), b = await p.locator('.view canvas').boundingBox(); await p.mouse.move(b.x + b.width * 0.6, b.y + b.height * 0.4);
+    const a = await far(); await p.mouse.wheel(0, -300); await wait(far, (d) => d < a * 0.85, 'closer'); equal(await p.evaluate(() => scrollY), 0, 'page stays'); for (let i = 0; i < 7; i++) { await p.waitForTimeout(500); await p.mouse.wheel(0, 300); } await wait(() => p.evaluate(() => scrollY), (y) => y > 100, 'page scrolls'); await p.evaluate(() => scrollTo(0, 0));
+  }], ...(path === '/' ? [] : [['the last station leads to the next room', async (p) => { await p.locator('.stop').last().dispatchEvent('click'); await wait(() => p.isVisible('.further'), (v) => v, 'next room'); if (!/\/(rechnungen|labor|aria|dokumente|biosamples|healthalliance)\/$/.test(await p.getAttribute('.further', 'href'))) throw new Error('wrong address'); const [x, y] = await p.evaluate(() => [document.querySelector('.further').getBoundingClientRect().bottom, document.querySelector('.now').getBoundingClientRect().bottom]); if (x > y) throw new Error('button is cut off'); }]])]);
 const plan = ['the plan can be downloaded in both languages', async (p) => {
   for (const l of ['de', 'en']) { const f = await p.request.get(new URL(`prozess.${l}.bpmn`, p.url()).href); equal(f.status(), 200, `plan ${l}`); if (!(await f.text()).includes('BPMN/20100524/MODEL')) throw new Error('no BPMN 2.0'); }
   await p.locator('#bauplan').scrollIntoViewIfNeeded(); await wait(() => p.evaluate(() => [...document.querySelectorAll('#bauplan img')].filter((i) => i.offsetWidth && i.complete && i.naturalWidth > 100).length), (n) => n === 1, 'one visible plan');
@@ -74,6 +84,7 @@ visit('home', '/', {}, [...room(7), ['a click on a window leads to its project, 
   }], ['the old address of the first automation project still works', async (p) => { await p.goto(`${base}/formular/`); await p.waitForURL('**/rechnungen/'); await p.goto(`${base}/`); }],
   ['language stays on the next page, back button works', async (p) => { await p.click('#lang'); await has(p, '#projekte h2', 'All projects'); await p.goto(`${base}/aria/`); equal(await p.evaluate(() => document.documentElement.lang), 'en', 'language'); await p.goBack(); await has(p, '#projekte h2', 'All projects'); }]]);
 visit('home tour', '/', { motion: true }, [['runs alone and can be stopped', async (p) => { await wait(() => p.evaluate(() => document.querySelector('.lab').dataset.moving), (m) => m === 'no', 'lights are on'); await p.click('#play'); await wait(() => p.evaluate(() => Number(document.querySelector('.lab').dataset.station)), (n) => n >= 1, 'first stop'); await p.click('#play'); const at = await p.evaluate(() => document.querySelector('.lab').dataset.station); await p.waitForTimeout(4000); equal(await p.evaluate(() => document.querySelector('.lab').dataset.station), at, 'station after stop'); }]]);
+glide('home', '/');
 small('home', '/', async (p) => { await p.click('#next'); await station(p, 1); }); without3d('home', '/', (p) => p.click('.list a.btn.primary'));
 
 // ---- ARIA ----
@@ -86,6 +97,7 @@ visit('aria', '/aria/', {}, [...room(7), plan,
   ['empty, wrong and too many values', async (p) => { for (const [text, msg] of [['', 'mindestens eine Zahl'], ['1 zwei 3', '„zwei“ ist keine Zahl'], ['1 '.repeat(5000), 'höchstens 200']]) { await p.fill('#vals', text); await p.click('#eigene button'); await has(p, '#valerr', msg); } }],
   ['all 72 series can be opened', async (p) => { equal(await p.locator('#reihe option').count(), 73, 'choices'); for (const i of [1, 36, 72]) { await p.locator('#reihe').selectOption({ index: i }); await wait(() => p.locator('#tabelle tbody tr').count(), (n) => n === 30, 'rows'); } }], english('analyser')]);
 visit('aria data missing', '/aria/', { block: '**/*.json' , fails: true }, [['explains it, own values still work', async (p) => { await has(p, '#fehler', 'nicht geladen'); await lage(p, 'eigene'); await p.fill('#vals', '4'); await p.click('#eigene button'); await verdict(p, 'fail'); }]]);
+glide('aria', '/aria/');
 small('aria', '/aria/', async (p) => { await lage(p, 'sprung'); await verdict(p, 'fail'); }); without3d('aria', '/aria/', async (p) => { await lage(p, 'sprung'); await verdict(p, 'fail'); });
 
 // ---- Invoices ----
@@ -115,6 +127,7 @@ visit('invoices', '/rechnungen/', {}, [...room(7), plan,
   ['keyboard only, reload starts clean', async (p) => { await p.reload(); await has(p, '#ergebnis', 'Noch leer'); await p.focus('#alle'); await p.keyboard.press('Enter'); await has(p, '#summe', '9 warten'); await p.focus('[aria-label="Freigeben: 09_ueber_1000_euro.xml"]'); await p.keyboard.press('Space'); await has(p, '#summe', '4 bereit'); }]]);
 visit('invoices moving', '/rechnungen/', { motion: true }, [['reset in the middle', async (p) => { await p.click('#alle'); await p.waitForTimeout(1200); await p.click('#reset'); await has(p, '#ergebnis', 'Noch leer'); await p.waitForTimeout(1200); await has(p, '#ergebnis', 'Noch leer'); }]]);
 visit('invoices data missing', '/rechnungen/', { block: '**/daten.json', fails: true }, [['explains it', (p) => has(p, '#fehler', 'konnten nicht geladen')]]);
+glide('invoices', '/rechnungen/');
 small('invoices', '/rechnungen/', all); without3d('invoices', '/rechnungen/', all);
 
 // ---- HealthAlliance ----
@@ -130,6 +143,7 @@ visit('health', '/healthalliance/', {}, [...room(7), plan,
   ['three medicines need a plan, two do not', async (p) => { await p.fill('#medicines', '2'); const two = await p.innerText('#faelle'); await p.fill('#medicines', '3'); const three = await p.innerText('#faelle'); if (two === three) throw new Error('the rule for the medication plan does nothing'); }],
   ['stated quality matches the recorded test', async (p) => { await p.locator('#share button').filter({ hasText: '20' }).click(); await has(p, '#t1', '34'); if (await p.locator('#d1 .on').count() !== 34 && await p.locator('#d1 .on').count() !== 35) throw new Error('dots'); }], english('call')]);
 visit('health model missing', '/healthalliance/', { block: '**/forest.bin', fails: true }, [['explains it', async (p) => { await has(p, '#fehler', 'nicht geladen'); await has(p, '#faelle', 'Pflichten gelten trotzdem'); }]]);
+glide('health', '/healthalliance/');
 small('health', '/healthalliance/', async (p) => { await unfold(p); await p.fill('#capacity', '4'); }); without3d('health', '/healthalliance/', async (p) => { await p.fill('#stays', '10'); await has(p, '#wer', 'Wert'); });
 
 // ---- biosamples ----
@@ -144,6 +158,7 @@ visit('bio', '/biosamples/', {}, [...room(7), plan,
   ['archive numbers are labelled as recorded', async (p) => { await has(p, '#zahl', '50 von 50'); await has(p, '#archiv', 'aufgezeichnet'); equal(await p.locator('#archiv tbody tr').count(), 3, 'rows'); }],
   ['every example can be watched', async (p) => { await unfold(p); const n = await p.locator('#wahl button').count(); for (let i = 0; i < n; i++) { await p.locator('#wahl button').nth(i).click(); await wait(() => p.locator('#wahl [aria-pressed=true]').count(), (c) => c === 1, 'chosen'); } await p.click('#los'); await station(p, 1); }], english('tube')]);
 visit('bio words missing', '/biosamples/', { block: '**/data.json', fails: true }, [['explains it', (p) => has(p, '#fehler', 'nicht geladen')]]);
+glide('bio', '/biosamples/');
 small('bio', '/biosamples/', async (p) => { await p.fill('#satz', 'mouse brain'); await has(p, '#felder', 'Mus musculus'); }); without3d('bio', '/biosamples/', async (p) => { await p.fill('#satz', 'mouse brain'); await has(p, '#felder', 'Mus musculus'); });
 
 // ---- Documents ----
@@ -153,6 +168,7 @@ visit('docs', '/dokumente/', {}, [...room(7), plan,
   ['the day decides which version counts', async (p) => { await p.fill('#frage', 'Röhrchen gebrochen'); await p.fill('#tag', '2026-09-30'); await has(p, '#treffer', '10 Minuten'); await p.fill('#tag', '2026-10-01'); await has(p, '#treffer', '30 Minuten'); await p.fill('#frage', 'xyz'); await wait(() => p.innerText('#treffer'), (s) => !s.includes('Minuten') && s.length > 5, 'nothing found'); }],
   ['the table shows all questions, also the wrong ones', async (p) => { const n = await p.locator('#tabelle tbody tr').count(), right = Number((await p.innerText('#stand')).match(/(\d+) von/)[1]); if (n < 14) throw new Error(`${n} rows`); equal(await p.locator('#tabelle tbody tr').filter({ hasText: 'nein' }).count(), n - right, 'wrong answers in the table'); }], english('leafing')]);
 visit('docs recording missing', '/dokumente/', { block: '**/answers.json', fails: true }, [['explains it', (p) => has(p, '#fehler', 'nicht geladen')]]);
+glide('docs', '/dokumente/');
 small('docs', '/dokumente/'); without3d('docs', '/dokumente/', async (p) => { await p.fill('#frage', 'Kalibrierung'); await has(p, '#treffer', '12 Monate'); });
 
 // ---- Virtual Lab ----
@@ -167,6 +183,7 @@ visit('labor', '/labor/', {}, [...room(9, true), plan,
   ['own protocol, unknown step is named', async (p) => { await build(p, '200 µl Wasser zugeben\nVortexen für 10 s\nGel unter UV-Licht fotografieren'); await station(p, 0); await has(p, '.now .fact', 'Nicht darstellbar: 1'); await has(p, '#found', 'Gel unter UV-Licht'); equal(await p.isVisible('.side'), false, 'mistakes belong to the miniprep'); await goTo(p, 1); await goTo(p, 3); }],
   ['empty, code and very long protocol', async (p) => { await build(p, ''); await has(p, '#found', 'Noch kein Schritt erkannt'); await build(p, '<img src=x onerror=alert(1)>\nAdd 10 µl water'); await has(p, '#found', '1 von 2'); equal(await p.locator('img[src=x]').count(), 0, 'code stays text'); await build(p, 'Add 1 µl water\n'.repeat(1300)); await has(p, '#facts', '1300'); }],
   ['example and miniprep buttons', async (p) => { await p.click('#sample'); await has(p, '#facts', '7'); await p.click('#reset'); await has(p, '#facts', '21'); equal(await p.locator('.route .stop').count(), 9, 'stops'); }], english('DNA')]);
+glide('labor', '/labor/');
 small('labor', '/labor/', async (p) => { await p.click('#next'); await station(p, 1); }); without3d('labor', '/labor/', async (p) => { equal(await p.locator('#steps li').count(), 21, 'steps as text'); });
 
 for (const job of jobs) await open(...job);

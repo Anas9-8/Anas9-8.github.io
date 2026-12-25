@@ -1,6 +1,6 @@
 header.top{background:#0c1216;border-color:#223038}header.top a,header.top .lang{color:#fff}header.top .lang{background:none;border-color:rgba(255,255,255,.5)}header.top .lang:hover{background:rgba(255,255,255,.15)}
 /* flying through a window into the page of a project */
-.curtain{position:absolute;inset:0;background:#0c1216;opacity:0;pointer-events:none;z-index:5}.curtain.on{opacity:1;transition:opacity .45s .4s}
+.curtain{position:absolute;inset:0;background:#0c1216 center/cover;opacity:0;pointer-events:none;z-index:5}.curtain.on{opacity:1;transition:opacity .5s .35s}
 .lab[data-pointing] canvas{cursor:pointer}
 .now h2{text-wrap:pretty}
 /* all projects */

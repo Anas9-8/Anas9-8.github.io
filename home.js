@@ -20,9 +20,18 @@ const PROJECTS = [
 ].map((p) => ({ ...p, words: () => ({ name: say(p.name), question: say(p.question) }) }));
 const say = (pair) => t(pair[0], pair[1] ?? pair[0]), page = (i) => `./${PROJECTS[i - 1].dir}/`;
 let house = null, first = true;
+/** While somebody looks at a window, the room behind it is fetched already, one file after the other. Not when the visitor wants to save data. */
+const PARTS = { rechnungen: 'rechnungen', labor: 'tools', aria: 'aria', dokumente: 'docs', biosamples: 'bio', healthalliance: 'klinik' }, fetched = new Set(); let ask = 0;
+async function prepare(i) {
+  const mine = ++ask; if (!i || navigator.connection?.saveData) return; const { dir } = PROJECTS[i - 1], end = matchMedia('(max-width: 900px), (pointer: coarse)').matches ? '_small' : '', at = `./assets/rooms/${dir}/`;
+  await new Promise((ok) => setTimeout(ok, 1200));
+  for (const file of [`./${dir}/warten.webp`, page(i), `${at}light.json`, `${at}room.glb`, `./assets/lab/${PARTS[dir]}.glb`, ...['city', 'ceiling', 'accent'].flatMap((g) => [`${at}light_${g}${end}.webp`, `${at}pano_${g}.webp`]), `${at}night${end}.webp`]) {
+    if (mine !== ask) return; if (fetched.has(file)) continue; fetched.add(file); try { await (await fetch(file, { priority: 'low' })).arrayBuffer(); } catch { fetched.delete(file); }
+  }
+}
 
 const tour = createTour($('#lab'), { room: 'haus', plan: false, cameras: [OVERVIEW, ...PROJECTS.map((_, i) => viewOf(i))], places: () => [],
-  show: async (i) => { if (first) { first = false; await house.wakeUp(); } return house.show(i); },
+  show: async (i) => { prepare(i); if (first) { first = false; await house.wakeUp(); } return house.show(i); },
   stations: () => [
     { name: t('Überblick', 'Overview'), icon: 'M3 10l7-6 7 6M5 9v7h10V9', title: t('Ich kenne das Labor und baue Systeme, die Arbeit abnehmen.', 'I know the laboratory, and I build systems that take work off people.'),
       text: t('Anas Haj Naeif, Biotechnologischer Assistent, heute zuständig für Prozessautomatisierung an einer Universität. Hinter jedem Fenster steht ein Projekt. Klicken Sie eines an.', 'Anas Haj Naeif, biotechnology assistant, now responsible for process automation at a university. Behind every window is a project. Click one of them.') },
@@ -31,7 +40,7 @@ const tour = createTour($('#lab'), { room: 'haus', plan: false, cameras: [OVERVI
 const curtain = $('.curtain'), calm = matchMedia('(prefers-reduced-motion: reduce)');
 /** Flies through the window, then opens the page of the project. */
 async function enter(i, lab) {
-  if (lab && !calm.matches) { const [, to] = viewOf(i - 1); curtain.classList.add('on'); await Promise.race([lab.focus([to[0], to[1], 0.95], [to[0], to[1] - 0.1, -4], 0.75), new Promise((ok) => setTimeout(ok, 1100))]); }
+  if (lab && !calm.matches) { const [, to] = viewOf(i - 1); curtain.style.backgroundImage = `linear-gradient(rgba(8,14,18,.25),rgba(8,14,18,.25)),url(${PROJECTS[i - 1].dir}/warten.webp)`; curtain.classList.add('on'); await Promise.race([lab.focus([to[0], to[1], 0.95], [to[0], to[1] - 0.1, -4], 0.95), new Promise((ok) => setTimeout(ok, 1300))]); }
   location.href = page(i);
 }
 addEventListener('pageshow', (e) => { curtain.classList.remove('on'); if (e.persisted) tour.go(tour.station); });
