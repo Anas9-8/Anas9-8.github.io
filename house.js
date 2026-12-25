@@ -75,7 +75,9 @@ export async function createHouse(lab, projects) {
   /** The pictures of the day arrive the first time somebody wants daylight. */
   async function wake() {
     asked = true; try {
-      const [crownDay, ...all] = await Promise.all([loader.loadAsync(new URL('tree_tag.webp', BASE).href), ...rooms.flatMap(({ dir }) => [picture(`${dir}_tag`), picture(`${dir}_da_tag`)])]); crownDay.colorSpace = T.SRGBColorSpace; tree.uniforms.later.value = crownDay;
+      const [crownDay, ...all] = await Promise.all([lab.picture(new URL('tree_tag.webp', BASE).href), ...rooms.flatMap(({ dir }) => [picture(`${dir}_tag`), picture(`${dir}_da_tag`)])]); crownDay.colorSpace = T.SRGBColorSpace;
+      for (const map of [crownDay, ...all]) { lab.renderer.initTexture(map); await new Promise((ok) => requestAnimationFrame(ok)); }   // one per picture, so nothing stands still
+      tree.uniforms.later.value = crownDay;
       rooms.forEach((r, i) => { r.back.uniforms.later.value = all[2 * i]; r.front.uniforms.later.value = all[2 * i + 1]; }); ready = true;
     } catch (e) { console.warn('No pictures of the day:', e); }
   }
