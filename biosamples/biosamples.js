@@ -1,78 +1,86 @@
-import { $, el, t, lang, onLanguage, table } from '../assets/site.js';
-import { parse } from './parser.js';
-import { connectSteps } from '../assets/stage.js';
-import { VIEWS, createScene } from './scene.js';
+import { $, el, lang, onLanguage, t, table } from '../assets/site.js';
+import { createTour } from '../assets/tour.js';
+import { createParser } from './parser.js';
+import { CAMERAS, FIELD, createSampleScene } from './scene.js';
 
-const FIELDS = { organism: ['Organismus', 'Organism'], taxon_id: ['Taxon-ID (NCBI)', 'Taxon ID (NCBI)'], tissue: ['Gewebe', 'Tissue'], collection_date: ['Entnahme', 'Collected'], disease: ['Krankheit', 'Disease'], geographic_location: ['Land', 'Country'], age: ['Alter', 'Age'], sex: ['Geschlecht', 'Sex'] };
-const ASK = { organism: ['Von welchem Organismus stammt die Probe?', 'Which organism is the sample from?'], tissue: ['Aus welchem Gewebe stammt sie?', 'Which tissue is it from?'], collection_date: ['In welchem Jahr wurde sie entnommen?', 'In which year was it collected?'] };
-const EXAMPLES = ['Mouse liver 2021', '45-year-old female patient, blood, diabetes, Berlin 2024', 'sample delivered yesterday'];
-const bench = createScene($('#stage'));
-const mark = connectSteps(bench?.stage, $('.steps'), Object.values(VIEWS));
-let data = null, failed = false, query = null;
-let answers = {};      // what the visitor filled in after a question
+const EXAMPLES = [
+  ['Alles gesagt', 'Everything is there', 'Blut von einer 45 Jahre alten Frau mit Diabetes, entnommen in Heidelberg im Juni 2023', 'Blood from a 45-year-old woman with diabetes, taken in Heidelberg in June 2023'],
+  ['Ort und Datum fehlen', 'Place and date are missing', 'Leber einer Maus, gesund', 'Liver of a healthy mouse'],
+  ['Mensch oder Maus?', 'Human or mouse?', 'Blut von Mensch oder Maus, Berlin 2023', 'Human or mouse blood, Berlin 2023'],
+  ['Datum gibt es nicht', 'Date does not exist', 'Urin eines Mannes aus Mannheim, 31.02.2023', 'Urine of a man from Mannheim, 31.02.2023'],
+];
+const ASK = {
+  organism: ['Von welchem Lebewesen stammt die Probe?', 'Which organism is the sample from?', 'Mensch, Maus oder Ratte', 'human, mouse or rat'], material: ['Was wurde entnommen?', 'What was taken?', 'zum Beispiel Blut', 'for example blood'],
+  collection_date: ['Wann wurde die Probe entnommen?', 'When was the sample taken?', '2023-06-15, 2023-06 oder 2023', '2023-06-15, 2023-06 or 2023'], country: ['In welchem Land?', 'In which country?', 'zum Beispiel Deutschland', 'for example Germany'],
+  sex: ['Weiblich oder männlich?', 'Female or male?', 'weiblich', 'female'], age: ['Wie alt in Jahren?', 'How old in years?', '45', '45'], disease: ['Gibt es eine Krankheit?', 'Is there a disease?', 'gesund', 'healthy'],
+};
+const WRONG = { format: ['So sieht ein Datum aus: 2023-06-15, 2023-06 oder 2023.', 'A date looks like this: 2023-06-15, 2023-06 or 2023.'], no_such_date: ['Dieses Datum gibt es nicht.', 'This date does not exist.'], future: ['Dieses Datum liegt in der Zukunft.', 'This date is in the future.'], age: ['Das Alter muss zwischen 0 und 120 liegen.', 'The age must be between 0 and 120.'], sex: ['Bitte weiblich oder männlich.', 'Please say female or male.'], organism: ['Dieses Lebewesen steht nicht auf der Liste.', 'This organism is not on the list.'], empty: ['Die Antwort ist leer.', 'The answer is empty.'] };
+let parser = null, archive = null, failed = false, scene = null, example = 0, sentence = '', answers = {};
 
-function result() {
-  const { found } = parse($('#text').value, data.words);
-  for (const [key, value] of Object.entries(answers)) if (value && !found[key]) {
-    found[key] = value;
-    if (key === 'organism') found.taxon_id = Object.values(data.words.organisms).find(([name]) => name === value)[1];
-  }
-  return found;
+const work = () => ({ sentence, ...parser.describe(sentence, answers, $('#mensch').checked ? 'human' : 'basic') });
+const pick = (i) => { example = i; sentence = lang() === 'de' ? EXAMPLES[i][2] : EXAMPLES[i][3]; answers = {}; $('#satz').value = sentence; };
+
+/** One short explanation per station, in words that need no laboratory knowledge. */
+function story(w) {
+  const n = w.questions.length, first = w.questions[0], found = Object.keys(w.details).filter((f) => f in FIELD).length;
+  return [
+    [t('Was ist in diesem Röhrchen?', 'What is in this tube?'), t('Im Gefrierschrank liegen tausende Röhrchen. Ohne gute Beschreibung ist eine Probe wertlos. Hier wird aus einem einfachen Satz eine vollständige Beschreibung.', 'Thousands of tubes lie in the freezer. Without a good description, a sample is worthless. Here a simple sentence becomes a complete description.')],
+    [t('Die Forscherin schreibt einen Satz', 'The researcher writes a sentence'), t('So wie sie spricht. Kein langes Formular. Die farbigen Wörter hat das Programm erkannt.', 'Just as she speaks. No long form. The coloured words were recognised by the program.')],
+    [t('Das Programm sortiert die Wörter', 'The program sorts the words'), t(`${found} Angaben hat es gefunden. Rechts steht jedes Mal das Wort, aus dem sie stammt. So kann jeder nachsehen.`, `It found ${found} details. On the right is the word each one came from. So anyone can check.`)],
+    n ? [t('Es fragt nach und rät nicht', 'It asks and does not guess'), t(`${n === 1 ? 'Eine Angabe ist' : `${n} Angaben sind`} offen. Zum Beispiel: ${ASK[first.field][0]} Antworten Sie hier für die Forscherin.`, `${n === 1 ? 'One detail is' : `${n} details are`} open. For example: ${ASK[first.field][1]} Answer here for the researcher.`)]
+      : [t('Alles Wichtige ist da', 'Everything important is there'), t('Lebewesen, Material, Datum und Land sind bekannt. Fehlt etwas, fragt das Programm nach und erfindet nichts.', 'Organism, material, date and country are known. If something is missing, the program asks and invents nothing.')],
+    w.record ? [t('Das Etikett wird gedruckt', 'The label is printed'), t('Jetzt passt die Beschreibung auf das Etikett und in das weltweite Archiv. Abschicken muss ein Mensch selbst.', 'Now the description fits on the label and into the worldwide archive. A person has to submit it.')]
+      : [t('Noch kein Etikett', 'No label yet'), t('Der Drucker wartet. Solange etwas fehlt, gibt es kein Etikett. Das schützt vor Proben, die später niemand versteht.', 'The printer is waiting. As long as something is missing, there is no label. This prevents samples nobody understands later.')],
+    w.record ? [t('Ab in die Gefrierbox', 'Off into the freezer box'), t('Auch in zehn Jahren weiß jeder, was in diesem Röhrchen ist.', 'Even in ten years, everyone knows what is in this tube.')]
+      : [t('Dieses Röhrchen bleibt ohne Namen', 'This tube stays without a name'), t('Genau das passiert heute oft. Beantworten Sie die Fragen weiter unten, dann bekommt es sein Etikett.', 'This often happens today. Answer the questions further down and it gets its label.')],
+  ];
 }
+const NAMES = [['Überblick', 'Overview', 'M3 10l7-6 7 6M5 9v7h10V9'], ['Satz', 'Sentence', 'M4 16l1-4 9-9 3 3-9 9zM12 5l3 3'], ['Verstehen', 'Understand', 'M4 5h5M4 10h5M4 15h5M12 5h4M12 10h4M12 15h4'], ['Nachfragen', 'Ask', 'M7 7a3 3 0 1 1 4 3c-1 .5-1 1-1 2M10 15.5h.1'], ['Etikett', 'Label', 'M3 7l5-4h9v14H8l-5-4zM8 10h.1M11 8h4M11 12h4'], ['Röhrchen', 'Tube', 'M7 3h6M8 3v11a2 2 0 0 0 4 0V3M8 9h4']];
+const PLACES = [null, [-0.86, 0.95, 0.1], [-0.42, 1.44, -0.17], [-0.1, 1.44, -0.17], [0.34, 1.06, 0.04], [0.72, 1, 0.06]];   // where the names stand in the room
+const tour = createTour($('#lab'), { room: 'biosamples', cameras: CAMERAS, show: (i) => scene.show(i, work()),
+  words: () => ({ name: t('biosamples-mcp, Proben richtig beschreiben', 'biosamples-mcp, describing samples properly'), question: t('Was ist in diesem Röhrchen?', 'What is in this tube?'), hint: t('Fehlt eine Angabe, versteht in zehn Jahren niemand mehr die Probe.', 'If one detail is missing, nobody understands the sample in ten years.') }), stations: () => {
+  if (!parser) return NAMES.map((n) => ({ name: t(n[0], n[1]), icon: n[2], title: '', text: '' }));
+  const w = work(), fact = w.record ? ['ok', t('Vollständig', 'Complete')] : ['warn', `${t('Offen', 'Open')}: ${w.questions.map((q) => t(...FIELD[q.field])).join(', ')}`];
+  return story(w).map(([title, text], i) => ({ name: t(NAMES[i][0], NAMES[i][1]), icon: NAMES[i][2], at: PLACES[i], title, text, fact: i >= 3 ? fact : null, extra: i === 3 && w.questions.length ? question(w.questions[0], 'schnell', () => { tour.go(3); ($('#schnell') ?? $('#next')).focus({ preventScroll: true }); }) : null }));
+} });
 
-const required = ['organism', 'tissue', 'collection_date'];
-/** The parts of the sentence that were recognised, to highlight them in the notebook. */
-function words() {
-  const { found } = parse($('#text').value, data.words), lower = $('#text').value.toLowerCase();
-  const alias = (list, value) => Object.entries(list).filter(([w, v]) => (Array.isArray(v) ? v[0] : v) === value && w !== 'man' && w !== 'us' && lower.includes(w)).map(([w]) => w);
-  return [...alias(data.words.organisms, found.organism), ...alias(data.words.countries, found.geographic_location), ...[found.tissue, found.disease, found.collection_date].filter(Boolean).flatMap((x) => x.toLowerCase().split(' '))];
-}
-const labelRows = (found, missing) => [...required, 'disease', 'geographic_location'].map((key) => [t(...FIELDS[key]), found[key] ?? (missing.includes(key) ? t('fehlt', 'missing') : '–'), missing.includes(key)]);
-
-function showRecord() {
-  const found = result();
-  const missing = required.filter((f) => !found[f]);
-  $('#status').replaceChildren(el('span', { class: `tag ${missing.length ? 'warn' : 'ok'}` }, missing.length ? t(`! Es fehlen ${missing.length} Pflichtangaben`.replace('fehlen 1 Pflichtangaben', 'fehlt 1 Pflichtangabe'), `! ${missing.length} required ${missing.length === 1 ? 'detail' : 'details'} missing`) : t('✓ Bereit zur Prüfung durch einen Menschen', '✓ Ready for a person to check')));
-  bench?.relabel($('#text').value, words(), labelRows(found, missing), missing.length);
-  $('#record').replaceChildren(table([t('Angabe', 'Detail'), t('Wert', 'Value')], Object.entries(FIELDS).map(([key, [de, en]]) => [t(de, en), found[key] != null ? String(found[key]) : el('span', { class: 'note' }, missing.includes(key) || (key === 'taxon_id' && missing.includes('organism')) ? t('fehlt', 'missing') : t('nicht angegeben', 'not provided'))])));
-}
-
-function showQuestions() {
-  const { found } = parse($('#text').value, data.words);
-  const choices = { organism: [...new Set(Object.values(data.words.organisms).map(([name]) => name))], tissue: data.words.tissues };
-  $('#questions').replaceChildren(...Object.keys(ASK).filter((key) => !found[key]).map((key) => {
-    const id = `ask-${key}`;
-    const field = choices[key]
-      ? el('select', { id }, el('option', { value: '' }, t('Bitte wählen', 'Please choose')), ...choices[key].map((v) => el('option', { selected: answers[key] === v }, v)))
-      : el('input', { id, inputmode: 'numeric', maxlength: 4, placeholder: '2024', value: answers[key] ?? '' });
-    field.addEventListener('input', () => { answers[key] = key === 'collection_date' && !/^(19|20)\d{2}$/.test(field.value) ? '' : field.value; showRecord(); });
-    return el('div', { class: 'ask' }, el('label', { for: id }, t(...ASK[key])), field);
-  }));
-}
-
-function showSearch() {
-  const date = new Date(data.recorded).toLocaleDateString(lang() === 'de' ? 'de-DE' : 'en-GB', { dateStyle: 'long' });
-  $('#recorded').textContent = t(`Antworten von biosamples-mcp vom ${date}. Die Datenbank erlaubt keine direkte Suche von fremden Webseiten.`, `Answers of biosamples-mcp from ${date}. The database does not allow direct searches from other websites.`);
-  $('#searches').replaceChildren(...Object.keys(data.searches).map((q) => el('button', { class: 'btn', type: 'button', lang: 'en', 'aria-pressed': String(q === query), onclick: () => { query = q; showSearch(); mark(5); bench?.lift(data.searches[q].rows.length); [...document.querySelectorAll('#searches button')].find((b) => b.textContent === q).focus(); } }, q)));
-  const s = data.searches[query];
-  const ignored = s.not_filtered.map((k) => t(...FIELDS[k])).join(', ');
-  $('#results').replaceChildren(table([t('Nummer', 'Accession'), t('Organismus', 'Organism'), t('Gewebe', 'Tissue'), t('Krankheit', 'Disease')],
-    s.rows.map((r) => [el('a', { href: `https://www.ebi.ac.uk/biosamples/samples/${encodeURIComponent(r.accession)}`, rel: 'noopener' }, r.accession), r.organism, r.tissue, r.disease || el('span', { class: 'note' }, t('nicht angegeben', 'not provided'))])),
-  ignored ? el('p', { class: 'note' }, t(`Erkannt, aber nicht gefiltert: ${ignored}`, `Recognised but not filtered: ${ignored}`)) : '');
-}
-
+const MISSING = ['Die Wortlisten konnten nicht geladen werden. Prüfen Sie die Verbindung und laden Sie die Seite neu.', 'The word lists could not be loaded. Check your connection and reload the page.'];
 function render() {
-  if (failed) { $('#fehler').textContent = t('Die Wortlisten konnten nicht geladen werden. Bitte laden Sie die Seite neu.', 'The word lists could not be loaded. Please reload the page.'); $('#fehler').hidden = false; }
-  if (!data) { bench?.relabel($('#text').value, [], [], 0); return; }
-  showQuestions(); showRecord(); showSearch();
+  $('#fehler').hidden = !failed; if (failed) $('#fehler').textContent = t(...MISSING);
+  $('#wahl').replaceChildren(...EXAMPLES.map(([de, en], i) => el('button', { type: 'button', disabled: !parser, 'aria-pressed': String(i === example), onclick: () => { pick(i); render(); $(`#wahl button:nth-child(${i + 1})`).focus({ preventScroll: true }); tour.go(3); } }, t(de, en))),
+    el('button', { type: 'button', disabled: !parser, 'aria-pressed': String(example < 0), onclick: () => { $('#eigene').scrollIntoView(); $('#satz').focus({ preventScroll: true }); } }, t('Selbst schreiben …', 'Write your own …')));
+  if (!parser) return;
+  const w = work(); $('#lab').dataset.result = w.status; scene?.paint(w); tour.draw(); understood(w); ask(w); gap();
 }
-$('#text').addEventListener('input', () => { if (data) { answers = {}; showQuestions(); showRecord(); } });
-$('#examples').replaceChildren(...EXAMPLES.map((x) => el('button', { class: 'btn', type: 'button', lang: 'en', onclick: () => { $('#text').value = x; answers = {}; if (data) { showQuestions(); showRecord(); } } }, x)));
-$('#los').addEventListener('click', () => {
-  if (!data) return;
-  const found = result(), missing = required.filter((f) => !found[f]).length;
-  showRecord();
-  bench?.play(['organism', 'tissue', 'disease', 'collection_date', 'geographic_location'].filter((k) => found[k]).map((k) => found[k]), missing, mark);
-});
-onLanguage(render);
-fetch('data.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => { data = d; [query] = Object.keys(d.searches); }).catch(() => { failed = true; }).then(render);
+function understood(w) {
+  const rows = Object.entries(w.details).filter(([f]) => f in FIELD);
+  $('#felder').replaceChildren(rows.length ? table([t('Angabe', 'Detail'), t('Wert', 'Value'), t('Woher', 'From')], rows.map(([f, d]) => [t(...FIELD[f]), el('b', {}, String(d.value)), d.from === 'answer' ? t('Ihre Antwort', 'your answer') : `„${d.from}“`])) : el('p', { class: 'empty' }, t('Noch nichts erkannt. Versuchen Sie: Blut, Maus, Berlin, 2023.', 'Nothing recognised yet. Try: blood, mouse, Berlin, 2023.')));
+  $('#datensatz').hidden = !w.record; $('#datensatz pre').textContent = w.record ? JSON.stringify(w.record, null, 2) : '';
+}
+/** One open question with a field for the answer. */
+function question(q, id, after) {
+  const [de, en, hintDe, hintEn] = ASK[q.field], why = q.reason === 'unclear' ? t(`Im Satz passt beides: ${q.choice.join(' oder ')}. `, `Both fit in the sentence: ${q.choice.join(' or ')}. `) : q.reason === 'wrong' ? `${t(...WRONG[q.problem])} ` : '';
+  const input = el('input', { id, maxlength: 60, value: answers[q.field] ?? '', placeholder: t(hintDe, hintEn) });
+  return el('form', { class: 'frage', onsubmit: (e) => { e.preventDefault(); if (!input.value.trim()) { input.focus(); return; } answers[q.field] = input.value.trim(); render(); after(); } }, el('label', { for: id }, why + t(de, en)), el('div', { class: 'row' }, input, el('button', { class: 'btn' }, t('Antworten', 'Answer'))));
+}
+/** One field per open question. The fields stay in place while somebody types. */
+function ask(w) {
+  const typing = document.activeElement?.id?.startsWith('frage-') ? document.activeElement.id : null;
+  $('#fragen').replaceChildren(...(w.questions.length ? [el('h3', {}, t('Bitte noch sagen', 'Please also say')), ...w.questions.map((q) => question(q, `frage-${q.field}`, () => ($('#fragen input') ?? $('#los')).focus({ preventScroll: true })))] : [el('p', {}, el('span', { class: 'tag ok' }, t('✓ Vollständig', '✓ Complete')))]));
+  if (typing) document.getElementById(typing)?.focus({ preventScroll: true });
+}
+/** What the public archive looks like today: recorded with the same tool. */
+function gap() {
+  const day = new Date(archive.date).toLocaleDateString(lang() === 'de' ? 'de-DE' : 'en-GB'), a = archive.answers[0], none = a.counts['not stated'];
+  $('#zahl').textContent = t(`${none} von ${a.looked_at}`, `${none} of ${a.looked_at}`);
+  $('#gemessen').textContent = t(`öffentlichen Blutproben zu Diabetes nennen weder Land noch Datum der Entnahme. Gelesen am ${day} mit diesem Werkzeug im Archiv BioSamples, die ersten ${a.looked_at} Treffer.`, `public blood samples related to diabetes state neither the country nor the date of collection. Read on ${day} with this tool in the BioSamples archive, the first ${a.looked_at} matches.`);
+  $('#archiv').replaceChildren(table([t('Frage an das Archiv (aufgezeichnet)', 'Question to the archive (recorded)'), t('angesehen', 'looked at'), t('passt', 'fits'), t('Land oder Datum fehlt', 'country or date missing'), t('passt nicht', 'does not fit')], archive.answers.map((x) => [x.question, String(x.looked_at), String(x.counts.fits), String(x.counts['not stated']), String(x.counts['does not fit'])])));
+}
+
+$('#satz').addEventListener('input', (e) => { sentence = e.target.value; example = -1; answers = {}; render(); });
+$('#mensch').addEventListener('change', render);
+$('#los').addEventListener('click', () => { $('#lab').scrollIntoView(); tour.go(1); });
+onLanguage(() => { if (example >= 0) pick(example); render(); });
+const get = async (file) => { const r = await fetch(file); if (!r.ok) throw new Error(r.status); return r.json(); };
+Promise.all([get('data.json'), get('archive.json')]).then(([data, recorded]) => { parser = createParser(data); archive = recorded; pick(0); }).catch(() => { failed = true; })
+  .then(() => { render(); if (failed) { tour.fail(MISSING); return; } tour.start(async (lab) => { scene = await createSampleScene(lab); scene.paint(work()); }); });

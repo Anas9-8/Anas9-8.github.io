@@ -1,0 +1,137 @@
+{
+ "date": "2026-12-24",
+ "answers": [
+  {
+   "question": "Human blood samples collected in Europe after 2020 related to diabetes",
+   "looked_at": 50,
+   "counts": {
+    "fits": 0,
+    "not stated": 50,
+    "does not fit": 0
+   },
+   "place_or_time_not_stated": [
+    {
+     "accession": "SAMN09010176",
+     "name": "D5",
+     "organism": "Homo sapiens",
+     "material": "blood",
+     "disease": "diabetic",
+     "sex": "female",
+     "age": "60",
+     "collection_date": null,
+     "country": null
+    },
+    {
+     "accession": "SAMN09010177",
+     "name": "D25",
+     "organism": "Homo sapiens",
+     "material": "blood",
+     "disease": "diabetic",
+     "sex": "male",
+     "age": "61",
+     "collection_date": null,
+     "country": null
+    },
+    {
+     "accession": "SAMN09010178",
+     "name": "D28",
+     "organism": "Homo sapiens",
+     "material": "blood",
+     "disease": "diabetic",
+     "sex": "female",
+     "age": "62",
+     "collection_date": null,
+     "country": null
+    }
+   ]
+  },
+  {
+   "question": "Mouse liver samples after 2015",
+   "looked_at": 60,
+   "counts": {
+    "fits": 0,
+    "not stated": 60,
+    "does not fit": 0
+   },
+   "place_or_time_not_stated": [
+    {
+     "accession": "SAMD00004696",
+     "name": "SAMD00004696",
+     "organism": "Mus musculus",
+     "material": "liver",
+     "disease": null,
+     "sex": "mixture",
+     "age": null,
+     "collection_date": null,
+     "country": null
+    },
+    {
+     "accession": "SAMD00004746",
+     "name": "SAMD00004746",
+     "organism": "Mus musculus",
+     "material": "liver",
+     "disease": null,
+     "sex": "mixture",
+     "age": null,
+     "collection_date": null,
+     "country": null
+    },
+    {
+     "accession": "SAMD00004760",
+     "name": "SAMD00004760",
+     "organism": "Mus musculus",
+     "material": "liver",
+     "disease": null,
+     "sex": "mixture",
+     "age": null,
+     "collection_date": null,
+     "country": null
+    }
+   ]
+  },
+  {
+   "question": "Human lung cancer tissue from Germany",
+   "looked_at": 60,
+   "counts": {
+    "fits": 0,
+    "not stated": 39,
+    "does not fit": 21
+   },
+   "place_or_time_not_stated": [
+    {
+     "accession": "SAMD00226191",
+     "name": "SAMD00226191",
+     "organism": "Homo sapiens",
+     "material": "Lung cancer",
+     "disease": null,
+     "sex": null,
+     "age": null,
+     "collection_date": null,
+     "country": null
+    },
+    {
+     "accession": "SAMD00226192",
+     "name": "SAMD00226192",
+     "organism": "Homo sapiens",
+     "material": "Lung cancer",
+     "disease": null,
+     "sex": null,
+     "age": null,
+     "collection_date": null,
+     "country": null
+    },
+    {
+     "accession": "SAMD00226193",
+     "name": "SAMD00226193",
+     "organism": "Homo sapiens",
+     "material": "Lung cancer",
+     "disease": null,
+     "sex": null,
+     "age": null,
+     "collection_date": null,
+     "country": null
+    }
+   ]
+  }
+ ]
+}

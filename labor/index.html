@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virtual Lab – Anas Haj Naeif</title>
+<meta name="description" content="Ein Laborprotokoll zum Zuschauen: 21 Schritte in 3D, jeder mit Seite im Handbuch. Mit drei Fehlern zum Ausprobieren und Platz für ein eigenes Protokoll.">
+<link rel="canonical" href="https://anas9-8.github.io/labor/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://anas9-8.github.io/labor/"><meta property="og:title" content="Virtual Lab – Anas Haj Naeif">
+<meta property="og:description" content="Ein Laborprotokoll zum Zuschauen: 21 Schritte in 3D, jeder mit Seite im Handbuch."><meta property="og:image" content="https://anas9-8.github.io/labor/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lab.css"><link rel="stylesheet" href="labor.css">
+</head>
+<body class="room">
+<a class="skip" href="#ablauf"><span class="de">Zu allen Schritten als Text</span><span class="en">To all steps as text</span></a>
+<header class="top"><div class="wrap"><a class="brand" href="../">Anas Haj Naeif</a><a href="#ablauf"><span class="de">Schritte und Quelle</span><span class="en">Steps and source</span></a><a href="#eigenes"><span class="de">Eigenes Protokoll</span><span class="en">Your own protocol</span></a><a href="#bauplan"><span class="de">Bauplan</span><span class="en">Blueprint</span></a><button class="btn lang" id="lang" type="button">English</button></div></header>
+<main>
+<h1 class="hide"><span class="de">Virtual Lab: ein Laborprotokoll in 3D, Schritt für Schritt</span><span class="en">Virtual Lab: a laboratory protocol in 3D, step by step</span></h1>
+<div class="lab" id="lab" data-status="loading">
+<div class="view"><canvas tabindex="0" aria-label="3D"></canvas><div class="load" role="status"><b><span class="de">Das Labor wird aufgebaut</span><span class="en">Setting up the laboratory</span></b><i></i></div></div>
+<figure class="lens beside pane" id="lens" hidden><canvas id="lupe" width="240" height="240" aria-hidden="true"></canvas><figcaption aria-live="polite"><b id="inside"></b><span class="de">So sieht es im Röhrchen aus (Zeichnung)</span><span class="en">What it looks like in the tube (a sketch)</span></figcaption></figure>
+<details class="side pane"><summary><span class="q"><span class="de">Was passiert bei einem Fehler?</span><span class="en">What does a mistake do?</span></span><b class="chosen"></b></summary>
+<div class="choices" id="fehlerwahl"></div></details>
+</div>
+
+<section id="ablauf"><div class="wrap">
+<h2 id="title"></h2>
+<div id="quelle"><p class="lead"><span class="de">Die Schritte stammen aus dem Handbuch des Herstellers: <a href="https://www.qiagen.com/en-us/resources/download/kithandbookandprotocol/hb-1206-006-hb-qiaprep-miniprep-0320-ww#page=26" target="_blank" rel="noopener">QIAGEN, QIAprep Miniprep Handbook</a>, Dezember 2020, Seite 26 und 27.</span><span class="en">The steps come from the handbook of the manufacturer: <a href="https://www.qiagen.com/en-us/resources/download/kithandbookandprotocol/hb-1206-006-hb-qiaprep-miniprep-0320-ww#page=26" target="_blank" rel="noopener">QIAGEN, QIAprep Miniprep Handbook</a>, December 2020, pages 26 and 27.</span></p>
+<p><span class="de">Reihenfolge, Mengen und Zeiten sind die des Handbuchs, die Sätze habe ich selbst geschrieben. Wo das Handbuch eine Spanne erlaubt, steht hier ein Wert daraus: 6 mal invertieren statt 4 bis 6 mal, 1 Minute zentrifugieren statt 30 bis 60 Sekunden. Ausgangsmaterial sind abzentrifugierte Bakterien aus 1 bis 5 ml Übernachtkultur.</span><span class="en">Order, amounts and times are those of the handbook, the sentences are my own. Where the handbook allows a range, one value from it is used here: invert 6 times instead of 4 to 6 times, centrifuge for 1 minute instead of 30 to 60 seconds. Starting material: pelleted bacteria from 1 to 5 ml of overnight culture.</span></p></div>
+<p id="privat" hidden><span class="de">Aus Ihrem Text gelesen. Nichts davon verlässt Ihren Browser.</span><span class="en">Read from your text. None of it leaves your browser.</span></p>
+<div class="kopf"><dl id="facts" class="facts"></dl><div id="material"></div></div>
+<div id="steps"></div>
+</div></section>
+
+<section class="alt" id="eigenes"><div class="wrap two">
+<div><h2><span class="de">Ihr eigenes Protokoll in 3D</span><span class="en">Your own protocol in 3D</span></h2>
+<p><span class="de">Schreiben Sie einen Schritt pro Zeile. Das Labor stellt nur die Geräte auf den Tisch, die Ihr Text braucht, und führt die Schritte vor.</span><span class="en">Write one step per line. The laboratory puts only the tools on the bench that your text needs, and carries out the steps.</span></p>
+<label for="text"><span class="de">Protokoll</span><span class="en">Protocol</span></label><textarea id="text" rows="12" maxlength="20000" spellcheck="false" aria-describedby="found"></textarea>
+<div class="row"><button class="btn primary" id="build" type="button"><span class="de">In 3D zeigen</span><span class="en">Show in 3D</span></button><button class="btn" id="sample" type="button"><span class="de">Kurzes Beispiel</span><span class="en">Short example</span></button><button class="btn" id="reset" type="button"><span class="de">Zurück zum Miniprep</span><span class="en">Back to the miniprep</span></button></div></div>
+<div><h3><span class="de">Das wurde verstanden</span><span class="en">This was understood</span></h3><div id="found" role="status"></div>
+<p class="note"><span class="de">Der Textleser kennt feste Wörter für Pipettieren, Mischen, Zentrifugieren, Warten, Heizen, Kühlen, Übertragen und Verwerfen. Was er nicht kennt, meldet er. Er denkt sich nichts aus.</span><span class="en">The text reader knows fixed words for pipetting, mixing, centrifuging, waiting, heating, cooling, transferring and discarding. It reports what it does not know. It makes nothing up.</span></p></div>
+</div></section>
+
+<section><div class="wrap two">
+<div><h2><span class="de">Wobei das hilft</span><span class="en">What this helps with</span></h2>
+<p><span class="de">Neue Mitarbeitende lesen zuerst eine Arbeitsanweisung und sehen den Ablauf oft erst am Labortisch. Hier sehen sie vorher, welches Gerät wann gebraucht wird, warum, und was ein Fehler anrichtet. Fehler kosten hier nichts.</span><span class="en">New staff first read a work instruction and often see the procedure only at the bench. Here they see beforehand which tool is needed when, why, and what a mistake does. Mistakes cost nothing here.</span></p></div>
+<div><h2><span class="de">Was echt ist und was nicht</span><span class="en">What is real and what is not</span></h2>
+<p><span class="de">Protokoll, Mengen, Zeiten und Folgen der Fehler stehen im Handbuch. Lupe und Gel sind Zeichnungen, keine Messungen. Wartezeiten laufen im Zeitraffer. Das Labor ersetzt keine Einweisung am Gerät. Unabhängiges Projekt, keine Verbindung zu QIAGEN.</span><span class="en">Protocol, amounts, times and the effects of the mistakes are in the handbook. Magnifier and gel are drawings, not measurements. Waiting times are shortened. The laboratory does not replace training at the device. Independent project, not connected with QIAGEN.</span></p>
+<p><span class="de">Mit Hilfe von KI-Werkzeugen gebaut. 3D mit Blender, Oberflächen und Licht von Poly Haven (CC0).</span><span class="en">Built with the help of AI tools. 3D with Blender, surfaces and light from Poly Haven (CC0).</span> <a href="https://github.com/Anas9-8/Anas9-8.github.io/tree/main/labor"><span class="de">Code auf GitHub</span><span class="en">Code on GitHub</span></a></p></div>
+</div></section>
+
+<section class="alt" id="bauplan"><div class="wrap">
+<h2><span class="de">Bauplan</span><span class="en">Blueprint</span></h2>
+<figure class="plan"><div class="scroll"><img class="de" src="prozess.de.svg" alt="BPMN-Plan: Protokoll als Text, in Schritte zerlegen, Geräte aufstellen, jeden Schritt vorführen" loading="lazy"><img class="en" src="prozess.en.svg" alt="BPMN plan: protocol as text, split into steps, set up the tools, show every step" loading="lazy"></div>
+<figcaption><span class="de">BPMN 2.0, die übliche Sprache für Prozesse. <a href="prozess.de.bpmn" download>Datei herunterladen</a> und zum Beispiel auf <a href="https://demo.bpmn.io/">bpmn.io</a> öffnen.</span><span class="en">BPMN 2.0, the usual language for processes. <a href="prozess.en.bpmn" download>Download the file</a> and open it, for example, at <a href="https://demo.bpmn.io/">bpmn.io</a>.</span></figcaption></figure>
+</div></section>
+</main>
+<footer><div class="wrap"><a href="../"><span class="de">Zurück zur Übersicht</span><span class="en">Back to overview</span></a></div></footer>
+<script type="module" src="labor.js"></script>
+</body></html>

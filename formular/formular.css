@@ -1,7 +1,0 @@
-#felder{display:grid;grid-template-columns:1fr 1fr;gap:.5rem .7rem;margin:.8rem 0}#felder .full{grid-column:1/-1}
-.panel input,.panel select{min-height:2.35rem;padding:.3rem .6rem}.panel label{margin-bottom:.1rem;font-size:.86rem}
-input[aria-invalid=true]{border-color:var(--warn);background:var(--warn-bg)}
-#urteil{min-height:4.4rem;margin-bottom:.8rem}#urteil p,#urteil ul{margin:.35rem 0 0}#urteil ul{padding-left:1.1rem;line-height:1.4}#los{width:100%;justify-content:center}
-.lists{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}.wide{grid-column:1/-1}#log{max-height:22rem;overflow:auto}
-.case{border-top:1px solid var(--line);padding:.8rem 0}.case p{margin:.2rem 0 .6rem}
-@media(max-width:860px){.lists{grid-template-columns:minmax(0,1fr)}}

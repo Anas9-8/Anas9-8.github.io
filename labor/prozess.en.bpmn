@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="definitions_labor" targetNamespace="https://anas9-8.github.io/labor">
+<bpmn:collaboration id="collaboration_labor"><bpmn:participant id="pool_labor" name="Virtual Lab" processRef="process_labor"/></bpmn:collaboration>
+<bpmn:process id="process_labor" name="From text to a procedure in 3D" isExecutable="false">
+<bpmn:laneSet id="lanes_labor"><bpmn:lane id="lane_1" name="Person"><bpmn:flowNodeRef>start</bpmn:flowNodeRef><bpmn:flowNodeRef>melden</bpmn:flowNodeRef><bpmn:flowNodeRef>original</bpmn:flowNodeRef><bpmn:flowNodeRef>verstehen</bpmn:flowNodeRef><bpmn:flowNodeRef>ende</bpmn:flowNodeRef></bpmn:lane><bpmn:lane id="lane_2" name="Text reader (JavaScript)"><bpmn:flowNodeRef>zerlegen</bpmn:flowNodeRef><bpmn:flowNodeRef>erkennen</bpmn:flowNodeRef><bpmn:flowNodeRef>bekannt</bpmn:flowNodeRef></bpmn:lane><bpmn:lane id="lane_3" name="3D lab (three.js)"><bpmn:flowNodeRef>stellen</bpmn:flowNodeRef><bpmn:flowNodeRef>j1</bpmn:flowNodeRef><bpmn:flowNodeRef>zeigen</bpmn:flowNodeRef><bpmn:flowNodeRef>weiter</bpmn:flowNodeRef></bpmn:lane></bpmn:laneSet>
+<bpmn:startEvent id="start" name="Protocol as text"><bpmn:outgoing>flow_1</bpmn:outgoing></bpmn:startEvent>
+<bpmn:scriptTask id="zerlegen" name="Split into steps&#10;(protokoll.js)"><bpmn:incoming>flow_1</bpmn:incoming><bpmn:outgoing>flow_2</bpmn:outgoing></bpmn:scriptTask>
+<bpmn:businessRuleTask id="erkennen" name="Recognise tool, amount, time"><bpmn:incoming>flow_2</bpmn:incoming><bpmn:outgoing>flow_3</bpmn:outgoing></bpmn:businessRuleTask>
+<bpmn:exclusiveGateway id="bekannt" name="Step known?"><bpmn:incoming>flow_3</bpmn:incoming><bpmn:outgoing>flow_4</bpmn:outgoing><bpmn:outgoing>flow_6</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:userTask id="melden" name="Look up the gap in the original"><bpmn:incoming>flow_4</bpmn:incoming><bpmn:outgoing>flow_5</bpmn:outgoing></bpmn:userTask>
+<bpmn:endEvent id="original" name="Nothing invented"><bpmn:incoming>flow_5</bpmn:incoming></bpmn:endEvent>
+<bpmn:serviceTask id="stellen" name="Set up the tools&#10;(szene.js)"><bpmn:incoming>flow_6</bpmn:incoming><bpmn:outgoing>flow_7</bpmn:outgoing><bpmn:property id="link_modelle_1_place" name="__targetRef_placeholder"/><bpmn:dataInputAssociation id="link_modelle_1"><bpmn:sourceRef>modelle</bpmn:sourceRef><bpmn:targetRef>link_modelle_1_place</bpmn:targetRef></bpmn:dataInputAssociation></bpmn:serviceTask>
+<bpmn:dataObjectReference id="modelle" name="Models from Blender&#10;*.glb" dataObjectRef="modelle_object"/><bpmn:dataObject id="modelle_object"/>
+<bpmn:exclusiveGateway id="j1"><bpmn:incoming>flow_7</bpmn:incoming><bpmn:incoming>flow_10</bpmn:incoming><bpmn:outgoing>flow_8</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:serviceTask id="zeigen" name="Show the step&#10;(three.js)"><bpmn:incoming>flow_8</bpmn:incoming><bpmn:outgoing>flow_9</bpmn:outgoing></bpmn:serviceTask>
+<bpmn:exclusiveGateway id="weiter" name="One more?"><bpmn:incoming>flow_9</bpmn:incoming><bpmn:outgoing>flow_10</bpmn:outgoing><bpmn:outgoing>flow_11</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:userTask id="verstehen" name="Understand steps and reasons"><bpmn:incoming>flow_11</bpmn:incoming><bpmn:outgoing>flow_12</bpmn:outgoing></bpmn:userTask>
+<bpmn:endEvent id="ende" name="Ready for the lab"><bpmn:incoming>flow_12</bpmn:incoming></bpmn:endEvent>
+<bpmn:sequenceFlow id="flow_1" sourceRef="start" targetRef="zerlegen"/>
+<bpmn:sequenceFlow id="flow_2" sourceRef="zerlegen" targetRef="erkennen"/>
+<bpmn:sequenceFlow id="flow_3" sourceRef="erkennen" targetRef="bekannt"/>
+<bpmn:sequenceFlow id="flow_4" name="no" sourceRef="bekannt" targetRef="melden"/>
+<bpmn:sequenceFlow id="flow_5" sourceRef="melden" targetRef="original"/>
+<bpmn:sequenceFlow id="flow_6" name="yes" sourceRef="bekannt" targetRef="stellen"/>
+<bpmn:sequenceFlow id="flow_7" sourceRef="stellen" targetRef="j1"/>
+<bpmn:sequenceFlow id="flow_8" sourceRef="j1" targetRef="zeigen"/>
+<bpmn:sequenceFlow id="flow_9" sourceRef="zeigen" targetRef="weiter"/>
+<bpmn:sequenceFlow id="flow_10" name="yes" sourceRef="weiter" targetRef="j1"/>
+<bpmn:sequenceFlow id="flow_11" name="no" sourceRef="weiter" targetRef="verstehen"/>
+<bpmn:sequenceFlow id="flow_12" sourceRef="verstehen" targetRef="ende"/>
+</bpmn:process>
+<bpmndi:BPMNDiagram id="diagram_labor"><bpmndi:BPMNPlane id="plane_labor" bpmnElement="collaboration_labor">
+<bpmndi:BPMNShape id="pool_labor_di" bpmnElement="pool_labor" isHorizontal="true"><dc:Bounds x="4" y="48" width="1264" height="512"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="lane_1_di" bpmnElement="lane_1" isHorizontal="true"><dc:Bounds x="34" y="48" width="1234" height="146"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="lane_2_di" bpmnElement="lane_2" isHorizontal="true"><dc:Bounds x="34" y="194" width="1234" height="176"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="lane_3_di" bpmnElement="lane_3" isHorizontal="true"><dc:Bounds x="34" y="370" width="1234" height="190"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="start_di" bpmnElement="start"><dc:Bounds x="145" y="101" width="40" height="40"/><bpmndi:BPMNLabel><dc:Bounds x="103" y="145" width="124" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="zerlegen_di" bpmnElement="zerlegen"><dc:Bounds x="89" y="234" width="152" height="96"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="erkennen_di" bpmnElement="erkennen"><dc:Bounds x="275" y="234" width="152" height="96"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="bekannt_di" bpmnElement="bekannt" isMarkerVisible="true"><dc:Bounds x="508" y="253" width="58" height="58"/><bpmndi:BPMNLabel><dc:Bounds x="475" y="219" width="124" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="melden_di" bpmnElement="melden"><dc:Bounds x="461" y="73" width="152" height="96"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="original_di" bpmnElement="original"><dc:Bounds x="703" y="101" width="40" height="40"/><bpmndi:BPMNLabel><dc:Bounds x="661" y="145" width="124" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="stellen_di" bpmnElement="stellen"><dc:Bounds x="461" y="399" width="152" height="96"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="modelle_di" bpmnElement="modelle"><dc:Bounds x="330" y="421" width="42" height="52"/><bpmndi:BPMNLabel><dc:Bounds x="289" y="477" width="124" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="j1_di" bpmnElement="j1" isMarkerVisible="true"><dc:Bounds x="667" y="428" width="38" height="38"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="zeigen_di" bpmnElement="zeigen"><dc:Bounds x="762" y="399" width="152" height="96"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="weiter_di" bpmnElement="weiter" isMarkerVisible="true"><dc:Bounds x="977" y="418" width="58" height="58"/><bpmndi:BPMNLabel><dc:Bounds x="944" y="384" width="124" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="verstehen_di" bpmnElement="verstehen"><dc:Bounds x="930" y="73" width="152" height="96"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="ende_di" bpmnElement="ende"><dc:Bounds x="1153" y="101" width="40" height="40"/><bpmndi:BPMNLabel><dc:Bounds x="1111" y="145" width="124" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="flow_1_di" bpmnElement="flow_1"><di:waypoint x="165" y="141"/><di:waypoint x="165" y="234"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="flow_2_di" bpmnElement="flow_2"><di:waypoint x="241" y="282"/><di:waypoint x="275" y="282"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="flow_3_di" bpmnElement="flow_3"><di:waypoint x="427" y="282"/><di:waypoint x="508" y="282"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="flow_4_di" bpmnElement="flow_4"><di:waypoint x="537" y="253"/><di:waypoint x="537" y="169"/><bpmndi:BPMNLabel><dc:Bounds x="543" y="229" width="24" height="18"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="flow_5_di" bpmnElement="flow_5"><di:waypoint x="613" y="121"/><di:waypoint x="703" y="121"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="flow_6_di" bpmnElement="flow_6"><di:waypoint x="537" y="311"/><di:waypoint x="537" y="399"/><bpmndi:BPMNLabel><dc:Bounds x="543" y="317" width="32" height="18"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="flow_7_di" bpmnElement="flow_7"><di:waypoint x="613" y="447"/><di:waypoint x="667" y="447"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="flow_8_di" bpmnElement="flow_8"><di:waypoint x="705" y="447"/><di:waypoint x="762" y="447"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="flow_9_di" bpmnElement="flow_9"><di:waypoint x="914" y="447"/><di:waypoint x="977" y="447"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="flow_10_di" bpmnElement="flow_10"><di:waypoint x="1006" y="476"/><di:waypoint x="1006" y="510"/><di:waypoint x="686" y="510"/><di:waypoint x="686" y="466"/><bpmndi:BPMNLabel><dc:Bounds x="1012" y="482" width="32" height="18"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="flow_11_di" bpmnElement="flow_11"><di:waypoint x="1006" y="418"/><di:waypoint x="1006" y="169"/><bpmndi:BPMNLabel><dc:Bounds x="1012" y="394" width="24" height="18"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="flow_12_di" bpmnElement="flow_12"><di:waypoint x="1082" y="121"/><di:waypoint x="1153" y="121"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="link_modelle_1_di" bpmnElement="link_modelle_1"><di:waypoint x="372" y="447"/><di:waypoint x="461" y="447"/></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,40 +1,37 @@
+// The page has to say exactly what the UiPath robot wrote into its lists.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BEISPIELE, NICHT_LESBAR, pruefen } from '../formular/regeln.js';
+import { readFileSync } from 'node:fs';
+import { NICHT_LESBAR, lesen, pruefen } from '../rechnungen/regeln.js';
 
-const gut = BEISPIELE[0].felder;
-const regeln = (aenderung, bekannt) => pruefen({ ...gut, ...aenderung }, bekannt).gruende.map((g) => g.regel);
+const { listen, rechnungen } = JSON.parse(readFileSync(new URL('../rechnungen/daten.json', import.meta.url), 'utf8'));
+/** A very small XML reader, just enough for these files. A file that breaks off gives null. */
+function oeffnen(xml) {
+  const wurzel = { kinder: [] }, weg = [wurzel];
+  for (const [, ende, name, text] of xml.matchAll(/<(\/?)([\w:]+)[^>]*>([^<]*)/g)) {
+    if (ende) weg.pop();
+    else { const knoten = { name: name.split(':').pop(), text, kinder: [] }; weg.at(-1).kinder.push(knoten); weg.push(knoten); }
+  }
+  return weg.length === 1 && xml.trim().endsWith('>') ? wurzel.kinder[0] : null;
+}
+const ergebnisse = [];
+for (const { datei, xml } of rechnungen) {
+  const wurzel = oeffnen(xml), f = wurzel && lesen(wurzel, listen.felder, (knoten, name) => knoten.kinder.find((k) => k.name === name), (knoten) => knoten.text);
+  ergebnisse.push({ datei, ...(f ? pruefen(f, listen, ergebnisse) : NICHT_LESBAR) });
+}
 
-test('ten sample forms give exactly the result of the UiPath run', () => {
-  const bekannt = [];
-  const ergebnis = BEISPIELE.map((b) => {
-    if (!b.felder) return NICHT_LESBAR.gruende[0].de;
-    const r = pruefen(b.felder, bekannt);
-    bekannt.push(b.felder['Formular-Nr']);
-    return r.ok ? `OK ${r.gesamt.toFixed(2)} ${r.kategorie}` : r.gruende.map((g) => g.de).join(' | ');
-  });
-  assert.deepEqual(ergebnis, [
-    'OK 85.00 Chemikalie', 'OK 138.00 Verbrauchsmaterial', 'Pflichtfeld fehlt: E-Mail',
-    'Menge ist keine ganze Zahl von 1 bis 500', 'Über 1000 Euro: Genehmigung nötig', 'Formular-Nr ist doppelt',
-    'Kategorie ist unklar', 'Datum ist ungültig (erwartet JJJJ-MM-TT)', 'OK 85.20 Chemikalie', 'Datei ist nicht lesbar',
-  ]);
+test('the twelve invoices give the same reasons as the UiPath run', () => {
+  assert.deepEqual(ergebnisse.map((r) => r.gruende.map((g) => g.de).join(' | ')), [
+    '', '', 'Pflichtangabe fehlt: Leistungsdatum', 'Rechnungs-Nr gibt es schon | Betrag ist höher als die offene Bestellung', 'Beträge stimmen nicht: Netto plus Steuer muss Brutto sein', '',
+    'IBAN ist anders als beim Lieferanten gespeichert', 'Betrag ist höher als die offene Bestellung', 'Über 1000 Euro: Freigabe nötig', 'Lieferant ist nicht bekannt | IBAN fehlt oder ist ungültig | Keine passende Bestellung',
+    'Rechnung ist nicht an uns gerichtet | Keine passende Bestellung', 'Datei ist nicht lesbar']);
 });
-test('limits are exact', () => {
-  assert.deepEqual(regeln({ Menge: '500', Einzelpreis: '2' }), []);
-  assert.deepEqual(regeln({ Menge: '500', Einzelpreis: '2,01' }), [8]);
-  assert.deepEqual(regeln({ Menge: '501', Einzelpreis: '0.01' }), [6]);
-  assert.deepEqual(regeln({ Menge: '0' }), [6]);
-  assert.deepEqual(regeln({ Menge: '-5' }), [6]);
-  assert.deepEqual(regeln({ Einzelpreis: '0' }), [7]);
+test('the official checker accepts ten invoices, also the forged one', () => {
+  assert.equal(rechnungen.filter((r) => r.offiziell).length, 10);
+  assert.equal(rechnungen.find((r) => r.datei === '07_neue_iban.xml').offiziell, true);
 });
-test('leap years are handled', () => {
-  assert.deepEqual(regeln({ Datum: '2028-02-29' }), []);
-  assert.deepEqual(regeln({ Datum: '2026-02-29' }), [4]);
-});
-test('empty form names every required field once', () => {
-  assert.deepEqual(pruefen({}).gruende.map((g) => g.regel), [1]);
-});
-test('wrong number format and known number', () => {
-  assert.deepEqual(regeln({ 'Formular-Nr': 'ba-1' }), [2]);
-  assert.deepEqual(regeln({}, ['BA-2026-001']), [3]);
+test('the person gets the telephone number from the own list, not the one on the forged invoice', () => {
+  const i = rechnungen.findIndex((r) => r.datei === '07_neue_iban.xml'), aufDerRechnung = rechnungen[i].xml.match(/<cbc:Telephone>([^<]*)/)[1];
+  assert.equal(ergebnisse[i].telefon, listen.lieferanten.find((l) => l.Name === 'Muster Bürobedarf GmbH').Telefon);
+  assert.notEqual(ergebnisse[i].telefon, aufDerRechnung);
 });

@@ -2,68 +2,52 @@
 <html lang="de">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>biosamples-mcp – Anas Haj Naeif</title>
-<meta name="description" content="Aus einem Satz werden geordnete Probendaten: Beschreibung verstehen, fehlende Angaben nachfragen, Datenbank durchsuchen.">
+<title>Proben-Assistent – Anas Haj Naeif</title>
+<meta name="description" content="Aus einem Satz wird ein vollständiger Datensatz für eine Laborprobe. Was fehlt, wird erfragt und nie erfunden.">
 <link rel="canonical" href="https://anas9-8.github.io/biosamples/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://anas9-8.github.io/biosamples/"><meta property="og:title" content="biosamples-mcp – Anas Haj Naeif">
-<meta property="og:description" content="Aus einem Satz werden geordnete Probendaten: Beschreibung verstehen, fehlende Angaben nachfragen, Datenbank durchsuchen."><meta property="og:image" content="https://anas9-8.github.io/biosamples/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website"><meta property="og:url" content="https://anas9-8.github.io/biosamples/"><meta property="og:title" content="Proben-Assistent – Anas Haj Naeif">
+<meta property="og:description" content="Aus einem Satz wird ein vollständiger Datensatz für eine Laborprobe. Was fehlt, wird erfragt und nie erfunden."><meta property="og:image" content="https://anas9-8.github.io/biosamples/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="biosamples.css">
+<link rel="icon" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lab.css"><link rel="stylesheet" href="biosamples.css">
 </head>
-<body>
-<a class="skip" href="#demo">Demo</a>
-<header class="top"><div class="wrap"><a class="brand" href="../">Anas Haj Naeif</a><a href="#ablauf"><span class="de">Ablauf</span><span class="en">Flow</span></a><a href="#demo">Demo</a><button class="btn lang" id="lang" type="button">English</button></div></header>
-<div class="strip"></div>
+<body class="room">
+<a class="skip" href="#eigene"><span class="de">Eigene Probe beschreiben</span><span class="en">Describe your own sample</span></a>
+<header class="top"><div class="wrap"><a class="brand" href="../">Anas Haj Naeif</a><a href="#eigene"><span class="de">Selbst schreiben</span><span class="en">Write your own</span></a><a href="#luecke"><span class="de">Warum</span><span class="en">Why</span></a><a href="#bauplan"><span class="de">Bauplan</span><span class="en">Blueprint</span></a><button class="btn lang" id="lang" type="button">English</button></div></header>
 <main>
-<section class="intro"><div class="wrap">
-<h1><span class="de">Aus einem Satz werden saubere Probendaten</span><span class="en">One sentence becomes clean sample data</span></h1>
-<p class="lead"><span class="de">biosamples-mcp verbindet KI-Assistenten mit BioSamples, der öffentlichen Probendatenbank des EMBL-EBI. Es erkennt Organismus, Gewebe und Krankheit und fragt nach, wenn etwas fehlt.</span><span class="en">biosamples-mcp connects AI assistants to BioSamples, the public sample database of EMBL-EBI. It recognises organism, tissue and disease, and asks when something is missing.</span></p>
-</div></section>
-
-<section class="play" id="demo">
-<div class="stage" id="stage"><p class="stage-off"><span class="de">Dieses Gerät zeigt keine 3D-Grafik. Alle Funktionen der Seite gehen trotzdem.</span><span class="en">This device shows no 3D graphics. Everything on this page still works.</span></p><p class="stage-hint"><span class="de">Zum Drehen ziehen</span><span class="en">Drag to turn</span></p></div>
-<div class="panel"><div id="fehler" class="error" role="alert" hidden></div>
-<label for="text"><span class="de">Probe auf Englisch beschreiben</span><span class="en">Describe a sample in English</span></label><textarea id="text" rows="3" maxlength="500" lang="en">Human liver biopsy from a patient with cirrhosis in Berlin</textarea>
-<div class="row" id="examples" role="group" aria-label="Beispiele / Examples"></div>
-<div id="questions"></div>
-<div id="status" aria-live="polite"></div>
-<button class="btn primary" id="los" type="button"><span class="de">Röhrchen beschriften</span><span class="en">Label the tube</span></button>
+<h1 class="hide">biosamples-mcp: <span class="de">Aus einem Satz werden vollständige Probendaten</span><span class="en">One sentence becomes complete sample data</span></h1>
+<div class="lab" id="lab" data-status="loading">
+<div class="view"><canvas tabindex="0" aria-label="3D"></canvas><div class="load" role="status"><b><span class="de">Das Probenlager wird aufgebaut</span><span class="en">Setting up the sample store</span></b><i></i></div></div>
+<details class="side pane"><summary><span class="q"><span class="de">Was schreibt die Forscherin auf?</span><span class="en">What does the researcher write down?</span></span><b class="chosen"></b></summary><div class="choices" id="wahl"></div><div id="fehler" class="error" role="alert" hidden></div></details>
 </div>
-</section>
 
-<section class="alt" id="ablauf"><div class="wrap">
-<h2><span class="de">Vom Satz zum Datensatz</span><span class="en">From sentence to record</span></h2>
-<ol class="steps">
-<li><button type="button" aria-pressed="true"><b><span class="de">Alles zeigen</span><span class="en">Show everything</span></b><span><span class="de">Die ganze Anlage auf einen Blick</span><span class="en">The whole machine at a glance</span></span></button></li>
-<li><button type="button" aria-pressed="false"><span class="kind"><span class="de">Eingabe</span><span class="en">Input</span></span><b><span class="de">Ein Satz</span><span class="en">A sentence</span></b><span><span class="de">zum Beispiel aus dem Laborbuch</span><span class="en">for example from a lab notebook</span></span></button></li>
-<li><button type="button" aria-pressed="false"><b><span class="de">Erkennen</span><span class="en">Recognise</span></b><span><span class="de">Wortlisten finden Organismus, Gewebe, Krankheit, Jahr und Land.</span><span class="en">Word lists find organism, tissue, disease, year and country.</span></span></button></li>
-<li><button type="button" aria-pressed="false"><b><span class="de">Prüfen</span><span class="en">Check</span></b><span><span class="de">Eine Checkliste zeigt, welche Pflichtangaben fehlen.</span><span class="en">A checklist shows which required details are missing.</span></span></button></li>
-<li><button type="button" aria-pressed="false"><b><span class="de">Nachfragen</span><span class="en">Ask</span></b><span><span class="de">Fehlendes wird erfragt und nie erfunden.</span><span class="en">Missing details are asked for and never made up.</span></span></button></li>
-<li><button type="button" aria-pressed="false"><span class="kind"><span class="de">Ausgabe</span><span class="en">Output</span></span><b><span class="de">Suche oder Vorschau</span><span class="en">Search or preview</span></b><span><span class="de">Treffer aus BioSamples oder ein Datensatz, den ein Mensch bestätigt</span><span class="en">Matches from BioSamples or a record that a person confirms</span></span></button></li>
-</ol>
-<p class="note"><span class="de">Die Erkennung läuft in Ihrem Browser und versteht nur Englisch. Diese Seite sendet nichts an die Datenbank. Kein Projekt des EMBL-EBI.</span><span class="en">Recognition runs in your browser and only understands English. This page sends nothing to the database. Not a project of EMBL-EBI.</span></p>
+<section id="eigene"><div class="wrap two"><div>
+<h2><span class="de">Beschreiben Sie selbst eine Probe</span><span class="en">Describe a sample yourself</span></h2>
+<label for="satz"><span class="de">Ein Satz auf Deutsch oder Englisch</span><span class="en">One sentence in German or English</span></label><textarea id="satz" rows="4" maxlength="400"></textarea>
+<label class="tick"><input type="checkbox" id="mensch"><span class="de">Auch Alter und Geschlecht verlangen (Checkliste für Menschen)</span><span class="en">Also require age and sex (checklist for humans)</span></label>
+<div id="fragen" aria-live="polite"></div>
+<button class="btn primary" id="los" type="button"><span class="de">Oben im Probenlager ansehen</span><span class="en">Watch it in the sample store above</span></button>
+</div><div><h3><span class="de">Das wurde verstanden</span><span class="en">This was understood</span></h3><div id="felder"></div><details id="datensatz"><summary><span class="de">Fertiger Datensatz im Format des Archivs</span><span class="en">Finished record in the format of the archive</span></summary><pre tabindex="0"></pre></details></div></div></section>
+
+<section class="alt" id="luecke"><div class="wrap">
+<h2><span class="de">Die Lücke: Niemand weiß mehr, woher die Probe kommt</span><span class="en">The gap: nobody knows where the sample came from</span></h2>
+<div class="gap"><p class="big" id="zahl"></p><div><p id="gemessen"></p><p><span class="de">Solche Proben kann später niemand sicher wiederverwenden. Darum fragt dieses Werkzeug sofort nach, solange die Forscherin es noch weiß.</span><span class="en">Nobody can safely reuse such samples later. That is why this tool asks right away, while the researcher still knows.</span></p></div></div>
+<div class="scroll" id="archiv"></div>
+<p><span class="de">Das EMBL-EBI hat genau dafür 2026 ein Projektthema ausgeschrieben: Probendaten mit einem KI-Assistenten beschreiben und finden.</span><span class="en">In 2026, EMBL-EBI published a project idea for exactly this: describing and finding sample data with an AI assistant.</span> <a href="https://www.ebi.ac.uk/about/events/events/public-event/2025/2026-google-summer-of-code/"><span class="de">Projektideen des EMBL-EBI</span><span class="en">Project ideas of EMBL-EBI</span></a></p>
 </div></section>
 
-<section><div class="wrap">
-<h2><span class="de">Der erkannte Datensatz</span><span class="en">The recognised record</span></h2>
-<div class="card"><div id="record"></div></div>
+<section><div class="wrap"><h2><span class="de">Was hat das mit KI zu tun?</span><span class="en">What does this have to do with AI?</span></h2>
+<p><span class="de">Ein KI-Assistent kann gut reden, aber er rät manchmal. Dieses Werkzeug gibt ihm über die offene Schnittstelle MCP drei Aufgaben: Probe beschreiben, Archiv durchsuchen, Probe lesen. Geprüft wird mit festen Regeln und Wortlisten. Bei zwei möglichen Antworten entscheidet nie der Computer, sondern der Mensch.</span><span class="en">An AI assistant is good at talking, but it sometimes guesses. This tool gives it three tasks through the open interface MCP: describe a sample, search the archive, read a sample. Checks use fixed rules and word lists. If two answers are possible, the computer never decides. The person does.</span></p>
 </div></section>
 
-<section class="alt"><div class="wrap">
-<h2><span class="de">In der Datenbank suchen</span><span class="en">Search the database</span></h2>
-<p><span class="tag off"><span class="de">Aufgezeichnete Demo</span><span class="en">Recorded demo</span></span> <span id="recorded"></span></p>
-<div class="row" id="searches" role="group" aria-label="Suche / Search"></div>
-<div class="card results"><div id="results"></div></div>
+<section class="alt" id="bauplan"><div class="wrap">
+<h2><span class="de">Bauplan</span><span class="en">Blueprint</span></h2>
+<figure class="plan"><div class="scroll"><img class="de" src="prozess.de.svg" alt="BPMN-Plan: Satz zur Probe, Angaben erkennen, Checkliste prüfen, nach der Lücke fragen, Datensatz bauen, Mensch reicht ein" loading="lazy"><img class="en" src="prozess.en.svg" alt="BPMN plan: sentence about the sample, recognise facts, apply the checklist, ask about the gap, build the record, a person submits it" loading="lazy"></div>
+<figcaption><span class="de">BPMN 2.0, die übliche Sprache für Prozesse. <a href="prozess.de.bpmn" download>Datei herunterladen</a> und zum Beispiel auf <a href="https://demo.bpmn.io/">bpmn.io</a> öffnen.</span><span class="en">BPMN 2.0, the usual language for processes. <a href="prozess.en.bpmn" download>Download the file</a> and open it, for example, at <a href="https://demo.bpmn.io/">bpmn.io</a>.</span></figcaption></figure>
 </div></section>
 
-<section><div class="wrap">
-<h2><span class="de">Was das Projekt nicht kann</span><span class="en">What this project does not do</span></h2>
-<ul><li><span class="de">Es kennt nur die Wörter auf seinen Listen: drei Organismen, zwölf Gewebe, elf Krankheiten.</span><span class="en">It only knows the words on its lists: three organisms, twelve tissues, eleven diseases.</span></li>
-<li><span class="de">Land und Jahr werden erkannt, aber bei der Suche nicht als Filter benutzt.</span><span class="en">Country and year are recognised but not used as search filters.</span></li>
-<li><span class="de">Das Einreichen ist abgeschaltet, bis ein Mensch es für echte Proben einschaltet.</span><span class="en">Submitting is switched off until a person enables it for real samples.</span></li>
-</ul>
-<p><span class="de">Mit Hilfe von KI-Werkzeugen gebaut.</span><span class="en">Built with the help of AI tools.</span> <a href="https://github.com/Anas9-8/biosamples-mcp"><span class="de">Code auf GitHub</span><span class="en">Code on GitHub</span></a></p>
-</div></section>
+<section><div class="wrap"><h2><span class="de">Was echt ist und was nicht</span><span class="en">What is real and what is not</span></h2>
+<p><span class="de">Die Erkennung läuft wirklich, in Ihrem Browser. Sie gibt dieselben Antworten wie der Python-Code, das prüft ein Test. Sie kennt nur ihre Wortlisten: 3 Lebewesen, 16 Materialien, 14 Einträge für Krankheiten, 17 Länder. Die Zahlen aus dem Archiv sind aufgezeichnet. Nichts wird gesendet, auch nicht an das Archiv: Eine Nummer bekommt eine Probe erst, wenn ein Mensch sie dort selbst einreicht. Kein Projekt des EMBL-EBI.</span><span class="en">The recognition really runs, in your browser. It gives the same answers as the Python code, which a test checks. It only knows its word lists: 3 organisms, 16 materials, 14 entries for diseases, 17 countries. The numbers from the archive are recorded. Nothing is sent, not even to the archive: a sample only gets a number when a person submits it there. Not a project of EMBL-EBI.</span></p>
+<p><span class="de">Mit Hilfe von KI-Werkzeugen gebaut. 3D mit Blender, Oberflächen und Licht von Poly Haven (CC0).</span><span class="en">Built with the help of AI tools. 3D with Blender, surfaces and light from Poly Haven (CC0).</span> <a href="https://github.com/Anas9-8/biosamples-mcp"><span class="de">Code auf GitHub</span><span class="en">Code on GitHub</span></a></p></div></section>
 </main>
 <footer><div class="wrap"><a href="../"><span class="de">Zurück zur Übersicht</span><span class="en">Back to overview</span></a></div></footer>
 <script type="module" src="biosamples.js"></script>

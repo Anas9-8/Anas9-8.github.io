@@ -2,75 +2,68 @@
 <html lang="de">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HealthAlliance – Anas Haj Naeif</title>
-<meta name="description" content="Ein echtes, schwaches Vorhersagemodell zum Ausprobieren: Wer kommt nach der Entlassung wieder ins Krankenhaus?">
+<title>Nachsorge-Liste – Anas Haj Naeif</title>
+<meta name="description" content="Wer braucht nach dem Krankenhaus zuerst einen Anruf? Feste Pflichten, eine Reihenfolge vom Modell, entschieden von Menschen.">
 <link rel="canonical" href="https://anas9-8.github.io/healthalliance/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://anas9-8.github.io/healthalliance/"><meta property="og:title" content="HealthAlliance – Anas Haj Naeif">
-<meta property="og:description" content="Ein echtes, schwaches Vorhersagemodell zum Ausprobieren: Wer kommt nach der Entlassung wieder ins Krankenhaus?"><meta property="og:image" content="https://anas9-8.github.io/healthalliance/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website"><meta property="og:url" content="https://anas9-8.github.io/healthalliance/"><meta property="og:title" content="Nachsorge-Liste – Anas Haj Naeif">
+<meta property="og:description" content="Wer braucht nach dem Krankenhaus zuerst einen Anruf? Feste Pflichten, eine Reihenfolge vom Modell, entschieden von Menschen."><meta property="og:image" content="https://anas9-8.github.io/healthalliance/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="healthalliance.css">
+<link rel="icon" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lab.css"><link rel="stylesheet" href="healthalliance.css">
 </head>
-<body>
-<a class="skip" href="#demo">Demo</a>
-<header class="top"><div class="wrap"><a class="brand" href="../">Anas Haj Naeif</a><a href="#ablauf"><span class="de">Ablauf</span><span class="en">Flow</span></a><a href="#demo">Demo</a><button class="btn lang" id="lang" type="button">English</button></div></header>
-<div class="strip"></div>
+<body class="room">
+<a class="skip" href="#liste"><span class="de">Zur Liste</span><span class="en">To the list</span></a>
+<header class="top"><div class="wrap"><a class="brand" href="../">Anas Haj Naeif</a><a href="#liste"><span class="de">Liste</span><span class="en">List</span></a><a href="#nutzen"><span class="de">Nutzen</span><span class="en">Benefit</span></a><a href="#bauplan"><span class="de">Bauplan</span><span class="en">Blueprint</span></a><button class="btn lang" id="lang" type="button">English</button></div></header>
 <main>
-<section class="intro"><div class="wrap">
-<h1><span class="de">Ein Modell, das ehrlich zeigt, wie oft es falsch liegt</span><span class="en">A model that shows honestly how often it is wrong</span></h1>
-<p class="lead"><span class="de">HealthAlliance schätzt, ob jemand innerhalb von 30 Tagen nach der Entlassung wieder ins Krankenhaus kommt. Das Projekt zeigt den ganzen Weg von Rohdaten über Training bis zur geprüften Antwort.</span><span class="en">HealthAlliance estimates whether someone returns to hospital within 30 days of discharge. The project shows the whole path from raw data to training to a recorded answer.</span></p>
-</div></section>
-
-<section class="play" id="demo">
-<div class="stage" id="stage"><p class="stage-off"><span class="de">Dieses Gerät zeigt keine 3D-Grafik. Alle Funktionen der Seite gehen trotzdem.</span><span class="en">This device shows no 3D graphics. Everything on this page still works.</span></p><p class="stage-hint"><span class="de">Zum Drehen ziehen</span><span class="en">Drag to turn</span></p></div>
-<div class="panel"><div id="fehler" class="error" role="alert" hidden></div>
-<form id="form" novalidate>
-<h2 class="ph"><span class="de">Eine erfundene Person einschätzen</span><span class="en">Assess an invented person</span></h2>
-<div class="slide"><label for="age"><span class="de">Alter in Jahren</span><span class="en">Age in years</span></label><output for="age"></output><input type="range" id="age" min="5" max="95" value="65"></div>
-<div class="slide"><label for="stays"><span class="de">Krankenhausaufenthalte im letzten Jahr</span><span class="en">Hospital stays in the past year</span></label><output for="stays"></output><input type="range" id="stays" min="0" max="10" value="1"></div>
-<div class="slide"><label for="diag"><span class="de">Anzahl der Diagnosen</span><span class="en">Number of diagnoses</span></label><output for="diag"></output><input type="range" id="diag" min="1" max="16" value="7"></div>
-<div class="slide"><label for="med"><span class="de">Anzahl der Medikamente</span><span class="en">Number of medications</span></label><output for="med"></output><input type="range" id="med" min="1" max="60" value="15"></div>
-<fieldset><legend class="label"><span class="de">Geschlecht im Datensatz</span><span class="en">Sex in the dataset</span></legend><label><input type="radio" name="sex" value="0" checked><span class="de">weiblich</span><span class="en">female</span></label><label><input type="radio" name="sex" value="1"><span class="de">männlich</span><span class="en">male</span></label></fieldset>
-<div class="row"><button class="btn" type="button" id="low"><span class="de">Wenige Aufenthalte</span><span class="en">Few stays</span></button><button class="btn" type="button" id="high"><span class="de">Viele Aufenthalte</span><span class="en">Many stays</span></button></div>
-</form>
-<div id="answer" aria-live="polite"><p class="empty"><span class="de">Modell wird geladen …</span><span class="en">Loading model …</span></p></div>
+<h1 class="hide">HealthAlliance: <span class="de">Wer braucht nach dem Krankenhaus zuerst einen Anruf?</span><span class="en">Who needs a call first after hospital?</span></h1>
+<div class="lab" id="lab" data-status="loading">
+<div class="view"><canvas tabindex="0" aria-label="3D"></canvas><div class="load" role="status"><b><span class="de">Das Zimmer wird aufgebaut</span><span class="en">Setting up the room</span></b><i></i></div></div>
+<details class="side pane"><summary><span class="q"><span class="de">Wer geht heute nach Hause?</span><span class="en">Who goes home today?</span></span><b class="chosen"></b></summary><div class="choices two-up" id="wahl"></div>
+<div class="extra"><label for="capacity"><span class="de">So viele Anrufe schafft das Team:</span><span class="en">The team can make this many calls:</span> <output for="capacity"></output></label><input id="capacity" type="range" min="0" max="6" value="2"></div>
+<div id="fehler" class="error" role="alert" hidden></div></details>
 </div>
-</section>
 
-<section class="alt" id="ablauf"><div class="wrap">
-<h2><span class="de">Von Rohdaten zur Vorhersage</span><span class="en">From raw data to prediction</span></h2>
-<ol class="steps">
-<li><button type="button" aria-pressed="true"><b><span class="de">Alles zeigen</span><span class="en">Show everything</span></b><span><span class="de">Die ganze Anlage auf einen Blick</span><span class="en">The whole machine at a glance</span></span></button></li>
-<li><button type="button" aria-pressed="false"><span class="kind"><span class="de">Eingabe</span><span class="en">Input</span></span><b><span class="de">101.763 Aufenthalte</span><span class="en">101,763 stays</span></b><span><span class="de">Öffentlicher Diabetes-Datensatz (UCI)</span><span class="en">Public diabetes dataset (UCI)</span></span></button></li>
-<li><button type="button" aria-pressed="false"><b><span class="de">Aufbereiten</span><span class="en">Prepare</span></b><span><span class="de">DVC führt die Schritte immer gleich aus. Fünf Merkmale bleiben übrig.</span><span class="en">DVC repeats the steps identically. Five features remain.</span></span></button></li>
-<li><button type="button" aria-pressed="false"><b><span class="de">Trainieren</span><span class="en">Train</span></b><span><span class="de">100 Entscheidungsbäume. MLflow speichert jede Version mit ihren Messwerten.</span><span class="en">100 decision trees. MLflow stores every version with its scores.</span></span></button></li>
-<li><button type="button" aria-pressed="false"><b><span class="de">Bereitstellen</span><span class="en">Serve</span></b><span><span class="de">Eine FastAPI-Schnittstelle rechnet und schreibt jede Antwort in die Datenbank.</span><span class="en">A FastAPI service calculates and writes every answer to the database.</span></span></button></li>
-<li><button type="button" aria-pressed="false"><span class="kind"><span class="de">Ausgabe</span><span class="en">Output</span></span><b><span class="de">Wert und Stufe</span><span class="en">Score and level</span></b><span><span class="de">Niedrig, mittel oder hoch, mit Modellversion</span><span class="en">Low, medium or high, with the model version</span></span></button></li>
-</ol>
-<p class="note"><span class="de">Nur zum Lernen, nicht für Patienten. Das Modell ist zu ungenau für die Medizin. Es wurde mit einem öffentlichen, anonymisierten US-Datensatz von 1999 bis 2008 trainiert.</span><span class="en">For learning only, not for patients. The model is too inaccurate for medicine. It was trained on a public, anonymised US dataset from 1999 to 2008.</span></p>
-</div></section>
-
-<section><div class="wrap">
-<h2><span class="de">Was, wenn es mehr Aufenthalte wären?</span><span class="en">What if there were more stays?</span></h2>
-<p><span class="de">Wert des Modells für dieselbe Person mit 0 bis 10 Aufenthalten im letzten Jahr.</span><span class="en">Model score for the same person with 0 to 10 stays in the past year.</span></p>
-<div class="card"><div id="whatif"></div></div>
+<section id="liste"><div class="wrap">
+<h2><span class="de">Die Liste für heute: Hier entscheiden Sie</span><span class="en">The list for today: you decide here</span></h2>
+<p><span class="de">Die Pflichten links gelten immer. Der Wert des Modells sortiert nur die freiwilligen Anrufe. Wer nicht anruft, schreibt den Grund dazu.</span><span class="en">The duties on the left always apply. The model score only sorts the optional calls. Whoever does not call writes down the reason.</span></p>
+<div id="faelle"></div>
 </div></section>
 
 <section class="alt"><div class="wrap">
-<h2><span class="de">Wie gut ist das Modell wirklich?</span><span class="en">How good is the model really?</span></h2>
-<p><span class="de">Geprüft an 20.353 Aufenthalten, die das Modell beim Training nicht gesehen hat. Als Warnung zählt ein Wert ab 0,50.</span><span class="en">Tested on 20,353 stays the model never saw in training. A score of 0.50 or more counts as a warning.</span></p>
-<div class="truth"><div class="card"><h3><span class="de">Von 100 Warnungen sind richtig:</span><span class="en">Out of 100 warnings, correct:</span></h3><div class="dots" id="d1"></div><p id="t1"></p></div>
-<div class="card"><h3><span class="de">Von 100 echten Fällen erkannt:</span><span class="en">Out of 100 real cases, found:</span></h3><div class="dots" id="d2"></div><p id="t2"></p></div></div>
-<p><span class="de">Der übliche Gesamtwert ROC-AUC ist 0,63. Zufall wäre 0,50, perfekt wäre 1,00. Die Stärke des Projekts ist deshalb der saubere Weg und die Nachvollziehbarkeit, nicht die Vorhersage.</span><span class="en">The usual overall score, ROC-AUC, is 0.63. Chance would be 0.50, perfect would be 1.00. The strength of this project is therefore the clean process and traceability, not the prediction.</span></p>
+<h2><span class="de">Was ändert sich, wenn …?</span><span class="en">What changes if …?</span></h2>
+<p id="wer"></p>
+<form id="form" novalidate>
+<fieldset><legend><span class="de">Das bekommt das Modell</span><span class="en">This is what the model gets</span></legend>
+<div class="slide"><label for="age"><span class="de">Alter in Jahren</span><span class="en">Age in years</span></label><output for="age"></output><input type="range" id="age" min="5" max="95"></div><div class="slide"><label for="stays"><span class="de">Krankenhausaufenthalte im letzten Jahr</span><span class="en">Hospital stays in the past year</span></label><output for="stays"></output><input type="range" id="stays" min="0" max="10"></div><div class="slide"><label for="diag"><span class="de">Anzahl der Diagnosen</span><span class="en">Number of diagnoses</span></label><output for="diag"></output><input type="range" id="diag" min="1" max="16"></div><div class="slide"><label for="med"><span class="de">Medikamente während des Aufenthalts</span><span class="en">Medicines during the stay</span></label><output for="med"></output><input type="range" id="med" min="1" max="60"></div></fieldset>
+<fieldset><legend><span class="de">Das trägt das Team ein</span><span class="en">This is entered by the team</span></legend>
+<div class="slide"><label for="medicines"><span class="de">Medikamente bei der Entlassung</span><span class="en">Medicines at discharge</span></label><output for="medicines"></output><input type="range" id="medicines" min="0" max="15"></div>
+<label class="tick"><input type="checkbox" id="complex"><span class="de">Braucht viel Hilfe nach dem Krankenhaus</span><span class="en">Needs a lot of help after hospital</span></label><label class="tick"><input type="checkbox" id="care"><span class="de">Ein Pflegedienst kommt nach Hause</span><span class="en">A care service visits at home</span></label></fieldset>
+</form>
 </div></section>
 
-<section><div class="wrap">
-<h2><span class="de">Was das Projekt nicht kann</span><span class="en">What this project does not do</span></h2>
-<ul><li><span class="de">Es läuft in keinem Krankenhaus und ist mit keiner Klinik verbunden.</span><span class="en">It runs in no hospital and is not connected to any clinic.</span></li>
-<li><span class="de">Der Wert ist keine echte Wahrscheinlichkeit, sondern nur zum Vergleichen gedacht.</span><span class="en">The score is not a real probability, it only helps to compare.</span></li>
-<li><span class="de">Es ist kein geprüftes Datenschutz- oder Medizinprodukt.</span><span class="en">It is not an audited data protection or medical product.</span></li>
-<li><span class="de">Kubernetes wurde nur in einem kurzlebigen Test-Cluster erprobt, Terraform nie ausgeführt.</span><span class="en">Kubernetes was only tried in a short-lived test cluster, Terraform was never applied.</span></li>
-</ul>
-<p><span class="de">Mit Hilfe von KI-Werkzeugen gebaut.</span><span class="en">Built with the help of AI tools.</span> <a href="https://github.com/Anas9-8/HealthAlliance-DataSpace-MLOps"><span class="de">Code auf GitHub</span><span class="en">Code on GitHub</span></a></p>
+<section id="nutzen"><div class="wrap">
+<h2><span class="de">Was bringt die Reihenfolge?</span><span class="en">What is the order worth?</span></h2>
+<p><span class="de">Gemessen an 20.353 echten, anonymen Aufenthalten, die das Modell beim Lernen nicht gesehen hat. 2.271 Menschen kamen innerhalb von 30 Tagen zurück. Wie viele davon hätte das Team angerufen?</span><span class="en">Measured on 20,353 real, anonymous stays the model did not see while learning. 2,271 people came back within 30 days. How many of them would the team have called?</span></p>
+<div class="share" id="share" role="group" aria-label="Anteil der Anrufe / share of calls"></div>
+<div class="truth"><div class="card"><h3><span class="de">Mit der Liste</span><span class="en">With the list</span></h3><div class="dots" id="d1"></div><p id="t1"></p></div><div class="card"><h3><span class="de">Anrufe per Los</span><span class="en">Calls at random</span></h3><div class="dots" id="d2"></div><p id="t2"></p></div></div>
+<p><b><span class="de">Das ist besser als Zufall, aber nicht genau.</span><span class="en">This is better than chance, but not precise.</span></b> <span class="de">Der übliche Messwert ROC-AUC ist 0,63. Zufall ist 0,50, perfekt ist 1,00. Darum darf das Modell nur sortieren und nie etwas streichen. Ob ein Anruf die Rückkehr verhindert, wurde hier nicht untersucht.</span><span class="en">The usual measure, ROC-AUC, is 0.63. Chance is 0.50, perfect is 1.00. That is why the model may only sort and never cross anything out. Whether a call prevents a return was not studied here.</span></p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<h2><span class="de">Was dahinter läuft</span><span class="en">What runs behind it</span></h2>
+<ol class="behind"><li><b><span class="de">Daten</span><span class="en">Data</span></b> <span class="de">101.763 Aufenthalte aus einem öffentlichen US-Datensatz von 1999 bis 2008 (UCI)</span><span class="en">101,763 stays from a public US dataset from 1999 to 2008 (UCI)</span></li><li><b>DVC, Airflow</b> <span class="de">führen die gleichen Schritte jedes Mal gleich aus</span><span class="en">run the same steps the same way every time</span></li><li><b>MLflow</b> <span class="de">merkt sich jede Version des Modells und ihre Messwerte</span><span class="en">remembers every version of the model and its results</span></li><li><b>FastAPI</b> <span class="de">liefert Liste und Pflichten an andere Programme</span><span class="en">gives list and duties to other programs</span></li><li><b>PostgreSQL</b> <span class="de">speichert jede Entscheidung mit Name, Zeit und Grund</span><span class="en">stores every decision with name, time and reason</span></li></ol>
+<p><span class="de">Die Pflichten sind eine gekürzte Auswahl aus dem</span><span class="en">The duties are a shortened selection from the</span> <a href="https://www.gkv-spitzenverband.de/media/dokumente/krankenversicherung/amb-stat-vers/entlassmanagement/14-aendvb-rahmenvertrag-entlassmanagement-19-11-2025-lesefassung-ohne-anlagen.pdf"><span class="de">Rahmenvertrag Entlassmanagement</span><span class="en">German framework agreement on discharge management</span></a>. <span class="de">Zusätzliche Anrufe sind darin keine Pflicht.</span><span class="en">Extra calls are not a duty in it.</span></p>
+</div></section>
+
+<section id="bauplan"><div class="wrap">
+<h2><span class="de">Bauplan</span><span class="en">Blueprint</span></h2>
+<figure class="plan"><div class="scroll"><img class="de" src="prozess.de.svg" alt="BPMN-Plan: Entlassung geplant, Angaben eintragen, Pflichtschritte nennen, Anrufe sortieren, Mensch ruft an und entscheidet, Entscheidung sichern" loading="lazy"><img class="en" src="prozess.en.svg" alt="BPMN plan: discharge planned, enter the facts, name the required steps, sort the calls, a person calls and decides, store the decision" loading="lazy"></div>
+<figcaption><span class="de">BPMN 2.0, die übliche Sprache für Prozesse. <a href="prozess.de.bpmn" download>Datei herunterladen</a> und zum Beispiel auf <a href="https://demo.bpmn.io/">bpmn.io</a> öffnen.</span><span class="en">BPMN 2.0, the usual language for processes. <a href="prozess.en.bpmn" download>Download the file</a> and open it, for example, at <a href="https://demo.bpmn.io/">bpmn.io</a>.</span></figcaption></figure>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<h2><span class="de">Was echt ist und was nicht</span><span class="en">What is real and what is not</span></h2>
+<p><span class="de">Das Modell ist echt und rechnet in Ihrem Browser. Die sechs Personen sind erfunden. Nichts, was Sie hier eintragen, verlässt Ihr Gerät. Das Projekt läuft in keinem Krankenhaus, ist kein Medizinprodukt und darf nicht für echte Patienten benutzt werden. Kubernetes wurde nur in einem kurzlebigen Test-Cluster erprobt.</span><span class="en">The model is real and calculates in your browser. The six people are invented. Nothing you enter here leaves your device. The project runs in no hospital, is not a medical device and must not be used for real patients. Kubernetes was only tried in a short-lived test cluster.</span></p>
+<p><span class="de">Mit Hilfe von KI-Werkzeugen gebaut. 3D mit Blender, Oberflächen und Licht von Poly Haven (CC0).</span><span class="en">Built with the help of AI tools. 3D with Blender, surfaces and light from Poly Haven (CC0).</span> <a href="https://github.com/Anas9-8/HealthAlliance-DataSpace-MLOps"><span class="de">Code auf GitHub</span><span class="en">Code on GitHub</span></a></p>
 </div></section>
 </main>
 <footer><div class="wrap"><a href="../"><span class="de">Zurück zur Übersicht</span><span class="en">Back to overview</span></a></div></footer>

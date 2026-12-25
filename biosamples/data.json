@@ -1,453 +1,386 @@
 {
- "recorded": "2026-12-24",
  "words": {
-  "organisms": {
-   "human": [
-    "Homo sapiens",
-    9606
+  "organism": {
+   "Homo sapiens": {
+    "taxon": 9606,
+    "words": [
+     "homo sapiens",
+     "human",
+     "humans",
+     "patient",
+     "patients",
+     "patientin",
+     "donor",
+     "spender",
+     "spenderin",
+     "person",
+     "mensch",
+     "menschlich",
+     "menschliche",
+     "menschliches",
+     "man",
+     "woman",
+     "mann",
+     "frau"
+    ]
+   },
+   "Mus musculus": {
+    "taxon": 10090,
+    "words": [
+     "mus musculus",
+     "mouse",
+     "mice",
+     "murine",
+     "maus",
+     "mäuse"
+    ]
+   },
+   "Rattus norvegicus": {
+    "taxon": 10116,
+    "words": [
+     "rattus norvegicus",
+     "rat",
+     "rats",
+     "ratte",
+     "ratten"
+    ]
+   }
+  },
+  "material": {
+   "bone marrow": [
+    "bone marrow",
+    "knochenmark"
    ],
-   "humans": [
-    "Homo sapiens",
-    9606
+   "lymph node": [
+    "lymph node",
+    "lymph nodes",
+    "lymphknoten"
    ],
-   "patient": [
-    "Homo sapiens",
-    9606
+   "blood": [
+    "blood",
+    "blut",
+    "blutprobe",
+    "blutproben"
    ],
-   "woman": [
-    "Homo sapiens",
-    9606
+   "plasma": [
+    "plasma"
    ],
-   "man": [
-    "Homo sapiens",
-    9606
+   "serum": [
+    "serum"
    ],
-   "person": [
-    "Homo sapiens",
-    9606
+   "urine": [
+    "urine",
+    "urin",
+    "urinprobe"
    ],
-   "mouse": [
-    "Mus musculus",
-    10090
+   "saliva": [
+    "saliva",
+    "speichel",
+    "speichelprobe"
    ],
-   "mice": [
-    "Mus musculus",
-    10090
+   "liver": [
+    "liver",
+    "leber",
+    "leberbiopsie"
    ],
-   "murine": [
-    "Mus musculus",
-    10090
+   "kidney": [
+    "kidney",
+    "niere",
+    "nierenbiopsie"
    ],
-   "rat": [
-    "Rattus norvegicus",
-    10116
+   "lung": [
+    "lung",
+    "lunge",
+    "lungenbiopsie"
    ],
-   "rats": [
-    "Rattus norvegicus",
-    10116
+   "brain": [
+    "brain",
+    "gehirn"
+   ],
+   "heart": [
+    "heart",
+    "herz"
+   ],
+   "skin": [
+    "skin",
+    "haut",
+    "hautbiopsie"
+   ],
+   "muscle": [
+    "muscle",
+    "muskel"
+   ],
+   "spleen": [
+    "spleen",
+    "milz"
+   ],
+   "pancreas": [
+    "pancreas",
+    "bauchspeicheldrüse"
    ]
   },
-  "tissues": [
-   "bone marrow",
-   "lymph node",
-   "blood",
-   "liver",
-   "kidney",
-   "lung",
-   "brain",
-   "heart",
-   "skin",
-   "muscle",
-   "spleen",
-   "pancreas"
-  ],
-  "diseases": [
-   "COVID-19",
-   "Alzheimer's",
-   "Parkinson's",
-   "bone marrow cancer",
-   "cancer",
-   "diabetes",
-   "cirrhosis",
-   "leukemia",
-   "tuberculosis",
-   "malaria",
-   "hepatitis"
-  ],
-  "countries": {
-   "london": "United Kingdom",
-   "uk": "United Kingdom",
-   "britain": "United Kingdom",
-   "england": "United Kingdom",
-   "united kingdom": "United Kingdom",
-   "germany": "Germany",
-   "berlin": "Germany",
-   "france": "France",
-   "paris": "France",
-   "italy": "Italy",
-   "rome": "Italy",
-   "spain": "Spain",
-   "madrid": "Spain",
-   "netherlands": "Netherlands",
-   "sweden": "Sweden",
-   "china": "China",
-   "japan": "Japan",
-   "india": "India",
-   "united states": "United States",
-   "usa": "United States",
-   "us": "United States",
-   "america": "United States",
-   "brazil": "Brazil"
+  "disease": {
+   "COVID-19": [
+    "covid-19",
+    "covid",
+    "corona"
+   ],
+   "lung cancer": [
+    "lung cancer",
+    "lungenkrebs"
+   ],
+   "breast cancer": [
+    "breast cancer",
+    "brustkrebs"
+   ],
+   "liver cancer": [
+    "liver cancer",
+    "leberkrebs"
+   ],
+   "cancer": [
+    "cancer",
+    "krebs"
+   ],
+   "leukemia": [
+    "leukemia",
+    "leukaemia",
+    "leukämie"
+   ],
+   "diabetes": [
+    "diabetes",
+    "diabetic"
+   ],
+   "cirrhosis": [
+    "liver cirrhosis",
+    "cirrhosis",
+    "leberzirrhose",
+    "zirrhose"
+   ],
+   "hepatitis": [
+    "hepatitis"
+   ],
+   "tuberculosis": [
+    "tuberculosis",
+    "tuberkulose"
+   ],
+   "malaria": [
+    "malaria"
+   ],
+   "Alzheimer's disease": [
+    "alzheimer's disease",
+    "alzheimer's",
+    "alzheimer"
+   ],
+   "Parkinson's disease": [
+    "parkinson's disease",
+    "parkinson's",
+    "parkinson"
+   ],
+   "healthy": [
+    "healthy",
+    "gesund",
+    "gesunde",
+    "gesunden",
+    "gesunder"
+   ]
+  },
+  "country": {
+   "Germany": {
+    "europe": true,
+    "words": [
+     "germany",
+     "german",
+     "deutschland",
+     "heidelberg",
+     "mannheim",
+     "berlin",
+     "munich",
+     "münchen"
+    ]
+   },
+   "United Kingdom": {
+    "europe": true,
+    "words": [
+     "united kingdom",
+     "uk",
+     "england",
+     "großbritannien",
+     "london",
+     "cambridge"
+    ]
+   },
+   "France": {
+    "europe": true,
+    "words": [
+     "france",
+     "frankreich",
+     "paris"
+    ]
+   },
+   "Italy": {
+    "europe": true,
+    "words": [
+     "italy",
+     "italien",
+     "rome",
+     "rom"
+    ]
+   },
+   "Spain": {
+    "europe": true,
+    "words": [
+     "spain",
+     "spanien",
+     "madrid",
+     "barcelona"
+    ]
+   },
+   "Netherlands": {
+    "europe": true,
+    "words": [
+     "netherlands",
+     "niederlande",
+     "amsterdam"
+    ]
+   },
+   "Sweden": {
+    "europe": true,
+    "words": [
+     "sweden",
+     "schweden",
+     "stockholm"
+    ]
+   },
+   "Switzerland": {
+    "europe": true,
+    "words": [
+     "switzerland",
+     "schweiz",
+     "basel",
+     "zurich",
+     "zürich"
+    ]
+   },
+   "Austria": {
+    "europe": true,
+    "words": [
+     "austria",
+     "österreich",
+     "vienna",
+     "wien"
+    ]
+   },
+   "Denmark": {
+    "europe": true,
+    "words": [
+     "denmark",
+     "dänemark",
+     "copenhagen"
+    ]
+   },
+   "Finland": {
+    "europe": true,
+    "words": [
+     "finland",
+     "finnland",
+     "helsinki"
+    ]
+   },
+   "Poland": {
+    "europe": true,
+    "words": [
+     "poland",
+     "polen",
+     "warsaw"
+    ]
+   },
+   "USA": {
+    "europe": false,
+    "words": [
+     "united states",
+     "usa",
+     "america",
+     "new york",
+     "boston"
+    ]
+   },
+   "China": {
+    "europe": false,
+    "words": [
+     "china",
+     "beijing",
+     "shanghai"
+    ]
+   },
+   "Japan": {
+    "europe": false,
+    "words": [
+     "japan",
+     "tokyo"
+    ]
+   },
+   "India": {
+    "europe": false,
+    "words": [
+     "india",
+     "indien"
+    ]
+   },
+   "Brazil": {
+    "europe": false,
+    "words": [
+     "brazil",
+     "brasilien"
+    ]
+   }
+  },
+  "months": {
+   "january": 1,
+   "januar": 1,
+   "february": 2,
+   "februar": 2,
+   "march": 3,
+   "märz": 3,
+   "april": 4,
+   "may": 5,
+   "mai": 5,
+   "june": 6,
+   "juni": 6,
+   "july": 7,
+   "juli": 7,
+   "august": 8,
+   "september": 9,
+   "october": 10,
+   "oktober": 10,
+   "november": 11,
+   "december": 12,
+   "dezember": 12
   }
  },
- "searches": {
-  "human blood COVID-19 Germany": {
-   "widened": false,
-   "not_filtered": [
-    "geographic_location"
+ "checklists": {
+  "basic": {
+   "required": [
+    "organism",
+    "material",
+    "collection_date",
+    "country"
    ],
-   "rows": [
-    {
-     "accession": "SAMD00536353",
-     "name": "SAMD00536353",
-     "organism": "Homo sapiens",
-     "tissue": "blood",
-     "disease": "COVID-19"
-    },
-    {
-     "accession": "SAMD00536354",
-     "name": "SAMD00536354",
-     "organism": "Homo sapiens",
-     "tissue": "blood",
-     "disease": "COVID-19"
-    },
-    {
-     "accession": "SAMD00536355",
-     "name": "SAMD00536355",
-     "organism": "Homo sapiens",
-     "tissue": "blood",
-     "disease": "COVID-19"
-    },
-    {
-     "accession": "SAMD00536356",
-     "name": "SAMD00536356",
-     "organism": "Homo sapiens",
-     "tissue": "blood",
-     "disease": "COVID-19"
-    },
-    {
-     "accession": "SAMD00536357",
-     "name": "SAMD00536357",
-     "organism": "Homo sapiens",
-     "tissue": "blood",
-     "disease": "COVID-19"
-    },
-    {
-     "accession": "SAMD00536358",
-     "name": "SAMD00536358",
-     "organism": "Homo sapiens",
-     "tissue": "blood",
-     "disease": "COVID-19"
-    }
+   "recommended": [
+    "disease"
    ]
   },
-  "mouse liver 2021": {
-   "widened": false,
-   "not_filtered": [
-    "collection_date"
+  "human": {
+   "required": [
+    "organism",
+    "material",
+    "collection_date",
+    "country",
+    "sex",
+    "age"
    ],
-   "rows": [
-    {
-     "accession": "SAMD00004696",
-     "name": "SAMD00004696",
-     "organism": "Mus musculus",
-     "tissue": "liver",
-     "disease": ""
-    },
-    {
-     "accession": "SAMD00004746",
-     "name": "SAMD00004746",
-     "organism": "Mus musculus",
-     "tissue": "liver",
-     "disease": ""
-    },
-    {
-     "accession": "SAMD00004760",
-     "name": "SAMD00004760",
-     "organism": "Mus musculus",
-     "tissue": "liver",
-     "disease": ""
-    },
-    {
-     "accession": "SAMD00004776",
-     "name": "SAMD00004776",
-     "organism": "Mus musculus",
-     "tissue": "liver",
-     "disease": ""
-    },
-    {
-     "accession": "SAMD00004813",
-     "name": "SAMD00004813",
-     "organism": "Mus musculus",
-     "tissue": "liver",
-     "disease": ""
-    },
-    {
-     "accession": "SAMD00005008",
-     "name": "SAMD00005008",
-     "organism": "Mus musculus",
-     "tissue": "liver",
-     "disease": ""
-    }
-   ]
-  },
-  "human lung cancer": {
-   "widened": false,
-   "not_filtered": [],
-   "rows": [
-    {
-     "accession": "SAMD00807525",
-     "name": "SAMD00807525",
-     "organism": "Homo sapiens",
-     "tissue": "lung",
-     "disease": "Lung adenocarcinoma"
-    },
-    {
-     "accession": "SAMD00807527",
-     "name": "SAMD00807527",
-     "organism": "Homo sapiens",
-     "tissue": "lung",
-     "disease": "Lung adenocarcinoma"
-    },
-    {
-     "accession": "SAMD00807529",
-     "name": "SAMD00807529",
-     "organism": "Homo sapiens",
-     "tissue": "lung",
-     "disease": "Lung adenocarcinoma"
-    },
-    {
-     "accession": "SAMN03387937",
-     "name": "mctp_sample_167",
-     "organism": "Homo sapiens",
-     "tissue": "lung",
-     "disease": "lung_adenocarcinoma"
-    },
-    {
-     "accession": "SAMN03387938",
-     "name": "mctp_sample_159",
-     "organism": "Homo sapiens",
-     "tissue": "lung",
-     "disease": "lung_carcinoma"
-    },
-    {
-     "accession": "SAMN03388022",
-     "name": "mctp_sample_72",
-     "organism": "Homo sapiens",
-     "tissue": "lung",
-     "disease": "lung_adenocarcinoma"
-    }
-   ]
-  },
-  "rat brain": {
-   "widened": false,
-   "not_filtered": [],
-   "rows": [
-    {
-     "accession": "SAMD00160318",
-     "name": "SAMD00160318",
-     "organism": "Rattus norvegicus",
-     "tissue": "brain",
-     "disease": "normal"
-    },
-    {
-     "accession": "SAMD00160319",
-     "name": "SAMD00160319",
-     "organism": "Rattus norvegicus",
-     "tissue": "brain",
-     "disease": "normal"
-    },
-    {
-     "accession": "SAMD00160320",
-     "name": "SAMD00160320",
-     "organism": "Rattus norvegicus",
-     "tissue": "brain",
-     "disease": "normal"
-    },
-    {
-     "accession": "SAMD00160321",
-     "name": "SAMD00160321",
-     "organism": "Rattus norvegicus",
-     "tissue": "brain",
-     "disease": "normal"
-    },
-    {
-     "accession": "SAMD00160322",
-     "name": "SAMD00160322",
-     "organism": "Rattus norvegicus",
-     "tissue": "brain",
-     "disease": "normal"
-    },
-    {
-     "accession": "SAMD00160323",
-     "name": "SAMD00160323",
-     "organism": "Rattus norvegicus",
-     "tissue": "brain",
-     "disease": "normal"
-    }
+   "recommended": [
+    "disease"
    ]
   }
- },
- "cases": [
-  {
-   "text": "human blood COVID-19 Germany",
-   "extracted": {
-    "organism": "Homo sapiens",
-    "taxon_id": 9606,
-    "tissue": "blood",
-    "disease": "COVID-19",
-    "geographic_location": "Germany"
-   },
-   "missing": [
-    "collection_date"
-   ]
-  },
-  {
-   "text": "mouse liver 2021",
-   "extracted": {
-    "organism": "Mus musculus",
-    "taxon_id": 10090,
-    "tissue": "liver",
-    "collection_date": "2021"
-   },
-   "missing": []
-  },
-  {
-   "text": "human lung cancer",
-   "extracted": {
-    "organism": "Homo sapiens",
-    "taxon_id": 9606,
-    "tissue": "lung",
-    "disease": "cancer"
-   },
-   "missing": [
-    "collection_date"
-   ]
-  },
-  {
-   "text": "rat brain",
-   "extracted": {
-    "organism": "Rattus norvegicus",
-    "taxon_id": 10116,
-    "tissue": "brain"
-   },
-   "missing": [
-    "collection_date"
-   ]
-  },
-  {
-   "text": "Human liver biopsy from London 2023 with cirrhosis",
-   "extracted": {
-    "organism": "Homo sapiens",
-    "taxon_id": 9606,
-    "tissue": "liver",
-    "disease": "cirrhosis",
-    "collection_date": "2023",
-    "geographic_location": "United Kingdom"
-   },
-   "missing": []
-  },
-  {
-   "text": "please send us human blood",
-   "extracted": {
-    "organism": "Homo sapiens",
-    "taxon_id": 9606,
-    "tissue": "blood"
-   },
-   "missing": [
-    "collection_date"
-   ]
-  },
-  {
-   "text": "human blood, US",
-   "extracted": {
-    "organism": "Homo sapiens",
-    "taxon_id": 9606,
-    "tissue": "blood",
-    "geographic_location": "United States"
-   },
-   "missing": [
-    "collection_date"
-   ]
-  },
-  {
-   "text": "Mice, bone marrow, leukemia",
-   "extracted": {
-    "organism": "Mus musculus",
-    "taxon_id": 10090,
-    "tissue": "bone marrow",
-    "disease": "leukemia"
-   },
-   "missing": [
-    "collection_date"
-   ]
-  },
-  {
-   "text": "45-year-old female patient, blood, diabetes, Berlin 2024",
-   "extracted": {
-    "organism": "Homo sapiens",
-    "taxon_id": 9606,
-    "tissue": "blood",
-    "disease": "diabetes",
-    "collection_date": "2024",
-    "geographic_location": "Germany",
-    "age": "45",
-    "sex": "female"
-   },
-   "missing": []
-  },
-  {
-   "text": "sample delivered yesterday",
-   "extracted": {},
-   "missing": [
-    "organism",
-    "taxon_id",
-    "tissue",
-    "collection_date"
-   ]
-  },
-  {
-   "text": "",
-   "extracted": {},
-   "missing": [
-    "organism",
-    "taxon_id",
-    "tissue",
-    "collection_date"
-   ]
-  },
-  {
-   "text": "RAT kidney 1999 Paris",
-   "extracted": {
-    "organism": "Rattus norvegicus",
-    "taxon_id": 10116,
-    "tissue": "kidney",
-    "collection_date": "1999",
-    "geographic_location": "France"
-   },
-   "missing": []
-  },
-  {
-   "text": "woman with Alzheimer's, brain, 2019, uk",
-   "extracted": {
-    "organism": "Homo sapiens",
-    "taxon_id": 9606,
-    "tissue": "brain",
-    "disease": "Alzheimer's",
-    "collection_date": "2019",
-    "geographic_location": "United Kingdom"
-   },
-   "missing": []
-  }
- ]
+ }
 }

@@ -1,91 +1,79 @@
-// Documents, passages and a computer that is not connected to the internet.
-import { THREE, FONT, createStage, makeKit, setLamp, write } from '../assets/stage.js';
+// A question to the laboratory instructions: binders, a laptop without network cable, and the original page as proof.
+import { createMotion, loadEquipment, screen } from '../assets/kit.js';
 import { t } from '../assets/site.js';
 
-export const FILES = [['rechnung_2024_001.pdf', 'Rechnung', 'Invoice'], ['vertrag_dienstleistung_2024.pdf', 'Vertrag', 'Contract'], ['datenblatt_produkt_x200.pdf', 'Datenblatt', 'Data sheet'], ['acme_it_security_policy.pdf', 'Richtlinie', 'Policy']];
-const COLORS = ['#2d3a94', '#2c9a63', '#b86a00', '#a3352b'], SLOT = (i) => [-0.75, 2.35 - i * 0.62, 0.42];
-export const VIEWS = {
-  all: { target: [0.1, 1.15, 0.1], from: [0.12, 0.42, 1], w: 14, h: 5.4 },
-  input: { target: [-5, 1.2, 0.2], from: [-0.15, 0.4, 1], w: 4, h: 3 },
-  split: { target: [-3, 1.4, 0.2], from: [-0.2, 0.4, 1], w: 6, h: 3.8 },
-  search: { target: [-0.75, 1.6, 0.3], from: [-0.1, 0.18, 1], w: 4.2, h: 3.4 },
-  answer: { target: [2.4, 1.3, 0.2], from: [-0.1, 0.3, 1], w: 4.4, h: 3.4 },
-  output: { target: [4.9, 1.95, -0.2], from: [0.02, 0.14, 1], w: 4.3, h: 3.1 },
-};
+// where the camera stands, where it looks, and how many metres (width, height) have to be visible
+export const CAMERAS = [
+  [[0.5, 1.66, 2.6], [0.25, 1.42, -0.4], [3.5, 1.75], 50], [[-0.62, 1.28, 0.75], [-0.79, 1.06, 0], [0.42, 0.36]], [[0.1, 1.24, 0.7], [0.1, 1.035, -0.08], [0.4, 0.27]],
+  [[-0.38, 1.4, 1.15], [-0.36, 1.05, 0], [1.25, 0.36]], [[0.1, 1.24, 0.7], [0.1, 1.035, -0.08], [0.4, 0.27]], [[0.77, 1.5, 0.34], [0.77, 0.93, 0.055], [0.27, 0.27]]];
+const FONT = 'Archivo, system-ui, sans-serif', BINDER = { 'SOP-007_2': 's07', 'SOP-012_1': 's12a', 'SOP-012_2': 's12b', 'SOP-015_1': 's15', 'SOP-021_3': 's21' };
+const key = (d) => `${d.doc_id}_${d.version}`;
 
-export function buildMachine(kit) {
-  const { mat, box, cyl, at, group, picture, lamp, std } = kit, root = new THREE.Group();
-  root.add(at(box(14.4, 0.3, 5, mat.bench, 0.05), 0, 0.15, 0.2));
+function put(c, s, x, y, size, { bold, color = '#1a2233', max, align = 'left' } = {}) { c.font = `${bold ? 700 : 400} ${size}px ${FONT}`; c.fillStyle = color; c.textAlign = align; c.fillText(s, x, y, max); }
+const clean = (canvas, color) => { const c = canvas.getContext('2d'); c.fillStyle = color; c.fillRect(0, 0, canvas.width, canvas.height); return c; };
+/** Writes text with line breaks and returns the next free line. */
+function lines(c, text, x, y, size, width, options = {}) {
+  c.font = `${options.bold ? 700 : 400} ${size}px ${FONT}`; const step = size * 1.34;
+  for (const row of text.split('\n')) { let now = ''; for (const word of row.split(/\s+/)) { if (now && c.measureText(`${now} ${word}`).width > width) { put(c, now, x, y, size, options); y += step; now = word; } else now = now ? `${now} ${word}` : word; } if (now) { put(c, now, x, y, size, options); y += step; } }
+  return y;
+}
+const day = (iso) => iso.split('-').reverse().join('.');
 
-  // Four documents in a stand
-  root.add(at(box(2.6, 0.3, 2.6, mat.dark, 0.06), -5.2, 0.45, 0.1));
-  const docs = FILES.map(([, de, en], i) => {
-    const page = picture(1.7, 1.9, 680, 760, (c, W, H) => {
-      c.fillStyle = '#fffefb'; c.fillRect(0, 0, W, H); c.fillStyle = COLORS[i]; c.fillRect(0, 0, W, 150); write(c, t(de, en), 40, 102, 600, `700 76px ${FONT}`, '#fff');
-      c.fillStyle = '#cdd2e0'; for (let l = 0; l < 11; l++) c.fillRect(40, 200 + l * 48, 600 - ((l * 97 + i * 60) % 260), 16);
-    });
-    const doc = at(group(at(box(1.74, 1.94, 0.035, mat.paper, 0.008), 0, 0, -0.02), page), -5.45 + i * 0.17, 1.55 - i * 0.05, -0.75 + i * 0.52); doc.rotation.set(-0.16, 0.16, 0); root.add(doc); return page;
-  });
-
-  // Shelf with the three best passages
-  root.add(at(box(3, 0.24, 1.1, mat.shell, 0.07), -0.75, 0.42, 0.2), at(box(2.9, 2.5, 0.12, mat.shell, 0.06), -0.75, 1.75, -0.1));
-  for (let i = 0; i < 3; i++) root.add(at(box(2.7, 0.05, 0.42, mat.brushed, 0.015), -0.75, 2.05 - i * 0.62, 0.15));
-  const head = picture(2.6, 0.26, 1040, 104, (c, W, H) => { c.fillStyle = '#e9ecf4'; c.fillRect(0, 0, W, H); write(c, t('Die drei besten Textstellen', 'The three best passages'), 14, 74, 1010, `700 60px ${FONT}`); }); root.add(at(head, -0.75, 2.84, -0.03));
-  const eye = lamp('#ffd66b'), beam = at(box(2.6, 0.05, 0.05, eye, 0.02), -0.75, 2.62, 0.5); root.add(beam);
-
-  // The computer: glass side, turning fan. The network cable lies unplugged in front of it
-  root.add(at(box(1.5, 2, 1.9, mat.dark, 0.09), 2.35, 1.32, -0.1));
-  const inside = lamp('#6fa3ff'), fan = at(group(...[0, 1, 2, 3, 4, 5, 6].map((i) => { const b = at(box(0.13, 0.36, 0.02, inside, 0.01), Math.sin(i * 0.898) * 0.25, Math.cos(i * 0.898) * 0.25, 0); b.rotation.set(0, 0.5, -i * 0.898); return b; }), (() => { const c = cyl(0.1, 0.06, mat.steel); c.rotation.x = Math.PI / 2; return c; })()), 2.35, 1.72, 0.88);
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.035, 16, 48), mat.steel); ring.castShadow = true;
-  const name = picture(1.2, 0.46, 480, 184, (c, W, H) => { c.fillStyle = '#23283f'; c.fillRect(0, 0, W, H); c.textAlign = 'center'; write(c, t('Eigener Rechner', 'Own computer'), W / 2, 74, 460, `700 54px ${FONT}`, '#fff'); write(c, t('ohne Internet', 'no internet'), W / 2, 146, 460, `500 50px ${FONT}`, '#c8d0ee'); });
-  root.add(fan, at(ring, 2.35, 1.72, 0.87), at(name, 2.35, 0.78, 0.858));
-  const cable = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[5.9, 0.34, 1.9], [5, 0.34, 2.3], [4.2, 0.34, 1.7], [3.5, 0.34, 2.1], [2.95, 0.36, 1.9]].map((p) => new THREE.Vector3(...p))), 60, 0.045, 12), std('#e0a02a', 0.5)); cable.castShadow = true;
-  const plug = at(box(0.3, 0.13, 0.17, mat.glass, 0.02), 2.8, 0.37, 1.86); plug.rotation.y = 0.35; root.add(cable, plug, at(box(0.16, 0.1, 0.13, mat.shell, 0.02), 2.85, 0.37, 1.88));
-
-  // Screen with question and answer
-  const screen = picture(3.2, 2, 1280, 800, (c, W, H, question = '', answer = '') => {
-    c.fillStyle = '#111629'; c.fillRect(0, 0, W, H);
-    const block = (text, y, size, weight, color, lines) => { c.font = `${weight} ${size}px ${FONT}`; let line = '', n = 0; for (const word of text.split(/\s+/)) { if (line && c.measureText(`${line} ${word}`).width > W - 110) { if (++n >= lines) { write(c, `${line} …`, 54, y, W - 100, `${weight} ${size}px ${FONT}`, color); return y; } write(c, line, 54, y, W - 100, `${weight} ${size}px ${FONT}`, color); line = word; y += size * 1.28; } else line = line ? `${line} ${word}` : word; } write(c, line, 54, y, W - 100, `${weight} ${size}px ${FONT}`, color); return y; };
-    const y = block(question, 96, 50, 400, '#aab2d0', 3); block(answer, y + 116, 66, 700, '#ffffff', 5);
-  }, true);
-  root.add(at(kit.monitor(3.2, 2, screen), 5, 2.2, -0.5));
-  root.add(at(kit.keyboard(), 4.75, 0.3, 1.05), at(kit.mouse(), 6.2, 0.31, 1.1), ...kit.slots(8, 0.9, 2.35, 1.22, 0.858, 0.03), ...kit.screws([[1.7, 2.2, 0.852], [3, 2.2, 0.852], [1.7, 0.45, 0.852], [3, 0.45, 0.852]]));
-  const relabel = (question, answer) => { docs.forEach((d) => d.draw()); head.draw(); name.draw(); screen.draw(question, answer); };
-  relabel();
-  return { root, beam, eye, inside, fan, screen, relabel };
+export function drawSpine(canvas, d, old) {
+  const c = clean(canvas, '#fbfbf8'), W = canvas.width, H = canvas.height; c.fillStyle = old ? '#b3261e' : '#1c6b46'; c.fillRect(0, 0, W, 90); put(c, t(old ? 'ALT' : 'GÜLTIG', old ? 'OLD' : 'VALID'), W / 2, 62, 46, { bold: true, color: '#fff', align: 'center', max: W - 16 });
+  put(c, d.doc_id.replace('SOP-', ''), W / 2, 190, 88, { bold: true, align: 'center', max: W - 14 }); put(c, `V ${d.version}`, W / 2, 262, 54, { align: 'center' });
+  c.save(); c.translate(W / 2 + 22, H - 34); c.rotate(-Math.PI / 2); put(c, d.title, 0, 0, 62, { bold: true, max: H - 340 }); c.restore();
+}
+/** step: 0 waiting, 1 question, 2 passages found, 3 answer */
+function drawLaptop(canvas, w, step, typed = 1) {
+  const c = clean(canvas, '#f4f7fa'), W = canvas.width, r = w.row; c.fillStyle = '#12263a'; c.fillRect(0, 0, W, 86); put(c, t('Frage an die Arbeitsanweisungen', 'Question to the working instructions'), 40, 57, 38, { bold: true, color: '#fff' }); put(c, t('ohne Internet', 'no internet'), W - 40, 57, 30, { color: '#9fe0bd', align: 'right', bold: true });
+  if (!r) { put(c, t('Bereit', 'Ready'), W / 2, 440, 60, { align: 'center', color: '#5d6b7a' }); return; }
+  c.fillStyle = '#dcebf7'; c.beginPath(); c.roundRect(36, 116, W - 72, 160, 22); c.fill(); lines(c, r.question.slice(0, Math.ceil(r.question.length * typed)) + (typed < 1 ? '▌' : ''), 66, 180, 44, W - 140, { bold: true, color: '#12263a' });
+  if (step === 1) { put(c, t('Das Sprachmodell läuft auf diesem Laptop.', 'The language model runs on this laptop.'), 66, 360, 36, { color: '#4a5866' }); return; }
+  if (step === 2) {
+    put(c, t('Diese Stellen passen am besten:', 'These passages fit best:'), 40, 342, 36, { color: '#4a5866' }); let y = 366; const row = (text, sub, color, back) => { c.fillStyle = back; c.beginPath(); c.roundRect(36, y, W - 72, 92, 14); c.fill(); put(c, text, 62, y + 44, 38, { bold: true, color, max: W - 130 }); put(c, sub, 62, y + 80, 28, { color, max: W - 130 }); y += 102; };
+    for (const h of r.held_back.slice(0, 1)) row(`✕ ${h.doc_id}, Version ${h.version}`, t(`nicht mehr gültig, jetzt gilt Version ${h.valid_version}`, `no longer valid, version ${h.valid_version} applies now`), '#8f1d16', '#fbe3e0');
+    for (const e of r.excerpts.slice(0, r.held_back.length ? 3 : 4)) row(`${e.doc_id}, Version ${e.version}`, `${t('Seite', 'page')} ${e.page}, ${t('Abschnitt', 'section')} ${e.section}`, '#12263a', '#fff'); return;
+  }
+  const { none, missed, seen: e } = w, y = lines(c, none ? t('Dazu steht nichts in den Anweisungen.', 'The instructions say nothing about this.') : r.answer, 40, 360, r.answer.length > 150 ? 42 : 54, W - 80, { bold: true, color: none ? '#7a4a00' : '#0d5a3a' });
+  if (none) { lines(c, missed ? t('Das ist falsch. Ein Mensch findet es an der ähnlichsten Stelle:', 'This is wrong. A person finds it in the most similar passage:') : t('Lieber keine Antwort als eine erfundene.', 'Better no answer than an invented one.'), 40, y + 30, 38, W - 80, { color: '#4a5866' }); if (!missed) return; }
+  c.fillStyle = '#12263a'; c.fillRect(0, 640, W, 163); put(c, `${e.doc_id}, Version ${e.version}, ${t('Seite', 'page')} ${e.page}, ${t('Abschnitt', 'section')} ${e.section}`, 40, 700, 36, { bold: true, color: '#fff', max: W - 80 });
+  const wrong = r.unsupported_numbers; put(c, missed ? t('ähnlichste Stelle, vom Programm immer angezeigt', 'most similar passage, always shown by the program') : wrong.length ? t(`Achtung: ${wrong.join(', ')} steht in keiner Anweisung`, `Warning: ${wrong.join(', ')} is in no instruction`) : t('✓ geprüft: keine Zahl ist erfunden', '✓ checked: no number is invented'), 40, 762, 36, { color: wrong.length ? '#ffc9a0' : '#9fe0bd', max: W - 80 });
+}
+/** The original page. The passage behind the answer is marked. */
+function drawProof(canvas, w, marked = 1) {
+  const c = clean(canvas, '#fdfdfb'), W = canvas.width, r = w.row, e = r ? w.seen : null, doc = e && w.documents.find((d) => d.doc_id === e.doc_id && d.version === e.version);
+  if (!doc) { put(c, r ? t('Keine Stelle gefunden', 'No passage found') : t('Hier liegt gleich der Beleg', 'The proof will be here'), W / 2, 560, 54, { align: 'center', color: '#6b7686', max: W - 80 }); return; }
+  // The text is as large as the page allows, so it can also be read from a distance
+  for (const size of [50, 46, 42, 38, 34]) {
+    clean(canvas, '#fdfdfb'); put(c, `${doc.doc_id}, Version ${doc.version}, ${t('gültig ab', 'valid from')} ${day(doc.valid_from)}, ${t('Seite', 'page')} ${e.page}`, 50, 150, 34, { color: '#3a4653', max: W - 100 }); let y = lines(c, doc.title, 50, 232, 62, W - 100, { bold: true }) + 22;
+    for (const p of doc.passages.filter((x) => x.page === e.page)) {
+      const top = y, hit = p.section === e.section, write = () => { let z = lines(c, p.section, 50, top, size + 5, W - 100, { bold: true }) + 4; for (const l of p.text.split('\n')) z = lines(c, l, 50, z, size, W - 100) + 6; return z; };
+      y = write(); if (hit && marked) { c.fillStyle = '#ffdf5e'; c.fillRect(30, top - size - 12, (W - 60) * marked, y - top + 20); write(); } y += 40;
+    }
+    if (y < canvas.height - 40) break;
+  }
 }
 
-export function createScene(host) {
-  const stage = createStage(host, { home: VIEWS.all, room: { w: 14.4, d: 5, z: 0.2 } });
-  if (!stage) return null;
-  const kit = makeKit({ real: stage.fine }), m = buildMachine(kit), strips = new THREE.Group(); stage.scene.add(m.root, strips);
-  let last = [], id = 0, spin = 0;
-  stage.tick = (dt) => { if (!spin) return false; m.fan.rotation.z -= dt * spin; return true; };
-  const draw = () => { m.relabel(...last); stage.redraw(); };
-  document.fonts.load(`700 20px ${FONT}`).then(draw).catch(() => {});
-  function strip(source, text) {
-    const n = Math.max(0, FILES.findIndex(([f]) => f === source));
-    const face = kit.picture(2.5, 0.46, 1000, 184, (c, W, H) => { c.fillStyle = '#fffefb'; c.fillRect(0, 0, W, H); c.fillStyle = COLORS[n]; c.fillRect(0, 0, 26, H); write(c, t(FILES[n][1], FILES[n][2]), 56, 66, 900, `700 50px ${FONT}`, COLORS[n]); write(c, text.replace(/\s+/g, ' ').slice(0, 70), 56, 138, 920, `400 46px ${FONT}`); });
-    face.draw(); const g = kit.group(kit.at(kit.box(2.54, 0.5, 0.05, kit.mat.paper, 0.01), 0, 0, -0.03), face); g.from = new THREE.Vector3(-5.2 + n * 0.17, 1.5, -0.4 + n * 0.5); return g;
-  }
+export async function createDocumentScene(lab, documents) {
+  const part = await loadEquipment(lab, 'docs.glb'), m = createMotion(lab), laptop = screen(lab, part('screen_laptop'), 1280, 803), proof = screen(lab, part('screen_proof'), 900, 1273, { paper: true });
+  const binders = documents.map((d) => { const name = BINDER[key(d)], body = part(`binder_${name}`), label = screen(lab, part(`screen_${name}`), 200, 850, { paper: true }); body.attach(part(`screen_${name}`)); return { d, body, label, home: body.position.clone(), old: documents.some((o) => o.doc_id === d.doc_id && o.version > d.version) }; });
+  const show = (s, draw, ...a) => { draw(s.canvas, ...a); s.update(); }, away = (b, out) => [b.home.x, b.home.y, b.home.z + out];
+  const wanted = (w) => { const e = w.row && w.seen; return e && binders.find((b) => key(b.d) === key(e)); };
+  function rest(i, w) { binders.forEach((b) => { show(b.label, drawSpine, b.d, b.old); b.body.position.copy(b.home); }); if (i >= 3 && i <= 5) wanted(w)?.body.position.set(...away(wanted(w), 0.09)); show(laptop, drawLaptop, w, i <= 1 ? 0 : i === 2 ? 1 : i === 3 ? 2 : 3); show(proof, drawProof, i === 5 || i === 0 ? w : { documents, row: null }); }
   return {
-    stage,
-    relabel(question, answer) { last = [question, answer]; draw(); },
-    /** Shows the way of one recorded question: passages come from their real documents. */
-    async play({ question, answer, excerpts }, { quick = false, onStep = () => {} } = {}) {
-      const mine = ++id, gone = () => mine !== id, fly = (v) => !quick && stage.fly(v, 1.1, false);
-      strips.clear(); spin = 0; setLamp(m.inside, '#6fa3ff', false); last = [question, quick ? answer : '']; draw();
-      const list = excerpts.slice(0, 3).map((x) => strip(x.source, x.text));
-      if (quick) { list.forEach((s, i) => { s.position.set(...SLOT(i)); strips.add(s); }); stage.redraw(); return; }
-      onStep(1); fly(VIEWS.input); await stage.wait(1.5); if (gone()) return;
-      onStep(2); fly(VIEWS.split); await stage.wait(0.7); if (gone()) return;
-      await Promise.all(list.map(async (s, i) => { await stage.wait(i * 0.45); if (gone()) return; strips.add(s); const to = new THREE.Vector3(...SLOT(i)); await stage.tween(1.2, (k) => { s.position.lerpVectors(s.from, to, k); s.position.z += Math.sin(k * Math.PI) * 1.2; s.scale.setScalar(0.4 + 0.6 * k); }); })); if (gone()) return;
-      onStep(3); fly(VIEWS.search); setLamp(m.eye, '#ffd66b'); await stage.tween(2, (k) => { m.beam.position.y = 2.62 - 1.6 * Math.sin(k * Math.PI); }, (x) => x); setLamp(m.eye, '#ffd66b', false); if (gone()) return;
-      onStep(4); fly(VIEWS.answer); setLamp(m.inside, '#6fa3ff'); spin = 9; await stage.wait(2.4); if (gone()) return;
-      onStep(5); fly(VIEWS.output); host.dataset.answer = answer; last = [question, answer]; draw(); await stage.wait(1.5); if (!gone()) { spin = 0; setLamp(m.inside, '#6fa3ff', false); stage.redraw(); }
-    },
+    paint: (w) => rest(Number(document.querySelector('#lab').dataset.station ?? 0), w),
+    show: (i, w) => m.play(async () => {
+      rest(i, w);
+      if (i === 1) { await m.wait(1.4); for (const b of binders.filter((x) => x.d.doc_id === 'SOP-012')) { await m.move(b.body, away(b, 0.05), 0.6); await m.wait(0.7); await m.move(b.body, b.home.toArray(), 0.5); } }
+      if (i === 2) { show(laptop, drawLaptop, w, 1, 0); await m.wait(1.1); let last = -1; await m.tween(2.2, (_, x) => { const n = Math.round(x * 24); if (n !== last) { last = n; show(laptop, drawLaptop, w, 1, x); } }); }
+      if (i === 3) {
+        binders.forEach((b) => b.body.position.copy(b.home)); show(laptop, drawLaptop, w, 1); await m.wait(1.2); const right = wanted(w), held = binders.filter((b) => w.row.held_back.some((h) => key(h) === key(b.d)));
+        if (!right) for (const b of binders) { await m.move(b.body, away(b, 0.05), 0.3); await m.move(b.body, b.home.toArray(), 0.3); }
+        for (const b of held) { await m.move(b.body, away(b, 0.07), 0.6); await m.wait(0.8); await m.move(b.body, b.home.toArray(), 0.4); } if (right) await m.move(right.body, away(right, 0.09), 0.9); show(laptop, drawLaptop, w, 2);
+      }
+      if (i === 4) { show(laptop, drawLaptop, w, 2); await m.wait(1.4); show(laptop, drawLaptop, w, 3); }
+      if (i === 5) { show(proof, drawProof, w, 0); await m.wait(1.4); let last = -1; await m.tween(1.2, (x) => { const n = Math.round(x * 14); if (n !== last) { last = n; show(proof, drawProof, w, x); } }); }
+    }),
   };
 }
-
-/** A resting example for the home page, with one recorded answer. */
-export function preview(m) { m.relabel('Wie hoch ist der Gesamtbetrag der Rechnung RE-2024-001?', '2.971,43 EUR'); }

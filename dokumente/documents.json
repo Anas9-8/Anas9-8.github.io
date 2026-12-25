@@ -1,0 +1,157 @@
+[
+ {
+  "doc_id": "SOP-012",
+  "version": 1,
+  "valid_from": "2024-02-01",
+  "title": "Arbeiten mit der Zentrifuge",
+  "passages": [
+   {
+    "page": 1,
+    "section": "1 Zweck",
+    "text": "Diese Anweisung beschreibt, wie die Tischzentrifuge sicher benutzt wird."
+   },
+   {
+    "page": 1,
+    "section": "2 Beladen",
+    "text": "Röhrchen immer paarweise und gleich schwer gegenüber einsetzen.\nDer Gewichtsunterschied darf höchstens 0,5 g betragen."
+   },
+   {
+    "page": 1,
+    "section": "3 Start",
+    "text": "Deckel schließen, Drehzahl und Zeit einstellen, bis zur Enddrehzahl daneben bleiben."
+   },
+   {
+    "page": 2,
+    "section": "4 Röhrchen gebrochen",
+    "text": "Gerät ausschalten und den Deckel geschlossen lassen.\n10 Minuten warten, erst dann öffnen. Handschuhe und Schutzbrille tragen."
+   },
+   {
+    "page": 2,
+    "section": "5 Reinigung",
+    "text": "Rotor einmal pro Monat ausbauen und reinigen."
+   }
+  ]
+ },
+ {
+  "doc_id": "SOP-012",
+  "version": 2,
+  "valid_from": "2026-10-01",
+  "title": "Arbeiten mit der Zentrifuge",
+  "passages": [
+   {
+    "page": 1,
+    "section": "1 Zweck",
+    "text": "Diese Anweisung beschreibt, wie die Tischzentrifuge sicher benutzt wird.\nSie ersetzt Version 1."
+   },
+   {
+    "page": 1,
+    "section": "2 Beladen",
+    "text": "Röhrchen immer paarweise und gleich schwer gegenüber einsetzen.\nDer Gewichtsunterschied darf höchstens 0,1 g betragen."
+   },
+   {
+    "page": 1,
+    "section": "3 Start",
+    "text": "Deckel schließen, Drehzahl und Zeit einstellen, bis zur Enddrehzahl daneben bleiben."
+   },
+   {
+    "page": 2,
+    "section": "4 Röhrchen gebrochen",
+    "text": "Gerät ausschalten und den Deckel geschlossen lassen.\n30 Minuten warten, erst dann öffnen. Handschuhe und Schutzbrille tragen.\nDen Vorfall noch am selben Tag der Laborleitung melden."
+   },
+   {
+    "page": 2,
+    "section": "5 Reinigung",
+    "text": "Rotor einmal pro Woche ausbauen und reinigen."
+   }
+  ]
+ },
+ {
+  "doc_id": "SOP-021",
+  "version": 3,
+  "valid_from": "2026-01-15",
+  "title": "Pipetten prüfen und kalibrieren",
+  "passages": [
+   {
+    "page": 1,
+    "section": "1 Zweck",
+    "text": "Diese Anweisung gilt für alle Kolbenhubpipetten im Labor."
+   },
+   {
+    "page": 1,
+    "section": "2 Tägliche Kontrolle",
+    "text": "Vor der ersten Benutzung auf Risse, Schmutz und festen Sitz der Spitze prüfen."
+   },
+   {
+    "page": 1,
+    "section": "3 Dichtheit",
+    "text": "Größtes Volumen aufnehmen und 20 Sekunden senkrecht halten. Es darf kein Tropfen fallen."
+   },
+   {
+    "page": 2,
+    "section": "4 Kalibrierung",
+    "text": "Jede Pipette wird alle 12 Monate kalibriert.\nDas Datum der nächsten Kalibrierung steht auf dem Aufkleber am Griff."
+   },
+   {
+    "page": 2,
+    "section": "5 Defekte Pipetten",
+    "text": "Mit rotem Aufkleber sperren und in die Kiste für Reparaturen legen."
+   }
+  ]
+ },
+ {
+  "doc_id": "SOP-007",
+  "version": 2,
+  "valid_from": "2026-03-01",
+  "title": "Kühlschränke überwachen",
+  "passages": [
+   {
+    "page": 1,
+    "section": "1 Zweck",
+    "text": "Diese Anweisung gilt für Kühlschränke, in denen Reagenzien und Proben lagern."
+   },
+   {
+    "page": 1,
+    "section": "2 Temperatur",
+    "text": "Die Temperatur muss zwischen 2 und 8 °C liegen.\nSie wird jeden Arbeitstag um 8 Uhr abgelesen und eingetragen."
+   },
+   {
+    "page": 2,
+    "section": "3 Abweichung",
+    "text": "Liegt der Wert außerhalb, nach 30 Minuten noch einmal messen.\nIst er weiter falsch, den Inhalt in Kühlschrank B umlagern und die Laborleitung anrufen."
+   },
+   {
+    "page": 2,
+    "section": "4 Aufbewahrung der Listen",
+    "text": "Die Temperaturlisten werden 5 Jahre aufbewahrt."
+   }
+  ]
+ },
+ {
+  "doc_id": "SOP-015",
+  "version": 1,
+  "valid_from": "2025-06-01",
+  "title": "Verschüttete Blutproben",
+  "passages": [
+   {
+    "page": 1,
+    "section": "1 Zweck",
+    "text": "Diese Anweisung beschreibt, was nach dem Verschütten von Blut zu tun ist."
+   },
+   {
+    "page": 1,
+    "section": "2 Sofort",
+    "text": "Andere warnen, Handschuhe, Kittel und Schutzbrille tragen.\nFlüssigkeit mit Papiertüchern abdecken."
+   },
+   {
+    "page": 2,
+    "section": "3 Desinfektion",
+    "text": "Desinfektionsmittel auf die Tücher geben.\nDie Einwirkzeit steht auf der Flasche und muss eingehalten werden."
+   },
+   {
+    "page": 2,
+    "section": "4 Entsorgung",
+    "text": "Tücher und Scherben kommen in den gelben Behälter für infektiösen Abfall."
+   }
+  ]
+ }
+]

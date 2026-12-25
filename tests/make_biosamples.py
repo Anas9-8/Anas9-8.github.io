@@ -1,33 +1,65 @@
-"""Records real answers of biosamples-mcp for the web demo. Only reads from the public database."""
-import asyncio
+"""Copies the word lists for the browser and lets the real Python code answer the shared test cases.
+
+python tests/make_biosamples.py ../biosamples-mcp            word lists and test cases
+python tests/make_biosamples.py ../biosamples-mcp archive    also asks the public archive and records the answers
+"""
 import json
 import sys
 from datetime import date
+from pathlib import Path
 
-from src.checklist_validator import validate_sample
-from src.nlp_parser import COUNTRY_MAP, DISEASE_KEYWORDS, ORGANISM_MAP, TISSUE_KEYWORDS, parse_sample_description
-from src.tools.natural_search_tool import run_natural_search_tool
+repo, site = Path(sys.argv[1]).resolve(), Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(repo))
+from src.parser import WORDS  # noqa: E402
+from src.record import CHECKLISTS, describe  # noqa: E402
 
-QUERIES = ["human blood COVID-19 Germany", "mouse liver 2021", "human lung cancer", "rat brain"]
-CASES = QUERIES + [
-    "Human liver biopsy from London 2023 with cirrhosis", "please send us human blood", "human blood, US", "Mice, bone marrow, leukemia",
-    "45-year-old female patient, blood, diabetes, Berlin 2024", "sample delivered yesterday", "", "RAT kidney 1999 Paris", "woman with Alzheimer's, brain, 2019, uk",
+CASES = [
+    ["Blood from a 45-year-old woman with diabetes, taken in Heidelberg in June 2023", {}, "human"],
+    ["Blut von einer 45 Jahre alten Frau mit Diabetes, entnommen in Heidelberg im Juni 2023", {}, "human"],
+    ["Mouse liver from Berlin", {}, "basic"],
+    ["Mauseleber aus München, 14.03.2024", {}, "basic"],
+    ["Leber einer Maus aus München, 14.03.2024", {}, "basic"],
+    ["Human or mouse blood from Berlin 2023", {}, "basic"],
+    ["Human or mouse blood from Berlin 2023", {"organism": "Maus"}, "basic"],
+    ["Human blood sample", {"collection_date": "2023-06-15", "country": "Heidelberg"}, "basic"],
+    ["Human blood 31.02.2023 from Paris", {}, "basic"],
+    ["Human blood, no diabetes, Spain 2022", {}, "basic"],
+    ["Menschliches Blut ohne bekannte Leukämie, Berlin 2021", {}, "human"],
+    ["Human with lung cancer, UK, March 2020", {}, "basic"],
+    ["Human blood from Berlin 2023", {"collection_date": "2999"}, "basic"],
+    ["Human blood from Berlin 2023", {"collection_date": "2023-02-31"}, "basic"],
+    ["Human blood from Berlin 2023", {"age": "200", "sex": "x"}, "human"],
+    ["Human blood from Berlin 2023", {"organism": "unicorn"}, "basic"],
+    ["Human blood 2023", {"country": "not collected"}, "basic"],
+    ["Mouse liver from Berlin", {"collection_date": "2023-06"}, "basic"],
+    ["Mouse liver from Berlin", {"collection_date": "2023-13"}, "basic"],
+    ["Mouse liver from Berlin", {"collection_date": "06.2023"}, "basic"],
+    ["Mouse liver from Berlin, 5/6/2023", {}, "basic"],
+    ["Mouse liver from Berlin, 2024-02-29", {}, "basic"],
+    ["Mouse liver from Berlin, 1.3.2024 in JUNE 2023", {}, "basic"],
+    ["Urin eines Mannes und einer Frau, Mannheim 2025-01-07", {}, "human"],
+    ["Letter that was delivered to us", {}, "basic"],
+    ["", {}, "basic"],
 ]
 
-
-async def main(out: str) -> None:
-    searches = {}
-    for query in QUERIES:
-        result = await run_natural_search_tool({"query": query})
-        # Leave out the test records that this project itself once sent to the archive
-        rows = [r for r in result["results"] if not r["accession"].startswith("SAMEA1220052")]
-        searches[query] = {"widened": result["search_widened"], "not_filtered": result["not_filtered"], "rows": [
-            {k: r[k] for k in ("accession", "name", "organism", "tissue", "disease")} for r in rows[:6]]}
-        print(query, len(rows))
-    cases = [{"text": c, "extracted": (e := parse_sample_description(c)["extracted"]), "missing": validate_sample(e, "human_sample")["missing_required"]} for c in CASES]
-    data = {"recorded": date.today().isoformat(), "words": {"organisms": {k: list(v) for k, v in ORGANISM_MAP.items()}, "tissues": TISSUE_KEYWORDS,
-            "diseases": DISEASE_KEYWORDS, "countries": COUNTRY_MAP}, "searches": searches, "cases": cases}
-    json.dump(data, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+QUESTIONS = ["Human blood samples collected in Europe after 2020 related to diabetes", "Mouse liver samples after 2015", "Human lung cancer tissue from Germany"]
 
 
-asyncio.run(main(sys.argv[1]))
+def main():
+    rows = []
+    for sentence, answers, checklist in CASES:
+        r = describe(sentence, answers, checklist)
+        rows.append({"given": [sentence, answers, checklist], "status": r["status"], "details": r["details"], "questions": [[q["field"], q["reason"]] for q in r["questions"]], "record": r.get("record")})
+    write = lambda path, data: path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    write(site / "tests/biosamples_cases.json", rows)
+    write(site / "biosamples/data.json", {"words": WORDS, "checklists": CHECKLISTS})
+    print(len(rows), "cases")
+    if sys.argv[2:] == ["archive"]:
+        from src import archive
+
+        answers = [{"question": q, **archive.search(q, limit=3)} for q in QUESTIONS]
+        write(site / "biosamples/archive.json", {"date": date.today().isoformat(), "answers": [{k: a[k] for k in ("question", "looked_at", "counts", "place_or_time_not_stated")} for a in answers]})
+        print([(a["looked_at"], a["counts"]) for a in answers])
+
+
+main()

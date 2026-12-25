@@ -1,0 +1,72 @@
+{
+ "passages": [
+  {
+   "text": "1 Zweck\nDiese Anweisung beschreibt, wie die Tischzentrifuge sicher benutzt wird.\nSie ersetzt Version 1."
+  },
+  {
+   "text": "2 Beladen\nRöhrchen immer paarweise und gleich schwer gegenüber einsetzen.\nDer Gewichtsunterschied darf höchstens 0,1 g betragen."
+  },
+  {
+   "text": "3 Start\nDeckel schließen, Drehzahl und Zeit einstellen, bis zur Enddrehzahl daneben bleiben."
+  },
+  {
+   "text": "4 Röhrchen gebrochen\nGerät ausschalten und den Deckel geschlossen lassen.\n30 Minuten warten, erst dann öffnen. Handschuhe und Schutzbrille tragen.\nDen Vorfall noch am selben Tag der Laborleitung melden."
+  },
+  {
+   "text": "5 Reinigung\nRotor einmal pro Woche ausbauen und reinigen."
+  }
+ ],
+ "cases": [
+  {
+   "answer": "30 Minuten warten.",
+   "unsupported": [],
+   "best": 3
+  },
+  {
+   "answer": "dreißig Minuten warten.",
+   "unsupported": [],
+   "best": 3
+  },
+  {
+   "answer": "45 Minuten warten.",
+   "unsupported": [
+    "45"
+   ],
+   "best": 3
+  },
+  {
+   "answer": "Höchstens 0,1 g Unterschied.",
+   "unsupported": [],
+   "best": 1
+  },
+  {
+   "answer": "Höchstens 0.1 g Unterschied.",
+   "unsupported": [],
+   "best": 1
+  },
+  {
+   "answer": "Höchstens 0,5 g.",
+   "unsupported": [
+    "0.5"
+   ],
+   "best": 1
+  },
+  {
+   "answer": "Der Laborleitung melden.",
+   "unsupported": [],
+   "best": 3
+  },
+  {
+   "answer": "",
+   "unsupported": [],
+   "best": null
+  },
+  {
+   "answer": "In 30 Minuten 3 mal prüfen, 12 Monate lang.",
+   "unsupported": [
+    "12"
+   ],
+   "best": 3
+  }
+ ]
+}

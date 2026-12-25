@@ -2,67 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Formular-Eingang – Anas Haj Naeif</title>
-<meta name="description" content="Bestellformulare automatisch prüfen: neun Regeln, menschliche Prüfung bei Zweifel, Audit-Log.">
-<link rel="canonical" href="https://anas9-8.github.io/formular/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://anas9-8.github.io/formular/"><meta property="og:title" content="Formular-Eingang – Anas Haj Naeif">
-<meta property="og:description" content="Bestellformulare automatisch prüfen: neun Regeln, menschliche Prüfung bei Zweifel, Audit-Log."><meta property="og:image" content="https://anas9-8.github.io/formular/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="formular.css">
+<title>Rechnungseingang – Anas Haj Naeif</title>
+<meta http-equiv="refresh" content="0; url=../rechnungen/"><link rel="canonical" href="https://anas9-8.github.io/rechnungen/">
 </head>
-<body>
-<a class="skip" href="#demo">Demo</a>
-<header class="top"><div class="wrap"><a class="brand" href="../">Anas Haj Naeif</a><a href="#ablauf"><span class="de">Ablauf</span><span class="en">Flow</span></a><a href="#demo">Demo</a><button class="btn lang" id="lang" type="button">English</button></div></header>
-<div class="strip"></div>
-<main>
-<section class="intro"><div class="wrap">
-<h1><span class="de">Bestellformulare prüfen, bevor jemand sie abtippt</span><span class="en">Check order forms before anyone retypes them</span></h1>
-<p class="lead"><span class="de">Ein UiPath-Roboter liest Excel-Formulare, prüft neun Regeln und trägt nur saubere Bestellungen ein. Alles Unklare entscheidet ein Mensch.</span><span class="en">A UiPath robot reads Excel forms, checks nine rules and only records clean orders. A person decides everything that is unclear.</span></p>
-</div></section>
-
-<section class="play" id="demo">
-<div class="stage" id="stage"><p class="stage-off"><span class="de">Dieses Gerät zeigt keine 3D-Grafik. Alle Funktionen der Seite gehen trotzdem.</span><span class="en">This device shows no 3D graphics. Everything on this page still works.</span></p><p class="stage-hint"><span class="de">Zum Drehen ziehen</span><span class="en">Drag to turn</span></p></div>
-<form class="panel" id="form" novalidate autocomplete="off">
-<label for="tray"><span class="de">Formular wählen und Felder ändern</span><span class="en">Pick a form and change its fields</span></label><select id="tray"></select>
-<div id="felder"></div>
-<div id="urteil" aria-live="polite"></div>
-<button class="btn primary" id="los" type="submit"><span class="de">Durch die Anlage schicken</span><span class="en">Send through the machine</span></button>
-</form>
-</section>
-
-<section class="alt" id="ablauf"><div class="wrap">
-<h2><span class="de">Vom Formular zur Liste</span><span class="en">From form to list</span></h2>
-<ol class="steps">
-<li><button type="button" aria-pressed="true"><b><span class="de">Alles zeigen</span><span class="en">Show everything</span></b><span><span class="de">Die ganze Anlage auf einen Blick</span><span class="en">The whole machine at a glance</span></span></button></li>
-<li><button type="button" aria-pressed="false"><span class="kind"><span class="de">Eingabe</span><span class="en">Input</span></span><b><span class="de">Excel-Formulare</span><span class="en">Excel forms</span></b><span><span class="de">Ordner 1_Eingang</span><span class="en">Folder 1_Eingang</span></span></button></li>
-<li><button type="button" aria-pressed="false"><b><span class="de">Lesen</span><span class="en">Read</span></b><span><span class="de">Neun Felder je Formular. Kaputte Dateien stoppen den Roboter nicht.</span><span class="en">Nine fields per form. Broken files do not stop the robot.</span></span></button></li>
-<li><button type="button" aria-pressed="false"><b><span class="de">Prüfen</span><span class="en">Check</span></b><span><span class="de">Neun Regeln, neun Lampen. Jeder Fehler bekommt einen Grund in Worten.</span><span class="en">Nine rules, nine lamps. Every problem gets a reason in words.</span></span></button></li>
-<li><button type="button" aria-pressed="false"><b><span class="de">Entscheiden</span><span class="en">Decide</span></b><span><span class="de">Alles in Ordnung? Dann in die Liste. Sonst zum Menschen.</span><span class="en">All fine? Then to the list. Otherwise to a person.</span></span></button></li>
-<li><button type="button" aria-pressed="false"><span class="kind"><span class="de">Ausgabe</span><span class="en">Output</span></span><b><span class="de">Drei CSV-Dateien</span><span class="en">Three CSV files</span></b><span><span class="de">Ergebnisliste, Prüfliste, Audit-Log</span><span class="en">Result list, review list, audit log</span></span></button></li>
-</ol>
-<p class="note"><span class="de">Die Anlage ist ein Modell zum Verstehen. Geprüft wird mit denselben neun Regeln wie im Roboter, direkt in Ihrem Browser. Der Roboter selbst läuft in UiPath Studio. Alle Namen, Firmen und Bestellungen sind erfunden.</span><span class="en">The machine is a model for understanding. It checks with the same nine rules as the robot, directly in your browser. The robot itself runs in UiPath Studio. All names, companies and orders are invented.</span></p>
-</div></section>
-
-<section><div class="wrap">
-<h2><span class="de">Alle zehn Formulare verarbeiten</span><span class="en">Process all ten forms</span></h2>
-<div class="row"><button class="btn primary" id="alle" type="button"><span class="de">Roboter starten</span><span class="en">Start the robot</span></button><button class="btn" id="csv" type="button" disabled><span class="de">Ergebnisliste laden (CSV)</span><span class="en">Download result list (CSV)</span></button><button class="btn" id="reset" type="button" disabled><span class="de">Zurücksetzen</span><span class="en">Reset</span></button></div>
-<p id="summe" class="lead" role="status" tabindex="-1"></p>
-<div class="lists">
-<div class="card"><h3><span class="de">Ergebnisliste</span><span class="en">Result list</span></h3><div id="ergebnis" class="scroll"></div></div>
-<div class="card"><h3><span class="de">Prüfliste: Hier entscheiden Sie</span><span class="en">Review list: you decide here</span></h3><div id="pruefliste"></div></div>
-<div class="card wide"><h3>Audit-Log</h3><div id="log" class="scroll" tabindex="0" aria-label="Audit-Log"></div></div>
-</div>
-</div></section>
-
-<section class="alt"><div class="wrap">
-<h2><span class="de">Was das Projekt nicht kann</span><span class="en">What this project does not do</span></h2>
-<ul><li><span class="de">Es liest nur Excel-Formulare mit genau diesem Aufbau, keine PDFs und keine Scans.</span><span class="en">It only reads Excel forms with exactly this layout, no PDFs and no scans.</span></li>
-<li><span class="de">Die Kategorie kommt aus festen Stichwörtern, nicht aus einer KI.</span><span class="en">The category comes from fixed keywords, not from AI.</span></li>
-<li><span class="de">Es ist ein Lernprojekt mit erfundenen Daten und lief nie in einem Betrieb.</span><span class="en">It is a learning project with invented data and has never run in a company.</span></li>
-<li><span class="de">Die Prüfliste ist im Roboter eine CSV-Datei. Die Knöpfe zum Entscheiden gibt es nur auf dieser Seite.</span><span class="en">In the robot, the review list is a CSV file. The decision buttons exist only on this page.</span></li></ul>
-<p><span class="de">Mit Hilfe von KI-Werkzeugen gebaut.</span><span class="en">Built with the help of AI tools.</span></p>
-</div></section>
-</main>
-<footer><div class="wrap"><a href="../"><span class="de">Zurück zur Übersicht</span><span class="en">Back to overview</span></a></div></footer>
-<script type="module" src="formular.js"></script>
-</body></html>
+<body><p>Dieses Projekt heißt jetzt <a href="../rechnungen/">Rechnungseingang</a>. This project is now called <a href="../rechnungen/">Incoming invoices</a>.</p></body>
+</html>

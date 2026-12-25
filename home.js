@@ -1,50 +1,49 @@
-// Home page: all five machines stand on one round laboratory table that turns.
-import { $, t, onLanguage } from './assets/site.js';
-import { THREE, createStage, join, makeKit } from './assets/stage.js';
+// Start page: a building in the evening. Behind every lit window is the real room of one project.
+import { $, onLanguage, t } from './assets/site.js';
+import { createTour } from './assets/tour.js';
+import { createHouse, OVERVIEW, viewOf } from './house.js';
 
-const NAMES = ['aria', 'biosamples', 'healthalliance', 'dokumente', 'formular'];      // the order of the story: lab, data, automation
-const RADIUS = 8.6, SCALE = 0.44, STEP = (Math.PI * 2) / NAMES.length;
-const tabs = [...document.querySelectorAll('#tabs button')], cards = [...document.querySelectorAll('.pick')];
-let current = 0, angle = 0;
+/** In the order of the rooms, from top left to bottom right. sign: name and explanation in glowing letters above the window. */
+const PROJECTS = [
+  { dir: 'rechnungen', name: ['Rechnungseingang', 'Invoice intake'], sign: [['Rechnungseingang', 'Invoice intake'], 'UiPath und n8n', 'UiPath and n8n'], icon: 'M5 2h10v16l-2.500-1.500L10 18l-2.500-1.500L5 18zM8 6h4M8 9h4M8 12h2',
+    question: ['Welche Rechnung ist gefälscht?', 'Which invoice is forged?'], text: ['Ein Software-Roboter liest elektronische Rechnungen, prüft sie mit neun Regeln und ruft einen Menschen, wenn etwas nicht stimmt. Gebaut in UiPath und in n8n, mit demselben Ergebnis.', 'A software robot reads electronic invoices, checks them with nine rules and calls a person when something is wrong. Built in UiPath and in n8n, with the same result.'], who: ['Für jede Firma, die Rechnungen bekommt', 'For every company that receives invoices'] },
+  { dir: 'labor', name: ['Virtual Lab'], sign: [['Virtual Lab'], 'ein Protokoll in 3D', 'a protocol in 3D'], icon: 'M7 2h6M8 2v5L4 16a1.5 1.5 0 0 0 1.4 2h9.2a1.5 1.5 0 0 0 1.4-2L12 7V2M6 12h8',
+    question: ['Wo ist die DNA geblieben?', 'Where did the DNA go?'], text: ['Ein bekanntes Laborprotokoll zum Zuschauen, 21 Schritte, jeder mit Seite im Handbuch. Drei Fehler kann man selbst auslösen und sehen, was sie anrichten.', 'A well-known laboratory protocol to watch, 21 steps, each with its page in the handbook. You can cause three mistakes yourself and see what they do.'], who: ['Für das Einarbeiten neuer Kollegen', 'For training new colleagues'] },
+  { dir: 'aria', name: ['ARIA'], sign: [['ARIA'], 'Laborgeräte überwachen', 'watching lab analysers'], icon: 'M3 16V8l3-4h11v12zM6 8h5v4H6zM14 8h1M14 11h1',
+    question: ['Darf dieses Gerät heute messen?', 'May this analyser measure today?'], text: ['Ein Gerät kann falsch messen, ohne dass es jemand merkt. ARIA prüft Kontrollproben und Patientenwerte und erklärt jeden Stopp.', 'An analyser can be wrong without anyone noticing. ARIA checks control samples and patient values and explains every stop.'], who: ['Für Kliniklabore und Gerätehersteller', 'For hospital laboratories and device makers'] },
+  { dir: 'dokumente', name: ['Document Agent'], sign: [['Document Agent'], 'Antworten mit Beleg', 'answers with proof'], icon: 'M5 2h7l3 3v13H5zM8 8h4M8 11h4M8 14h2',
+    question: ['Woher weiß die KI das?', 'How does the AI know that?'], text: ['Sie fragen in eigenen Worten. Ein kleines Sprachmodell auf dem eigenen Rechner antwortet nur aus gültigen Anweisungen und zeigt die genaue Stelle.', 'You ask in your own words. A small language model on your own computer answers only from valid instructions and shows the exact passage.'], who: ['Für alle mit geregelten Dokumenten', 'For everyone with controlled documents'] },
+  { dir: 'biosamples', name: ['biosamples'], sign: [['biosamples'], 'Proben richtig beschreiben', 'describing samples properly'], icon: 'M7 3h6M8 3v11a2 2 0 0 0 4 0V3M8 9h4',
+    question: ['Was ist in diesem Röhrchen?', 'What is in this tube?'], text: ['Eine Probe ohne Datum und Land kann später niemand mehr gut nutzen. Hier wird aus einem Satz eine ganze Beschreibung, und jede Lücke fällt sofort auf.', 'A sample without date and country is hard to use later. Here one sentence becomes a full description, and every gap shows at once.'], who: ['Für Forschung und Biobanken', 'For research and biobanks'] },
+  { dir: 'healthalliance', name: ['HealthAlliance'], sign: [['HealthAlliance'], 'nach dem Krankenhaus', 'after hospital'], icon: 'M10 17S3 12.6 3 7.8A3.8 3.8 0 0 1 10 6a3.8 3.8 0 0 1 7 1.8C17 12.6 10 17 10 17M7 10h2l1-2 1.5 4 1-2H14',
+    question: ['Wen ruft das Team zuerst an?', 'Whom does the team call first?'], text: ['Ein Modell sortiert nur die Reihenfolge der Anrufe. Welche Hilfe jemand braucht, sagen feste Regeln. Ein Übungsprojekt, kein Medizinprodukt.', 'A model only sorts the order of the calls. Fixed rules say which help someone needs. A practice project, not a medical device.'], who: ['Für das Entlassmanagement im Krankenhaus', 'For discharge management in hospitals'] },
+].map((p) => ({ ...p, words: () => ({ name: say(p.name), question: say(p.question) }) }));
+const say = (pair) => t(pair[0], pair[1] ?? pair[0]), page = (i) => `./${PROJECTS[i - 1].dir}/`;
+let house = null, first = true;
 
-const stage = createStage($('#stage'), { home: { target: [innerWidth > 860 ? -1.15 : 0, 0.75, RADIUS - 0.4], from: [0, 0.36, 1], w: 7.2, h: innerWidth > 860 ? 4.8 : 3 }, light: [-6, 14, 16], reach: 15 });
-const world = new THREE.Group();
+const tour = createTour($('#lab'), { room: 'haus', plan: false, cameras: [OVERVIEW, ...PROJECTS.map((_, i) => viewOf(i))], places: () => [],
+  show: async (i) => { if (first) { first = false; await house.wakeUp(); } return house.show(i); },
+  stations: () => [
+    { name: t('Überblick', 'Overview'), icon: 'M3 10l7-6 7 6M5 9v7h10V9', title: t('Ich kenne das Labor und baue Systeme, die Arbeit abnehmen.', 'I know the laboratory, and I build systems that take work off people.'),
+      text: t('Anas Haj Naeif, Biotechnologischer Assistent, heute zuständig für Prozessautomatisierung an einer Universität. Hinter jedem Fenster steht ein Projekt. Klicken Sie eines an.', 'Anas Haj Naeif, biotechnology assistant, now responsible for process automation at a university. Behind every window is a project. Click one of them.') },
+    ...PROJECTS.map((p, i) => ({ count: `${t('Projekt', 'Project')} ${i + 1} ${t('von', 'of')} ${PROJECTS.length}`, name: say(p.name), icon: p.icon, title: say(p.question), text: say(p.text), fact: ['who', say(p.who)], link: [t('In den Raum gehen', 'Enter the room'), page(i + 1)] }))] });
 
-if (stage) {
-  stage.controls.enabled = false;            // here the table turns, not the camera
-  stage.scene.add(world);
-  const kit = makeKit({ real: false });
-  world.add(kit.at(kit.cyl(RADIUS + 3.1, 0.24, kit.std('#7f8a9b', 0.55), RADIUS + 3.2, 96), 0, -0.13, 0), kit.at(kit.cyl(RADIUS + 3.16, 0.07, kit.mat.blue, RADIUS + 3.16, 96), 0, -0.2, 0));
-  // The colours of pH paper as a glass column in the middle, the sign of this site
-  ['#d6402f', '#ec7a2c', '#f2b632', '#c9cf3f', '#5fae4e', '#2f8f80', '#2f62ad', '#4b3a94'].forEach((c, i) => world.add(kit.at(kit.cyl(0.95, 0.5, kit.std(c, 0.15, 0, { clearcoat: 1 })), 0, 0.3 + i * 0.53, 0)));
-  const machines = [];
-  const relabel = () => { machines.forEach((m) => m.home()); stage.redraw(); };
-  Promise.all([document.fonts.load('700 20px Archivo').catch(() => {}), ...NAMES.map((n) => import(`./${n}/scene.js`))]).then(([, ...parts]) => {
-    parts.forEach((part, i) => {
-      const m = part.buildMachine(kit), place = new THREE.Group();
-      m.root.scale.setScalar(SCALE); place.add(kit.at(m.root, 0, -0.05, RADIUS)); place.rotation.y = i * STEP; place.userData.index = i; world.add(place);
-      m.place = place; m.home = () => (part.preview ? part.preview(m) : m.relabel?.()); machines.push(m);
-    });
-    relabel(); machines.forEach((m) => join(m.root)); onLanguage(relabel);
-    $('#stage').classList.add('ready');
-    stage.pick(machines.map((m) => m.place), (o) => { if (o.userData.index === current) location.href = `./${NAMES[current]}/`; else show(o.userData.index); });
-  }).catch(() => $('#stage').classList.add('no3d'));
-
-  // Swipe or drag to the side: next or previous project
-  let x0 = null;
-  stage.canvas.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
-  addEventListener('pointerup', (e) => { if (x0 != null && Math.abs(e.clientX - x0) > 45) show(current + (e.clientX < x0 ? 1 : -1)); x0 = null; });
+const curtain = $('.curtain'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+/** Flies through the window, then opens the page of the project. */
+async function enter(i, lab) {
+  if (lab && !calm.matches) { const [, to] = viewOf(i - 1); curtain.classList.add('on'); await Promise.race([lab.focus([to[0], to[1], 0.95], [to[0], to[1] - 0.1, -4], 0.75), new Promise((ok) => setTimeout(ok, 1100))]); }
+  location.href = page(i);
 }
-
-function show(i) {
-  const n = NAMES.length; let turn = ((i - current) % n + n) % n; if (turn > n / 2) turn -= n;
-  current = ((i % n) + n) % n; angle -= turn * STEP; const to = angle, start = world.rotation.y;
-  tabs.forEach((b, k) => b.setAttribute('aria-pressed', String(k === current)));
-  cards.forEach((c, k) => { c.hidden = k !== current; });
-  const mine = (show.id = (show.id ?? 0) + 1);
-  stage?.tween(1.1, (k) => { if (mine === show.id) world.rotation.y = start + (to - start) * k; });
-}
-tabs.forEach((b, i) => b.addEventListener('click', () => show(i)));
-$('#prev').addEventListener('click', () => show(current - 1));
-$('#more').addEventListener('click', () => show(current + 1));
-show(0);
+addEventListener('pageshow', (e) => { curtain.classList.remove('on'); if (e.persisted) tour.go(tour.station); });
+tour.start(async (lab) => {
+  house = await createHouse(lab, PROJECTS);
+  const { T, camera, renderer } = lab, canvas = renderer.domElement, ray = new T.Raycaster(), mouse = new T.Vector2();
+  const hit = (e) => { const r = canvas.getBoundingClientRect(); mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2); ray.setFromCamera(mouse, camera); let o = ray.intersectObjects(house.parts, true)[0]?.object; while (o && !o.userData.index) o = o.parent; return o?.userData.index ?? 0; };
+  let down = null, last = 0;
+  canvas.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
+  canvas.addEventListener('pointerup', (e) => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const i = hit(e); if (i && i === tour.station) enter(i, lab); else if (i) tour.go(i); });
+  canvas.addEventListener('pointermove', (e) => { if (e.buttons || e.timeStamp - last < 60) return; last = e.timeStamp; const i = hit(e); house.hover(i); $('#lab').toggleAttribute('data-pointing', i > 0); });
+  canvas.addEventListener('pointerleave', () => house.hover(0));
+  $('.now .open').addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey || !tour.station) return; e.preventDefault(); enter(tour.station, lab); });
+});
+tour.draw();

@@ -1,0 +1,946 @@
+{
+ "recorded": "2026-12-25",
+ "model": "qwen2.5:3b",
+ "rows": [
+  {
+   "question": "Ein Röhrchen ist in der Zentrifuge gebrochen. Wie lange muss ich warten, bevor ich öffne?",
+   "fresh": false,
+   "right": true,
+   "place_right": true,
+   "latency_ms": 80435,
+   "answer": "30 Minuten warten, erst dann öffnen.",
+   "status": "found",
+   "evidence": 0,
+   "unsupported_numbers": [],
+   "held_back": [
+    {
+     "doc_id": "SOP-012",
+     "version": 1,
+     "valid_version": 2
+    }
+   ],
+   "excerpts": [
+    {
+     "text": "Arbeiten mit der Zentrifuge\n4 Röhrchen gebrochen\nGerät ausschalten und den Deckel geschlossen lassen.\n30 Minuten warten, erst dann öffnen. Handschuhe und Schutzbrille tragen.\nDen Vorfall noch am selben Tag der Laborleitung melden.",
+     "score": 0.579,
+     "source": "SOP-012_v2.pdf",
+     "doc_id": "SOP-012",
+     "version": 2,
+     "valid_from": "01.10.2026",
+     "page": 2,
+     "section": "4 Röhrchen gebrochen"
+    },
+    {
+     "text": "Verschüttete Blutproben\n3 Desinfektion\nDesinfektionsmittel auf die Tücher geben.\nDie Einwirkzeit steht auf der Flasche und muss eingehalten werden.",
+     "score": 0.2407,
+     "source": "SOP-015_v1.pdf",
+     "doc_id": "SOP-015",
+     "version": 1,
+     "valid_from": "01.06.2025",
+     "page": 2,
+     "section": "3 Desinfektion"
+    },
+    {
+     "text": "Pipetten prüfen und kalibrieren\n5 Defekte Pipetten\nMit rotem Aufkleber sperren und in die Kiste für Reparaturen legen.",
+     "score": 0.3644,
+     "source": "SOP-021_v3.pdf",
+     "doc_id": "SOP-021",
+     "version": 3,
+     "valid_from": "15.01.2026",
+     "page": 2,
+     "section": "5 Defekte Pipetten"
+    }
+   ]
+  },
+  {
+   "question": "Wie groß darf der Gewichtsunterschied der Röhrchen in der Zentrifuge sein?",
+   "fresh": false,
+   "right": true,
+   "place_right": true,
+   "latency_ms": 23671,
+   "answer": "Der Gewichtsunterschied der Röhrchen in der Zentrifuge darf höchstens 0,1 g betragen.",
+   "status": "found",
+   "evidence": 0,
+   "unsupported_numbers": [],
+   "held_back": [
+    {
+     "doc_id": "SOP-012",
+     "version": 1,
+     "valid_version": 2
+    }
+   ],
+   "excerpts": [
+    {
+     "text": "Arbeiten mit der Zentrifuge\n2 Beladen\nRöhrchen immer paarweise und gleich schwer gegenüber einsetzen.\nDer Gewichtsunterschied darf höchstens 0,1 g betragen.",
+     "score": 0.6954,
+     "source": "SOP-012_v2.pdf",
+     "doc_id": "SOP-012",
+     "version": 2,
+     "valid_from": "01.10.2026",
+     "page": 1,
+     "section": "2 Beladen"
+    },
+    {
+     "text": "Pipetten prüfen und kalibrieren\n3 Dichtheit\nGrößtes Volumen aufnehmen und 20 Sekunden senkrecht halten. Es darf kein Tropfen fallen.",
+     "score": 0.4778,
+     "source": "SOP-021_v3.pdf",
+     "doc_id": "SOP-021",
+     "version": 3,
+     "valid_from": "15.01.2026",
+     "page": 1,
+     "section": "3 Dichtheit"
+    },
+    {
+     "text": "Pipetten prüfen und kalibrieren\n1 Zweck\nDiese Anweisung gilt für alle Kolbenhubpipetten im Labor.",
+     "score": 0.365,
+     "source": "SOP-021_v3.pdf",
+     "doc_id": "SOP-021",
+     "version": 3,
+     "valid_from": "15.01.2026",
+     "page": 1,
+     "section": "1 Zweck"
+    }
+   ]
+  },
+  {
+   "question": "Wie oft wird der Rotor der Zentrifuge gereinigt?",
+   "fresh": false,
+   "right": true,
+   "place_right": true,
+   "latency_ms": 16074,
+   "answer": "Der Rotor wird einmal pro Woche ausgebaut und gereinigt.",
+   "status": "found",
+   "evidence": 0,
+   "unsupported_numbers": [],
+   "held_back": [
+    {
+     "doc_id": "SOP-012",
+     "version": 1,
+     "valid_version": 2
+    }
+   ],
+   "excerpts": [
+    {
+     "text": "Arbeiten mit der Zentrifuge\n5 Reinigung\nRotor einmal pro Woche ausbauen und reinigen.",
+     "score": 0.7808,
+     "source": "SOP-012_v2.pdf",
+     "doc_id": "SOP-012",
+     "version": 2,
+     "valid_from": "01.10.2026",
+     "page": 2,
+     "section": "5 Reinigung"
+    },
+    {
+     "text": "Arbeiten mit der Zentrifuge\n1 Zweck\nDiese Anweisung beschreibt, wie die Tischzentrifuge sicher benutzt wird.\nSie ersetzt Version 1.",
+     "score": 0.3544,
+     "source": "SOP-012_v2.pdf",
+     "doc_id": "SOP-012",
+     "version": 2,
+     "valid_from": "01.10.2026",
+     "page": 1,
+     "section": "1 Zweck"
+    },
+    {
+     "text": "Pipetten prüfen und kalibrieren\n2 Tägliche Kontrolle\nVor der ersten Benutzung auf Risse, Schmutz und festen Sitz der Spitze prüfen.",
+     "score": 0.4333,
+     "source": "SOP-021_v3.pdf",
+     "doc_id": "SOP-021",
+     "version": 3,
+     "valid_from": "15.01.2026",
+     "page": 1,
+     "section": "2 Tägliche Kontrolle"
+    }
+   ]
+  },
+  {
+   "question": "Wem melde ich ein gebrochenes Röhrchen in der Zentrifuge?",
+   "fresh": false,
+   "right": true,
+   "place_right": true,
+   "latency_ms": 191527,
+   "answer": "Du meldest ein gebrochenes Röhrchen in der Zentrifuge noch am selben Tag der Laborleitung an.",
+   "status": "found",
+   "evidence": 0,
+   "unsupported_numbers": [],
+   "held_back": [
+    {
+     "doc_id": "SOP-012",
+     "version": 1,
+     "valid_version": 2
+    }
+   ],
+   "excerpts": [
+    {
+     "text": "Arbeiten mit der Zentrifuge\n4 Röhrchen gebrochen\nGerät ausschalten und den Deckel geschlossen lassen.\n30 Minuten warten, erst dann öffnen. Handschuhe und Schutzbrille tragen.\nDen Vorfall noch am selben Tag der Laborleitung melden.",
+     "score": 0.3933,
+     "source": "SOP-012_v2.pdf",
+     "doc_id": "SOP-012",
+     "version": 2,
+     "valid_from": "01.10.2026",
+     "page": 2,
+     "section": "4 Röhrchen gebrochen"
+    },
+    {
+     "text": "Pipetten prüfen und kalibrieren\n5 Defekte Pipetten\nMit rotem Aufkleber sperren und in die Kiste für Reparaturen legen.",
+     "score": 0.2472,
+     "source": "SOP-021_v3.pdf",
+     "doc_id": "SOP-021",
+     "version": 3,
+     "valid_from": "15.01.2026",
+     "page": 2,
+     "section": "5 Defekte Pipetten"
+    },
+    {
+     "text": "Arbeiten mit der Zentrifuge\n3 Start\nDeckel schließen, Drehzahl und Zeit einstellen, bis zur Enddrehzahl daneben bleiben.",
+     "score": 0.1215,
+     "source": "SOP-012_v2.pdf",
+     "doc_id": "SOP-012",
+     "version": 2,
+     "valid_from": "01.10.2026",
+     "page": 1,
+     "section": "3 Start"
+    }
+   ]
+  },
+  {
+   "question": "Wie oft wird eine Pipette kalibriert?",
+   "fresh": false,
+   "right": true,
+   "place_right": true,
+   "latency_ms": 43784,
+   "answer": "Jede Pipette wird alle 12 Monate kalibriert.",
+   "status": "found",
+   "evidence": 0,
+   "unsupported_numbers": [],
+   "held_back": [],
+   "excerpts": [
+    {
+     "text": "Pipetten prüfen und kalibrieren\n4 Kalibrierung\nJede Pipette wird alle 12 Monate kalibriert.\nDas Datum der nächsten Kalibrierung steht auf dem Aufkleber am Griff.",
+     "score": 0.706,
+     "source": "SOP-021_v3.pdf",
+     "doc_id": "SOP-021",
+     "version": 3,
+     "valid_from": "15.01.2026",
+     "page": 2,
+     "section": "4 Kalibrierung"
+    },
+    {
+     "text": "Pipetten prüfen und kalibrieren\n3 Dichtheit\nGrößtes Volumen aufnehmen und 20 Sekunden senkrecht halten. Es darf kein Tropfen fallen.",
+     "score": 0.6204,
+     "source": "SOP-021_v3.pdf",
+     "doc_id": "SOP-021",
+     "version": 3,
+     "valid_from": "15.01.2026",
+     "page": 1,
+     "section": "3 Dichtheit"
+    },
+    {
+     "text": "Pipetten prüfen und kalibrieren\n1 Zweck\nDiese Anweisung gilt für alle Kolbenhubpipetten im Labor.",
+     "score": 0.6163,
+     "source": "SOP-021_v3.pdf",
+     "doc_id": "SOP-021",
+     "version": 3,
+     "valid_from": "15.01.2026",
+     "page": 1,
+     "section": "1 Zweck"
+    }
+   ]
+  },
+  {
+   "question": "Wie prüfe ich, ob eine Pipette dicht ist?",
+   "fresh": false,
+   "right": false,
+   "place_right": false,
+   "latency_ms": 28474,
+   "answer": "Dazu steht nichts in den Dokumenten.",
+   "status": "not_found",
+   "evidence": null,
+   "unsupported_numbers": [],
+   "held_back": [],
+   "excerpts": [
+    {
+     "text": "Pipetten prüfen und kalibrieren\n3 Dichtheit\nGrößtes Volumen aufnehmen und 20 Sekunden senkrecht halten. Es darf kein Tropfen fallen.",
+     "score": 0.4689,
+     "source": "SOP-021_v3.pdf",
+     "doc_id": "SOP-021",
+     "version": 3,
+     "valid_from": "15.01.2026",
+     "page": 1,
+     "section": "3 Dichtheit"
+    },
+    {
+     "text": "Pipetten prüfen und kalibrieren\n2 Tägliche Kontrolle\nVor der ersten Benutzung auf Risse, Schmutz und festen Sitz der Spitze prüfen.",
+     "score": 0.6057,
+     "source": "SOP-021_v3.pdf",
+     "doc_id": "SOP-021",
+     "version": 3,
+     "valid_from": "15.01.2026",
+     "page": 1,
+     "section": "2 Tägliche Kontrolle"
+    },
+    {
+     "text": "Pipetten prüfen und kalibrieren\n5 Defekte Pipetten\nMit rotem Aufkleber sperren und in die Kiste für Reparaturen legen.",
+     "score": 0.5882,
+     "source": "SOP-021_v3.pdf",
+     "doc_id": "SOP-021",
+     "version": 3,
+     "valid_from": "15.01.2026",
+     "page": 2,
+     "section": "5 Defekte Pipetten"
+    }
+   ]
+  },
+  {
+   "question": "Was mache ich mit einer defekten Pipette?",
+   "fresh": false,
+   "right": true,
+   "place_right": true,
+   "latency_ms": 20524,
+   "answer": "Mit rotem Aufkleber sperre die defekte Pipette in die Kiste für Reparaturen und legen Sie sie dort ab.",
+   "status": "found",
+   "evidence": 0,
+   "unsupported_numbers": [],
+   "held_back": [
+    {
+     "doc_id": "SOP-012",
+     "version": 1,
+     "valid_version": 2
+    }
+   ],
+   "excerpts": [
+    {
+     "text": "Pipetten prüfen und kalibrieren\n5 Defekte Pipetten\nMit rotem Aufkleber sperren und in die Kiste für Reparaturen legen.",
+     "score": 0.5384,
+     "source": "SOP-021_v3.pdf",
+     "doc_id": "SOP-021",
+     "version": 3,
+     "valid_from": "15.01.2026",
+     "page": 2,
+     "section": "5 Defekte Pipetten"
+    },
+    {
+     "text": "Pipetten prüfen und kalibrieren\n2 Tägliche Kontrolle\nVor der ersten Benutzung auf Risse, Schmutz und festen Sitz der Spitze prüfen.",
+     "score": 0.3043,
+     "source": "SOP-021_v3.pdf",
+     "doc_id": "SOP-021",
+     "version": 3,
+     "valid_from": "15.01.2026",
+     "page": 1,
+     "section": "2 Tägliche Kontrolle"
+    },
+    {
+     "text": "Arbeiten mit der Zentrifuge\n4 Röhrchen gebrochen\nGerät ausschalten und den Deckel geschlossen lassen.\n30 Minuten warten, erst dann öffnen. Handschuhe und Schutzbrille tragen.\nDen Vorfall noch am selben Tag der Laborleitung melden.",
+     "score": 0.3399,
+     "source": "SOP-012_v2.pdf",
+     "doc_id": "SOP-012",
+     "version": 2,
+     "valid_from": "01.10.2026",
+     "page": 2,
+     "section": "4 Röhrchen gebrochen"
+    }
+   ]
+  },
+  {
+   "question": "Welche Temperatur muss der Kühlschrank haben?",
+   "fresh": false,
+   "right": true,
+   "place_right": true,
+   "latency_ms": 15625,
+   "answer": "Die Temperatur des Kühlschranks muss zwischen 2 und 8 °C liegen.",
+   "status": "found",
+   "evidence": 0,
+   "unsupported_numbers": [],
+   "held_back": [],
+   "excerpts": [
+    {
+     "text": "Kühlschränke überwachen\n2 Temperatur\nDie Temperatur muss zwischen 2 und 8 °C liegen.\nSie wird jeden Arbeitstag um 8 Uhr abgelesen und eingetragen.",
+     "score": 0.727,
+     "source": "SOP-007_v2.pdf",
+     "doc_id": "SOP-007",
+     "version": 2,
+     "valid_from": "01.03.2026",
+     "page": 1,
+     "section": "2 Temperatur"
+    },
+    {
+     "text": "Kühlschränke überwachen\n1 Zweck\nDiese Anweisung gilt für Kühlschränke, in denen Reagenzien und Proben lagern.",
+     "score": 0.6179,
+     "source": "SOP-007_v2.pdf",
+     "doc_id": "SOP-007",
+     "version": 2,
+     "valid_from": "01.03.2026",
+     "page": 1,
+     "section": "1 Zweck"
+    },
+    {
+     "text": "Kühlschränke überwachen\n4 Aufbewahrung der Listen\nDie Temperaturlisten werden 5 Jahre aufbewahrt.",
+     "score": 0.4814,
+     "source": "SOP-007_v2.pdf",
+     "doc_id": "SOP-007",
+     "version": 2,
+     "valid_from": "01.03.2026",
+     "page": 2,
+     "section": "4 Aufbewahrung der Listen"
+    }
+   ]
+  },
+  {
+   "question": "Der Kühlschrank ist zu warm. Was mache ich zuerst?",
+   "fresh": false,
+   "right": true,
+   "place_right": true,
+   "latency_ms": 21686,
+   "answer": "Der Kühlschrank ist zu warm. Zuerst wird der Wert nach 30 Minuten noch einmal gemessen. Wenn er weiter außerhalb des normalen Bereichs liegt, den Inhalt in einen anderen Kühlschrank umlagern und die Laborleitung anrufen.",
+   "status": "found",
+   "evidence": 1,
+   "unsupported_numbers": [],
+   "held_back": [],
+   "excerpts": [
+    {
+     "text": "Kühlschränke überwachen\n2 Temperatur\nDie Temperatur muss zwischen 2 und 8 °C liegen.\nSie wird jeden Arbeitstag um 8 Uhr abgelesen und eingetragen.",
+     "score": 0.4545,
+     "source": "SOP-007_v2.pdf",
+     "doc_id": "SOP-007",
+     "version": 2,
+     "valid_from": "01.03.2026",
+     "page": 1,
+     "section": "2 Temperatur"
+    },
+    {
+     "text": "Kühlschränke überwachen\n3 Abweichung\nLiegt der Wert außerhalb, nach 30 Minuten noch einmal messen.\nIst er weiter falsch, den Inhalt in Kühlschrank B umlagern und die Laborleitung anrufen.",
+     "score": 0.3709,
+     "source": "SOP-007_v2.pdf",
+     "doc_id": "SOP-007",
+     "version": 2,
+     "valid_from": "01.03.2026",
+     "page": 2,
+     "section": "3 Abweichung"
+    },
+    {
+     "text": "Kühlschränke überwachen\n1 Zweck\nDiese Anweisung gilt für Kühlschränke, in denen Reagenzien und Proben lagern.",
+     "score": 0.3438,
+     "source": "SOP-007_v2.pdf",
+     "doc_id": "SOP-007",
+     "version": 2,
+     "valid_from": "01.03.2026",
+     "page": 1,
+     "section": "1 Zweck"
+    }
+   ]
+  },
+  {
+   "question": "Wie lange werden die Temperaturlisten aufbewahrt?",
+   "fresh": false,
+   "right": true,
+   "place_right": true,
+   "latency_ms": 12805,
+   "answer": "Die Temperaturlisten werden 5 Jahre aufbewahrt.",
+   "status": "found",
+   "evidence": 0,
+   "unsupported_numbers": [],
+   "held_back": [],
+   "excerpts": [
+    {
+     "text": "Kühlschränke überwachen\n4 Aufbewahrung der Listen\nDie Temperaturlisten werden 5 Jahre aufbewahrt.",
+     "score": 0.6612,
+     "source": "SOP-007_v2.pdf",
+     "doc_id": "SOP-007",
+     "version": 2,
+     "valid_from": "01.03.2026",
+     "page": 2,
+     "section": "4 Aufbewahrung der Listen"
+    },
+    {
+     "text": "Kühlschränke überwachen\n2 Temperatur\nDie Temperatur muss zwischen 2 und 8 °C liegen.\nSie wird jeden Arbeitstag um 8 Uhr abgelesen und eingetragen.",
+     "score": 0.5194,
+     "source": "SOP-007_v2.pdf",
+     "doc_id": "SOP-007",
+     "version": 2,
+     "valid_from": "01.03.2026",
+     "page": 1,
+     "section": "2 Temperatur"
+    },
+    {
+     "text": "Kühlschränke überwachen\n3 Abweichung\nLiegt der Wert außerhalb, nach 30 Minuten noch einmal messen.\nIst er weiter falsch, den Inhalt in Kühlschrank B umlagern und die Laborleitung anrufen.",
+     "score": 0.4212,
+     "source": "SOP-007_v2.pdf",
+     "doc_id": "SOP-007",
+     "version": 2,
+     "valid_from": "01.03.2026",
+     "page": 2,
+     "section": "3 Abweichung"
+    }
+   ]
+  },
+  {
+   "question": "Blut ist ausgelaufen. In welchen Behälter kommen die Tücher?",
+   "fresh": false,
+   "right": true,
+   "place_right": true,
+   "latency_ms": 15747,
+   "answer": "Tücher kommen in den gelben Behälter für infektiösen Abfall.",
+   "status": "found",
+   "evidence": 0,
+   "unsupported_numbers": [],
+   "held_back": [],
+   "excerpts": [
+    {
+     "text": "Verschüttete Blutproben\n4 Entsorgung\nTücher und Scherben kommen in den gelben Behälter für infektiösen Abfall.",
+     "score": 0.5438,
+     "source": "SOP-015_v1.pdf",
+     "doc_id": "SOP-015",
+     "version": 1,
+     "valid_from": "01.06.2025",
+     "page": 2,
+     "section": "4 Entsorgung"
+    },
+    {
+     "text": "Verschüttete Blutproben\n3 Desinfektion\nDesinfektionsmittel auf die Tücher geben.\nDie Einwirkzeit steht auf der Flasche und muss eingehalten werden.",
+     "score": 0.4348,
+     "source": "SOP-015_v1.pdf",
+     "doc_id": "SOP-015",
+     "version": 1,
+     "valid_from": "01.06.2025",
+     "page": 2,
+     "section": "3 Desinfektion"
+    },
+    {
+     "text": "Verschüttete Blutproben\n2 Sofort\nAndere warnen, Handschuhe, Kittel und Schutzbrille tragen.\nFlüssigkeit mit Papiertüchern abdecken.",
+     "score": 0.4269,
+     "source": "SOP-015_v1.pdf",
+     "doc_id": "SOP-015",
+     "version": 1,
+     "valid_from": "01.06.2025",
+     "page": 1,
+     "section": "2 Sofort"
+    }
+   ]
+  },
+  {
+   "question": "Where do I find the exposure time of the disinfectant?",
+   "fresh": false,
+   "right": false,
+   "place_right": false,
+   "latency_ms": 13471,
+   "answer": "Dazu steht nichts in den Dokumenten.",
+   "status": "not_found",
+   "evidence": null,
+   "unsupported_numbers": [],
+   "held_back": [
+    {
+     "doc_id": "SOP-012",
+     "version": 1,
+     "valid_version": 2
+    }
+   ],
+   "excerpts": [
+    {
+     "text": "Verschüttete Blutproben\n3 Desinfektion\nDesinfektionsmittel auf die Tücher geben.\nDie Einwirkzeit steht auf der Flasche und muss eingehalten werden.",
+     "score": 0.5169,
+     "source": "SOP-015_v1.pdf",
+     "doc_id": "SOP-015",
+     "version": 1,
+     "valid_from": "01.06.2025",
+     "page": 2,
+     "section": "3 Desinfektion"
+    },
+    {
+     "text": "Arbeiten mit der Zentrifuge\n4 Röhrchen gebrochen\nGerät ausschalten und den Deckel geschlossen lassen.\n30 Minuten warten, erst dann öffnen. Handschuhe und Schutzbrille tragen.\nDen Vorfall noch am selben Tag der Laborleitung melden.",
+     "score": 0.2826,
+     "source": "SOP-012_v2.pdf",
+     "doc_id": "SOP-012",
+     "version": 2,
+     "valid_from": "01.10.2026",
+     "page": 2,
+     "section": "4 Röhrchen gebrochen"
+    },
+    {
+     "text": "Arbeiten mit der Zentrifuge\n5 Reinigung\nRotor einmal pro Woche ausbauen und reinigen.",
+     "score": 0.2757,
+     "source": "SOP-012_v2.pdf",
+     "doc_id": "SOP-012",
+     "version": 2,
+     "valid_from": "01.10.2026",
+     "page": 2,
+     "section": "5 Reinigung"
+    }
+   ]
+  },
+  {
+   "question": "Wie oft wird der Autoklav geprüft?",
+   "fresh": false,
+   "right": true,
+   "place_right": true,
+   "latency_ms": 16262,
+   "answer": "Dazu steht nichts in den Dokumenten.",
+   "status": "not_found",
+   "evidence": null,
+   "unsupported_numbers": [],
+   "held_back": [
+    {
+     "doc_id": "SOP-012",
+     "version": 1,
+     "valid_version": 2
+    }
+   ],
+   "excerpts": [
+    {
+     "text": "Pipetten prüfen und kalibrieren\n4 Kalibrierung\nJede Pipette wird alle 12 Monate kalibriert.\nDas Datum der nächsten Kalibrierung steht auf dem Aufkleber am Griff.",
+     "score": 0.1389,
+     "source": "SOP-021_v3.pdf",
+     "doc_id": "SOP-021",
+     "version": 3,
+     "valid_from": "15.01.2026",
+     "page": 2,
+     "section": "4 Kalibrierung"
+    },
+    {
+     "text": "Arbeiten mit der Zentrifuge\n4 Röhrchen gebrochen\nGerät ausschalten und den Deckel geschlossen lassen.\n30 Minuten warten, erst dann öffnen. Handschuhe und Schutzbrille tragen.\nDen Vorfall noch am selben Tag der Laborleitung melden.",
+     "score": 0.285,
+     "source": "SOP-012_v2.pdf",
+     "doc_id": "SOP-012",
+     "version": 2,
+     "valid_from": "01.10.2026",
+     "page": 2,
+     "section": "4 Röhrchen gebrochen"
+    },
+    {
+     "text": "Pipetten prüfen und kalibrieren\n2 Tägliche Kontrolle\nVor der ersten Benutzung auf Risse, Schmutz und festen Sitz der Spitze prüfen.",
+     "score": 0.1881,
+     "source": "SOP-021_v3.pdf",
+     "doc_id": "SOP-021",
+     "version": 3,
+     "valid_from": "15.01.2026",
+     "page": 1,
+     "section": "2 Tägliche Kontrolle"
+    }
+   ]
+  },
+  {
+   "question": "Wie viele Urlaubstage haben Mitarbeiter?",
+   "fresh": false,
+   "right": true,
+   "place_right": true,
+   "latency_ms": 13522,
+   "answer": "Dazu steht nichts in den Dokumenten.",
+   "status": "not_found",
+   "evidence": null,
+   "unsupported_numbers": [],
+   "held_back": [
+    {
+     "doc_id": "SOP-012",
+     "version": 1,
+     "valid_version": 2
+    }
+   ],
+   "excerpts": [
+    {
+     "text": "Arbeiten mit der Zentrifuge\n5 Reinigung\nRotor einmal pro Woche ausbauen und reinigen.",
+     "score": 0.0728,
+     "source": "SOP-012_v2.pdf",
+     "doc_id": "SOP-012",
+     "version": 2,
+     "valid_from": "01.10.2026",
+     "page": 2,
+     "section": "5 Reinigung"
+    },
+    {
+     "text": "Arbeiten mit der Zentrifuge\n4 Röhrchen gebrochen\nGerät ausschalten und den Deckel geschlossen lassen.\n30 Minuten warten, erst dann öffnen. Handschuhe und Schutzbrille tragen.\nDen Vorfall noch am selben Tag der Laborleitung melden.",
+     "score": 0.0269,
+     "source": "SOP-012_v2.pdf",
+     "doc_id": "SOP-012",
+     "version": 2,
+     "valid_from": "01.10.2026",
+     "page": 2,
+     "section": "4 Röhrchen gebrochen"
+    },
+    {
+     "text": "Kühlschränke überwachen\n2 Temperatur\nDie Temperatur muss zwischen 2 und 8 °C liegen.\nSie wird jeden Arbeitstag um 8 Uhr abgelesen und eingetragen.",
+     "score": -0.0161,
+     "source": "SOP-007_v2.pdf",
+     "doc_id": "SOP-007",
+     "version": 2,
+     "valid_from": "01.03.2026",
+     "page": 1,
+     "section": "2 Temperatur"
+    }
+   ]
+  },
+  {
+   "question": "Um wie viel Uhr wird die Temperatur im Kühlschrank abgelesen?",
+   "fresh": true,
+   "right": true,
+   "place_right": true,
+   "latency_ms": 16411,
+   "answer": "Um 8 Uhr wird die Temperatur im Kühlschrank abgelesen.",
+   "status": "found",
+   "evidence": 0,
+   "unsupported_numbers": [],
+   "held_back": [],
+   "excerpts": [
+    {
+     "text": "Kühlschränke überwachen\n2 Temperatur\nDie Temperatur muss zwischen 2 und 8 °C liegen.\nSie wird jeden Arbeitstag um 8 Uhr abgelesen und eingetragen.",
+     "score": 0.7536,
+     "source": "SOP-007_v2.pdf",
+     "doc_id": "SOP-007",
+     "version": 2,
+     "valid_from": "01.03.2026",
+     "page": 1,
+     "section": "2 Temperatur"
+    },
+    {
+     "text": "Kühlschränke überwachen\n3 Abweichung\nLiegt der Wert außerhalb, nach 30 Minuten noch einmal messen.\nIst er weiter falsch, den Inhalt in Kühlschrank B umlagern und die Laborleitung anrufen.",
+     "score": 0.6236,
+     "source": "SOP-007_v2.pdf",
+     "doc_id": "SOP-007",
+     "version": 2,
+     "valid_from": "01.03.2026",
+     "page": 2,
+     "section": "3 Abweichung"
+    },
+    {
+     "text": "Kühlschränke überwachen\n1 Zweck\nDiese Anweisung gilt für Kühlschränke, in denen Reagenzien und Proben lagern.",
+     "score": 0.5219,
+     "source": "SOP-007_v2.pdf",
+     "doc_id": "SOP-007",
+     "version": 2,
+     "valid_from": "01.03.2026",
+     "page": 1,
+     "section": "1 Zweck"
+    }
+   ]
+  },
+  {
+   "question": "Wo steht, wann eine Pipette das nächste Mal kalibriert wird?",
+   "fresh": true,
+   "right": true,
+   "place_right": true,
+   "latency_ms": 14630,
+   "answer": "Das Datum der nächsten Kalibrierung steht auf dem Aufkleber am Griff.",
+   "status": "found",
+   "evidence": 0,
+   "unsupported_numbers": [],
+   "held_back": [],
+   "excerpts": [
+    {
+     "text": "Pipetten prüfen und kalibrieren\n4 Kalibrierung\nJede Pipette wird alle 12 Monate kalibriert.\nDas Datum der nächsten Kalibrierung steht auf dem Aufkleber am Griff.",
+     "score": 0.6799,
+     "source": "SOP-021_v3.pdf",
+     "doc_id": "SOP-021",
+     "version": 3,
+     "valid_from": "15.01.2026",
+     "page": 2,
+     "section": "4 Kalibrierung"
+    },
+    {
+     "text": "Pipetten prüfen und kalibrieren\n3 Dichtheit\nGrößtes Volumen aufnehmen und 20 Sekunden senkrecht halten. Es darf kein Tropfen fallen.",
+     "score": 0.5504,
+     "source": "SOP-021_v3.pdf",
+     "doc_id": "SOP-021",
+     "version": 3,
+     "valid_from": "15.01.2026",
+     "page": 1,
+     "section": "3 Dichtheit"
+    },
+    {
+     "text": "Pipetten prüfen und kalibrieren\n1 Zweck\nDiese Anweisung gilt für alle Kolbenhubpipetten im Labor.",
+     "score": 0.5269,
+     "source": "SOP-021_v3.pdf",
+     "doc_id": "SOP-021",
+     "version": 3,
+     "valid_from": "15.01.2026",
+     "page": 1,
+     "section": "1 Zweck"
+    }
+   ]
+  },
+  {
+   "question": "Was ziehe ich an, bevor ich Blut aufwische?",
+   "fresh": true,
+   "right": true,
+   "place_right": true,
+   "latency_ms": 15536,
+   "answer": "Andere warnen, Handschuhe, Kittel und Schutzbrille tragen.",
+   "status": "found",
+   "evidence": 0,
+   "unsupported_numbers": [],
+   "held_back": [],
+   "excerpts": [
+    {
+     "text": "Verschüttete Blutproben\n2 Sofort\nAndere warnen, Handschuhe, Kittel und Schutzbrille tragen.\nFlüssigkeit mit Papiertüchern abdecken.",
+     "score": 0.4047,
+     "source": "SOP-015_v1.pdf",
+     "doc_id": "SOP-015",
+     "version": 1,
+     "valid_from": "01.06.2025",
+     "page": 1,
+     "section": "2 Sofort"
+    },
+    {
+     "text": "Verschüttete Blutproben\n1 Zweck\nDiese Anweisung beschreibt, was nach dem Verschütten von Blut zu tun ist.",
+     "score": 0.2674,
+     "source": "SOP-015_v1.pdf",
+     "doc_id": "SOP-015",
+     "version": 1,
+     "valid_from": "01.06.2025",
+     "page": 1,
+     "section": "1 Zweck"
+    },
+    {
+     "text": "Verschüttete Blutproben\n3 Desinfektion\nDesinfektionsmittel auf die Tücher geben.\nDie Einwirkzeit steht auf der Flasche und muss eingehalten werden.",
+     "score": 0.1427,
+     "source": "SOP-015_v1.pdf",
+     "doc_id": "SOP-015",
+     "version": 1,
+     "valid_from": "01.06.2025",
+     "page": 2,
+     "section": "3 Desinfektion"
+    }
+   ]
+  },
+  {
+   "question": "How large may the weight difference between two centrifuge tubes be?",
+   "fresh": true,
+   "right": true,
+   "place_right": true,
+   "latency_ms": 16799,
+   "answer": "Der Gewichtsunterschied zwischen den beiden Zentrifugentöpfen darf höchstens 0,1 g betragen.",
+   "status": "found",
+   "evidence": 0,
+   "unsupported_numbers": [],
+   "held_back": [
+    {
+     "doc_id": "SOP-012",
+     "version": 1,
+     "valid_version": 2
+    }
+   ],
+   "excerpts": [
+    {
+     "text": "Arbeiten mit der Zentrifuge\n2 Beladen\nRöhrchen immer paarweise und gleich schwer gegenüber einsetzen.\nDer Gewichtsunterschied darf höchstens 0,1 g betragen.",
+     "score": 0.5737,
+     "source": "SOP-012_v2.pdf",
+     "doc_id": "SOP-012",
+     "version": 2,
+     "valid_from": "01.10.2026",
+     "page": 1,
+     "section": "2 Beladen"
+    },
+    {
+     "text": "Pipetten prüfen und kalibrieren\n3 Dichtheit\nGrößtes Volumen aufnehmen und 20 Sekunden senkrecht halten. Es darf kein Tropfen fallen.",
+     "score": 0.3537,
+     "source": "SOP-021_v3.pdf",
+     "doc_id": "SOP-021",
+     "version": 3,
+     "valid_from": "15.01.2026",
+     "page": 1,
+     "section": "3 Dichtheit"
+    },
+    {
+     "text": "Pipetten prüfen und kalibrieren\n1 Zweck\nDiese Anweisung gilt für alle Kolbenhubpipetten im Labor.",
+     "score": 0.2196,
+     "source": "SOP-021_v3.pdf",
+     "doc_id": "SOP-021",
+     "version": 3,
+     "valid_from": "15.01.2026",
+     "page": 1,
+     "section": "1 Zweck"
+    }
+   ]
+  },
+  {
+   "question": "Wen rufe ich an, wenn der Kühlschrank zu warm bleibt?",
+   "fresh": true,
+   "right": true,
+   "place_right": true,
+   "latency_ms": 14378,
+   "answer": "Die Laborleitung anrufen.",
+   "status": "found",
+   "evidence": 0,
+   "unsupported_numbers": [],
+   "held_back": [],
+   "excerpts": [
+    {
+     "text": "Kühlschränke überwachen\n3 Abweichung\nLiegt der Wert außerhalb, nach 30 Minuten noch einmal messen.\nIst er weiter falsch, den Inhalt in Kühlschrank B umlagern und die Laborleitung anrufen.",
+     "score": 0.4044,
+     "source": "SOP-007_v2.pdf",
+     "doc_id": "SOP-007",
+     "version": 2,
+     "valid_from": "01.03.2026",
+     "page": 2,
+     "section": "3 Abweichung"
+    },
+    {
+     "text": "Kühlschränke überwachen\n2 Temperatur\nDie Temperatur muss zwischen 2 und 8 °C liegen.\nSie wird jeden Arbeitstag um 8 Uhr abgelesen und eingetragen.",
+     "score": 0.4875,
+     "source": "SOP-007_v2.pdf",
+     "doc_id": "SOP-007",
+     "version": 2,
+     "valid_from": "01.03.2026",
+     "page": 1,
+     "section": "2 Temperatur"
+    },
+    {
+     "text": "Kühlschränke überwachen\n1 Zweck\nDiese Anweisung gilt für Kühlschränke, in denen Reagenzien und Proben lagern.",
+     "score": 0.3809,
+     "source": "SOP-007_v2.pdf",
+     "doc_id": "SOP-007",
+     "version": 2,
+     "valid_from": "01.03.2026",
+     "page": 1,
+     "section": "1 Zweck"
+    }
+   ]
+  },
+  {
+   "question": "Wie entsorge ich alte Batterien?",
+   "fresh": true,
+   "right": true,
+   "place_right": true,
+   "latency_ms": 15340,
+   "answer": "Dazu steht nichts in den Dokumenten.",
+   "status": "not_found",
+   "evidence": null,
+   "unsupported_numbers": [],
+   "held_back": [
+    {
+     "doc_id": "SOP-012",
+     "version": 1,
+     "valid_version": 2
+    }
+   ],
+   "excerpts": [
+    {
+     "text": "Verschüttete Blutproben\n4 Entsorgung\nTücher und Scherben kommen in den gelben Behälter für infektiösen Abfall.",
+     "score": 0.0169,
+     "source": "SOP-015_v1.pdf",
+     "doc_id": "SOP-015",
+     "version": 1,
+     "valid_from": "01.06.2025",
+     "page": 2,
+     "section": "4 Entsorgung"
+    },
+    {
+     "text": "Arbeiten mit der Zentrifuge\n4 Röhrchen gebrochen\nGerät ausschalten und den Deckel geschlossen lassen.\n30 Minuten warten, erst dann öffnen. Handschuhe und Schutzbrille tragen.\nDen Vorfall noch am selben Tag der Laborleitung melden.",
+     "score": 0.012,
+     "source": "SOP-012_v2.pdf",
+     "doc_id": "SOP-012",
+     "version": 2,
+     "valid_from": "01.10.2026",
+     "page": 2,
+     "section": "4 Röhrchen gebrochen"
+    },
+    {
+     "text": "Pipetten prüfen und kalibrieren\n5 Defekte Pipetten\nMit rotem Aufkleber sperren und in die Kiste für Reparaturen legen.",
+     "score": 0.0703,
+     "source": "SOP-021_v3.pdf",
+     "doc_id": "SOP-021",
+     "version": 3,
+     "valid_from": "15.01.2026",
+     "page": 2,
+     "section": "5 Defekte Pipetten"
+    }
+   ]
+  }
+ ]
+}

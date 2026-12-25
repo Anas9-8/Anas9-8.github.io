@@ -1,0 +1,1256 @@
+[
+ {
+  "given": [
+   "Blood from a 45-year-old woman with diabetes, taken in Heidelberg in June 2023",
+   {},
+   "human"
+  ],
+  "status": "ready",
+  "details": {
+   "country": {
+    "value": "Germany",
+    "from": "Heidelberg"
+   },
+   "disease": {
+    "value": "diabetes",
+    "from": "diabetes"
+   },
+   "organism": {
+    "value": "Homo sapiens",
+    "from": "woman"
+   },
+   "material": {
+    "value": "blood",
+    "from": "Blood"
+   },
+   "taxon_id": {
+    "value": 9606,
+    "from": "Homo sapiens"
+   },
+   "collection_date": {
+    "value": "2023-06",
+    "from": "June 2023"
+   },
+   "age": {
+    "value": "45",
+    "from": "45-year"
+   },
+   "sex": {
+    "value": "female",
+    "from": "woman"
+   }
+  },
+  "questions": [],
+  "record": {
+   "name": "Homo sapiens, blood, 2023-06",
+   "characteristics": {
+    "organism": [
+     {
+      "text": "Homo sapiens",
+      "ontologyTerms": [
+       "http://purl.obolibrary.org/obo/NCBITaxon_9606"
+      ]
+     }
+    ],
+    "tissue": [
+     {
+      "text": "blood"
+     }
+    ],
+    "disease": [
+     {
+      "text": "diabetes"
+     }
+    ],
+    "sex": [
+     {
+      "text": "female"
+     }
+    ],
+    "age": [
+     {
+      "text": "45"
+     }
+    ],
+    "collection date": [
+     {
+      "text": "2023-06"
+     }
+    ],
+    "geographic location (country and/or sea)": [
+     {
+      "text": "Germany"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "given": [
+   "Blut von einer 45 Jahre alten Frau mit Diabetes, entnommen in Heidelberg im Juni 2023",
+   {},
+   "human"
+  ],
+  "status": "ready",
+  "details": {
+   "country": {
+    "value": "Germany",
+    "from": "Heidelberg"
+   },
+   "disease": {
+    "value": "diabetes",
+    "from": "Diabetes"
+   },
+   "organism": {
+    "value": "Homo sapiens",
+    "from": "Frau"
+   },
+   "material": {
+    "value": "blood",
+    "from": "Blut"
+   },
+   "taxon_id": {
+    "value": 9606,
+    "from": "Homo sapiens"
+   },
+   "collection_date": {
+    "value": "2023-06",
+    "from": "Juni 2023"
+   },
+   "age": {
+    "value": "45",
+    "from": "45 Jahre"
+   },
+   "sex": {
+    "value": "female",
+    "from": "Frau"
+   }
+  },
+  "questions": [],
+  "record": {
+   "name": "Homo sapiens, blood, 2023-06",
+   "characteristics": {
+    "organism": [
+     {
+      "text": "Homo sapiens",
+      "ontologyTerms": [
+       "http://purl.obolibrary.org/obo/NCBITaxon_9606"
+      ]
+     }
+    ],
+    "tissue": [
+     {
+      "text": "blood"
+     }
+    ],
+    "disease": [
+     {
+      "text": "diabetes"
+     }
+    ],
+    "sex": [
+     {
+      "text": "female"
+     }
+    ],
+    "age": [
+     {
+      "text": "45"
+     }
+    ],
+    "collection date": [
+     {
+      "text": "2023-06"
+     }
+    ],
+    "geographic location (country and/or sea)": [
+     {
+      "text": "Germany"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "given": [
+   "Mouse liver from Berlin",
+   {},
+   "basic"
+  ],
+  "status": "question",
+  "details": {
+   "country": {
+    "value": "Germany",
+    "from": "Berlin"
+   },
+   "organism": {
+    "value": "Mus musculus",
+    "from": "Mouse"
+   },
+   "material": {
+    "value": "liver",
+    "from": "liver"
+   },
+   "taxon_id": {
+    "value": 10090,
+    "from": "Mus musculus"
+   }
+  },
+  "questions": [
+   [
+    "collection_date",
+    "missing"
+   ]
+  ],
+  "record": null
+ },
+ {
+  "given": [
+   "Mauseleber aus München, 14.03.2024",
+   {},
+   "basic"
+  ],
+  "status": "question",
+  "details": {
+   "country": {
+    "value": "Germany",
+    "from": "München"
+   },
+   "collection_date": {
+    "value": "2024-03-14",
+    "from": "14.03.2024"
+   }
+  },
+  "questions": [
+   [
+    "organism",
+    "missing"
+   ],
+   [
+    "material",
+    "missing"
+   ]
+  ],
+  "record": null
+ },
+ {
+  "given": [
+   "Leber einer Maus aus München, 14.03.2024",
+   {},
+   "basic"
+  ],
+  "status": "ready",
+  "details": {
+   "country": {
+    "value": "Germany",
+    "from": "München"
+   },
+   "material": {
+    "value": "liver",
+    "from": "Leber"
+   },
+   "organism": {
+    "value": "Mus musculus",
+    "from": "Maus"
+   },
+   "taxon_id": {
+    "value": 10090,
+    "from": "Mus musculus"
+   },
+   "collection_date": {
+    "value": "2024-03-14",
+    "from": "14.03.2024"
+   }
+  },
+  "questions": [],
+  "record": {
+   "name": "Mus musculus, liver, 2024-03-14",
+   "characteristics": {
+    "organism": [
+     {
+      "text": "Mus musculus",
+      "ontologyTerms": [
+       "http://purl.obolibrary.org/obo/NCBITaxon_10090"
+      ]
+     }
+    ],
+    "tissue": [
+     {
+      "text": "liver"
+     }
+    ],
+    "collection date": [
+     {
+      "text": "2024-03-14"
+     }
+    ],
+    "geographic location (country and/or sea)": [
+     {
+      "text": "Germany"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "given": [
+   "Human or mouse blood from Berlin 2023",
+   {},
+   "basic"
+  ],
+  "status": "question",
+  "details": {
+   "country": {
+    "value": "Germany",
+    "from": "Berlin"
+   },
+   "material": {
+    "value": "blood",
+    "from": "blood"
+   },
+   "collection_date": {
+    "value": "2023",
+    "from": "2023"
+   }
+  },
+  "questions": [
+   [
+    "organism",
+    "unclear"
+   ]
+  ],
+  "record": null
+ },
+ {
+  "given": [
+   "Human or mouse blood from Berlin 2023",
+   {
+    "organism": "Maus"
+   },
+   "basic"
+  ],
+  "status": "ready",
+  "details": {
+   "country": {
+    "value": "Germany",
+    "from": "Berlin"
+   },
+   "material": {
+    "value": "blood",
+    "from": "blood"
+   },
+   "collection_date": {
+    "value": "2023",
+    "from": "2023"
+   },
+   "organism": {
+    "value": "Mus musculus",
+    "from": "answer"
+   },
+   "taxon_id": {
+    "value": 10090,
+    "from": "Mus musculus"
+   }
+  },
+  "questions": [],
+  "record": {
+   "name": "Mus musculus, blood, 2023",
+   "characteristics": {
+    "organism": [
+     {
+      "text": "Mus musculus",
+      "ontologyTerms": [
+       "http://purl.obolibrary.org/obo/NCBITaxon_10090"
+      ]
+     }
+    ],
+    "tissue": [
+     {
+      "text": "blood"
+     }
+    ],
+    "collection date": [
+     {
+      "text": "2023"
+     }
+    ],
+    "geographic location (country and/or sea)": [
+     {
+      "text": "Germany"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "given": [
+   "Human blood sample",
+   {
+    "collection_date": "2023-06-15",
+    "country": "Heidelberg"
+   },
+   "basic"
+  ],
+  "status": "ready",
+  "details": {
+   "organism": {
+    "value": "Homo sapiens",
+    "from": "Human"
+   },
+   "material": {
+    "value": "blood",
+    "from": "blood"
+   },
+   "taxon_id": {
+    "value": 9606,
+    "from": "Homo sapiens"
+   },
+   "collection_date": {
+    "value": "2023-06-15",
+    "from": "answer"
+   },
+   "country": {
+    "value": "Germany",
+    "from": "answer"
+   }
+  },
+  "questions": [],
+  "record": {
+   "name": "Homo sapiens, blood, 2023-06-15",
+   "characteristics": {
+    "organism": [
+     {
+      "text": "Homo sapiens",
+      "ontologyTerms": [
+       "http://purl.obolibrary.org/obo/NCBITaxon_9606"
+      ]
+     }
+    ],
+    "tissue": [
+     {
+      "text": "blood"
+     }
+    ],
+    "collection date": [
+     {
+      "text": "2023-06-15"
+     }
+    ],
+    "geographic location (country and/or sea)": [
+     {
+      "text": "Germany"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "given": [
+   "Human blood 31.02.2023 from Paris",
+   {},
+   "basic"
+  ],
+  "status": "question",
+  "details": {
+   "organism": {
+    "value": "Homo sapiens",
+    "from": "Human"
+   },
+   "material": {
+    "value": "blood",
+    "from": "blood"
+   },
+   "country": {
+    "value": "France",
+    "from": "Paris"
+   },
+   "taxon_id": {
+    "value": 9606,
+    "from": "Homo sapiens"
+   }
+  },
+  "questions": [
+   [
+    "collection_date",
+    "missing"
+   ]
+  ],
+  "record": null
+ },
+ {
+  "given": [
+   "Human blood, no diabetes, Spain 2022",
+   {},
+   "basic"
+  ],
+  "status": "ready",
+  "details": {
+   "organism": {
+    "value": "Homo sapiens",
+    "from": "Human"
+   },
+   "material": {
+    "value": "blood",
+    "from": "blood"
+   },
+   "country": {
+    "value": "Spain",
+    "from": "Spain"
+   },
+   "taxon_id": {
+    "value": 9606,
+    "from": "Homo sapiens"
+   },
+   "collection_date": {
+    "value": "2022",
+    "from": "2022"
+   }
+  },
+  "questions": [],
+  "record": {
+   "name": "Homo sapiens, blood, 2022",
+   "characteristics": {
+    "organism": [
+     {
+      "text": "Homo sapiens",
+      "ontologyTerms": [
+       "http://purl.obolibrary.org/obo/NCBITaxon_9606"
+      ]
+     }
+    ],
+    "tissue": [
+     {
+      "text": "blood"
+     }
+    ],
+    "collection date": [
+     {
+      "text": "2022"
+     }
+    ],
+    "geographic location (country and/or sea)": [
+     {
+      "text": "Spain"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "given": [
+   "Menschliches Blut ohne bekannte Leukämie, Berlin 2021",
+   {},
+   "human"
+  ],
+  "status": "question",
+  "details": {
+   "organism": {
+    "value": "Homo sapiens",
+    "from": "Menschliches"
+   },
+   "country": {
+    "value": "Germany",
+    "from": "Berlin"
+   },
+   "material": {
+    "value": "blood",
+    "from": "Blut"
+   },
+   "taxon_id": {
+    "value": 9606,
+    "from": "Homo sapiens"
+   },
+   "collection_date": {
+    "value": "2021",
+    "from": "2021"
+   }
+  },
+  "questions": [
+   [
+    "sex",
+    "missing"
+   ],
+   [
+    "age",
+    "missing"
+   ]
+  ],
+  "record": null
+ },
+ {
+  "given": [
+   "Human with lung cancer, UK, March 2020",
+   {},
+   "basic"
+  ],
+  "status": "question",
+  "details": {
+   "disease": {
+    "value": "lung cancer",
+    "from": "lung cancer"
+   },
+   "organism": {
+    "value": "Homo sapiens",
+    "from": "Human"
+   },
+   "country": {
+    "value": "United Kingdom",
+    "from": "UK"
+   },
+   "taxon_id": {
+    "value": 9606,
+    "from": "Homo sapiens"
+   },
+   "collection_date": {
+    "value": "2020-03",
+    "from": "March 2020"
+   }
+  },
+  "questions": [
+   [
+    "material",
+    "missing"
+   ]
+  ],
+  "record": null
+ },
+ {
+  "given": [
+   "Human blood from Berlin 2023",
+   {
+    "collection_date": "2999"
+   },
+   "basic"
+  ],
+  "status": "question",
+  "details": {
+   "country": {
+    "value": "Germany",
+    "from": "Berlin"
+   },
+   "organism": {
+    "value": "Homo sapiens",
+    "from": "Human"
+   },
+   "material": {
+    "value": "blood",
+    "from": "blood"
+   },
+   "taxon_id": {
+    "value": 9606,
+    "from": "Homo sapiens"
+   },
+   "collection_date": {
+    "value": "2999",
+    "from": "answer"
+   }
+  },
+  "questions": [
+   [
+    "collection_date",
+    "wrong"
+   ]
+  ],
+  "record": null
+ },
+ {
+  "given": [
+   "Human blood from Berlin 2023",
+   {
+    "collection_date": "2023-02-31"
+   },
+   "basic"
+  ],
+  "status": "question",
+  "details": {
+   "country": {
+    "value": "Germany",
+    "from": "Berlin"
+   },
+   "organism": {
+    "value": "Homo sapiens",
+    "from": "Human"
+   },
+   "material": {
+    "value": "blood",
+    "from": "blood"
+   },
+   "taxon_id": {
+    "value": 9606,
+    "from": "Homo sapiens"
+   },
+   "collection_date": {
+    "value": "2023-02-31",
+    "from": "answer"
+   }
+  },
+  "questions": [
+   [
+    "collection_date",
+    "wrong"
+   ]
+  ],
+  "record": null
+ },
+ {
+  "given": [
+   "Human blood from Berlin 2023",
+   {
+    "age": "200",
+    "sex": "x"
+   },
+   "human"
+  ],
+  "status": "question",
+  "details": {
+   "country": {
+    "value": "Germany",
+    "from": "Berlin"
+   },
+   "organism": {
+    "value": "Homo sapiens",
+    "from": "Human"
+   },
+   "material": {
+    "value": "blood",
+    "from": "blood"
+   },
+   "taxon_id": {
+    "value": 9606,
+    "from": "Homo sapiens"
+   },
+   "collection_date": {
+    "value": "2023",
+    "from": "2023"
+   },
+   "age": {
+    "value": "200",
+    "from": "answer"
+   },
+   "sex": {
+    "value": "x",
+    "from": "answer"
+   }
+  },
+  "questions": [
+   [
+    "sex",
+    "wrong"
+   ],
+   [
+    "age",
+    "wrong"
+   ]
+  ],
+  "record": null
+ },
+ {
+  "given": [
+   "Human blood from Berlin 2023",
+   {
+    "organism": "unicorn"
+   },
+   "basic"
+  ],
+  "status": "question",
+  "details": {
+   "country": {
+    "value": "Germany",
+    "from": "Berlin"
+   },
+   "organism": {
+    "value": "unicorn",
+    "from": "answer"
+   },
+   "material": {
+    "value": "blood",
+    "from": "blood"
+   },
+   "taxon_id": {
+    "value": 9606,
+    "from": "Homo sapiens"
+   },
+   "collection_date": {
+    "value": "2023",
+    "from": "2023"
+   }
+  },
+  "questions": [
+   [
+    "organism",
+    "wrong"
+   ]
+  ],
+  "record": null
+ },
+ {
+  "given": [
+   "Human blood 2023",
+   {
+    "country": "not collected"
+   },
+   "basic"
+  ],
+  "status": "ready",
+  "details": {
+   "organism": {
+    "value": "Homo sapiens",
+    "from": "Human"
+   },
+   "material": {
+    "value": "blood",
+    "from": "blood"
+   },
+   "taxon_id": {
+    "value": 9606,
+    "from": "Homo sapiens"
+   },
+   "collection_date": {
+    "value": "2023",
+    "from": "2023"
+   },
+   "country": {
+    "value": "not collected",
+    "from": "answer"
+   }
+  },
+  "questions": [],
+  "record": {
+   "name": "Homo sapiens, blood, 2023",
+   "characteristics": {
+    "organism": [
+     {
+      "text": "Homo sapiens",
+      "ontologyTerms": [
+       "http://purl.obolibrary.org/obo/NCBITaxon_9606"
+      ]
+     }
+    ],
+    "tissue": [
+     {
+      "text": "blood"
+     }
+    ],
+    "collection date": [
+     {
+      "text": "2023"
+     }
+    ],
+    "geographic location (country and/or sea)": [
+     {
+      "text": "not collected"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "given": [
+   "Mouse liver from Berlin",
+   {
+    "collection_date": "2023-06"
+   },
+   "basic"
+  ],
+  "status": "ready",
+  "details": {
+   "country": {
+    "value": "Germany",
+    "from": "Berlin"
+   },
+   "organism": {
+    "value": "Mus musculus",
+    "from": "Mouse"
+   },
+   "material": {
+    "value": "liver",
+    "from": "liver"
+   },
+   "taxon_id": {
+    "value": 10090,
+    "from": "Mus musculus"
+   },
+   "collection_date": {
+    "value": "2023-06",
+    "from": "answer"
+   }
+  },
+  "questions": [],
+  "record": {
+   "name": "Mus musculus, liver, 2023-06",
+   "characteristics": {
+    "organism": [
+     {
+      "text": "Mus musculus",
+      "ontologyTerms": [
+       "http://purl.obolibrary.org/obo/NCBITaxon_10090"
+      ]
+     }
+    ],
+    "tissue": [
+     {
+      "text": "liver"
+     }
+    ],
+    "collection date": [
+     {
+      "text": "2023-06"
+     }
+    ],
+    "geographic location (country and/or sea)": [
+     {
+      "text": "Germany"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "given": [
+   "Mouse liver from Berlin",
+   {
+    "collection_date": "2023-13"
+   },
+   "basic"
+  ],
+  "status": "question",
+  "details": {
+   "country": {
+    "value": "Germany",
+    "from": "Berlin"
+   },
+   "organism": {
+    "value": "Mus musculus",
+    "from": "Mouse"
+   },
+   "material": {
+    "value": "liver",
+    "from": "liver"
+   },
+   "taxon_id": {
+    "value": 10090,
+    "from": "Mus musculus"
+   },
+   "collection_date": {
+    "value": "2023-13",
+    "from": "answer"
+   }
+  },
+  "questions": [
+   [
+    "collection_date",
+    "wrong"
+   ]
+  ],
+  "record": null
+ },
+ {
+  "given": [
+   "Mouse liver from Berlin",
+   {
+    "collection_date": "06.2023"
+   },
+   "basic"
+  ],
+  "status": "ready",
+  "details": {
+   "country": {
+    "value": "Germany",
+    "from": "Berlin"
+   },
+   "organism": {
+    "value": "Mus musculus",
+    "from": "Mouse"
+   },
+   "material": {
+    "value": "liver",
+    "from": "liver"
+   },
+   "taxon_id": {
+    "value": 10090,
+    "from": "Mus musculus"
+   },
+   "collection_date": {
+    "value": "2023-06",
+    "from": "answer"
+   }
+  },
+  "questions": [],
+  "record": {
+   "name": "Mus musculus, liver, 2023-06",
+   "characteristics": {
+    "organism": [
+     {
+      "text": "Mus musculus",
+      "ontologyTerms": [
+       "http://purl.obolibrary.org/obo/NCBITaxon_10090"
+      ]
+     }
+    ],
+    "tissue": [
+     {
+      "text": "liver"
+     }
+    ],
+    "collection date": [
+     {
+      "text": "2023-06"
+     }
+    ],
+    "geographic location (country and/or sea)": [
+     {
+      "text": "Germany"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "given": [
+   "Mouse liver from Berlin, 5/6/2023",
+   {},
+   "basic"
+  ],
+  "status": "question",
+  "details": {
+   "country": {
+    "value": "Germany",
+    "from": "Berlin"
+   },
+   "organism": {
+    "value": "Mus musculus",
+    "from": "Mouse"
+   },
+   "material": {
+    "value": "liver",
+    "from": "liver"
+   },
+   "taxon_id": {
+    "value": 10090,
+    "from": "Mus musculus"
+   }
+  },
+  "questions": [
+   [
+    "collection_date",
+    "missing"
+   ]
+  ],
+  "record": null
+ },
+ {
+  "given": [
+   "Mouse liver from Berlin, 2024-02-29",
+   {},
+   "basic"
+  ],
+  "status": "ready",
+  "details": {
+   "country": {
+    "value": "Germany",
+    "from": "Berlin"
+   },
+   "organism": {
+    "value": "Mus musculus",
+    "from": "Mouse"
+   },
+   "material": {
+    "value": "liver",
+    "from": "liver"
+   },
+   "taxon_id": {
+    "value": 10090,
+    "from": "Mus musculus"
+   },
+   "collection_date": {
+    "value": "2024-02-29",
+    "from": "2024-02-29"
+   }
+  },
+  "questions": [],
+  "record": {
+   "name": "Mus musculus, liver, 2024-02-29",
+   "characteristics": {
+    "organism": [
+     {
+      "text": "Mus musculus",
+      "ontologyTerms": [
+       "http://purl.obolibrary.org/obo/NCBITaxon_10090"
+      ]
+     }
+    ],
+    "tissue": [
+     {
+      "text": "liver"
+     }
+    ],
+    "collection date": [
+     {
+      "text": "2024-02-29"
+     }
+    ],
+    "geographic location (country and/or sea)": [
+     {
+      "text": "Germany"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "given": [
+   "Mouse liver from Berlin, 1.3.2024 in JUNE 2023",
+   {},
+   "basic"
+  ],
+  "status": "ready",
+  "details": {
+   "country": {
+    "value": "Germany",
+    "from": "Berlin"
+   },
+   "organism": {
+    "value": "Mus musculus",
+    "from": "Mouse"
+   },
+   "material": {
+    "value": "liver",
+    "from": "liver"
+   },
+   "taxon_id": {
+    "value": 10090,
+    "from": "Mus musculus"
+   },
+   "collection_date": {
+    "value": "2024-03-01",
+    "from": "1.3.2024"
+   }
+  },
+  "questions": [],
+  "record": {
+   "name": "Mus musculus, liver, 2024-03-01",
+   "characteristics": {
+    "organism": [
+     {
+      "text": "Mus musculus",
+      "ontologyTerms": [
+       "http://purl.obolibrary.org/obo/NCBITaxon_10090"
+      ]
+     }
+    ],
+    "tissue": [
+     {
+      "text": "liver"
+     }
+    ],
+    "collection date": [
+     {
+      "text": "2024-03-01"
+     }
+    ],
+    "geographic location (country and/or sea)": [
+     {
+      "text": "Germany"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "given": [
+   "Urin eines Mannes und einer Frau, Mannheim 2025-01-07",
+   {},
+   "human"
+  ],
+  "status": "question",
+  "details": {
+   "country": {
+    "value": "Germany",
+    "from": "Mannheim"
+   },
+   "organism": {
+    "value": "Homo sapiens",
+    "from": "Frau"
+   },
+   "material": {
+    "value": "urine",
+    "from": "Urin"
+   },
+   "taxon_id": {
+    "value": 9606,
+    "from": "Homo sapiens"
+   },
+   "collection_date": {
+    "value": "2025-01-07",
+    "from": "2025-01-07"
+   },
+   "sex": {
+    "value": "female",
+    "from": "Frau"
+   }
+  },
+  "questions": [
+   [
+    "age",
+    "missing"
+   ]
+  ],
+  "record": null
+ },
+ {
+  "given": [
+   "Letter that was delivered to us",
+   {},
+   "basic"
+  ],
+  "status": "question",
+  "details": {},
+  "questions": [
+   [
+    "organism",
+    "missing"
+   ],
+   [
+    "material",
+    "missing"
+   ],
+   [
+    "collection_date",
+    "missing"
+   ],
+   [
+    "country",
+    "missing"
+   ]
+  ],
+  "record": null
+ },
+ {
+  "given": [
+   "",
+   {},
+   "basic"
+  ],
+  "status": "question",
+  "details": {},
+  "questions": [
+   [
+    "organism",
+    "missing"
+   ],
+   [
+    "material",
+    "missing"
+   ],
+   [
+    "collection_date",
+    "missing"
+   ],
+   [
+    "country",
+    "missing"
+   ]
+  ],
+  "record": null
+ }
+]

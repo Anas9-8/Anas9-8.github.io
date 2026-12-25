@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rechnungseingang – Anas Haj Naeif</title>
+<meta name="description" content="Zwölf E-Rechnungen, eine ist gefälscht. Ein Roboter in UiPath und n8n prüft sie mit neun Regeln. Zum Ausprobieren in 3D.">
+<link rel="canonical" href="https://anas9-8.github.io/rechnungen/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://anas9-8.github.io/rechnungen/"><meta property="og:title" content="Rechnungseingang – Anas Haj Naeif">
+<meta property="og:description" content="Zwölf E-Rechnungen, eine ist gefälscht. Ein Roboter in UiPath und n8n prüft sie mit neun Regeln. Zum Ausprobieren in 3D."><meta property="og:image" content="https://anas9-8.github.io/rechnungen/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lab.css"><link rel="stylesheet" href="rechnungen.css">
+</head>
+<body class="room">
+<a class="skip" href="#testen"><span class="de">Zum Formular</span><span class="en">To the form</span></a>
+<header class="top"><div class="wrap"><a class="brand" href="../">Anas Haj Naeif</a><a href="#testen"><span class="de">Selbst testen</span><span class="en">Test it yourself</span></a><a href="#zwoelf"><span class="de">Zwölf Rechnungen</span><span class="en">Twelve invoices</span></a><a href="#bauplan"><span class="de">Bauplan</span><span class="en">Blueprint</span></a><button class="btn lang" id="lang" type="button">English</button></div></header>
+<main>
+<h1 class="hide"><span class="de">Rechnungseingang: Ein Roboter prüft Rechnungen, bevor Geld fließt</span><span class="en">Incoming invoices: a robot checks invoices before any money is paid</span></h1>
+<div class="lab" id="lab" data-status="loading">
+<div class="view"><canvas tabindex="0" aria-label="3D"></canvas><div class="load" role="status"><b><span class="de">Das Büro wird aufgebaut</span><span class="en">Setting up the office</span></b><i></i></div></div>
+<details class="side pane"><summary><span class="q"><span class="de">Welche Rechnung prüfen wir?</span><span class="en">Which invoice shall we check?</span></span><b class="chosen"></b></summary>
+<div class="choices" id="wahl"></div><div id="fehler" class="error" role="alert" hidden></div></details>
+</div>
+
+<section id="testen"><div class="wrap">
+<h2><span class="de">Schaffen Sie es, den Roboter zu täuschen?</span><span class="en">Can you trick the robot?</span></h2>
+<p><span class="de">Ändern Sie eine Rechnung: eine andere IBAN, eine neue Nummer, ein paar Euro mehr. Das Urteil erscheint sofort, mit denselben neun Regeln wie im Roboter.</span><span class="en">Change an invoice: another IBAN, a new number, a few euros more. The verdict appears at once, with the same nine rules as the robot.</span></p>
+<form id="form" novalidate autocomplete="off"><div><div class="vorlage"><label for="vorlage"><span class="de">Mit dieser Rechnung beginnen</span><span class="en">Start with this invoice</span></label><select id="vorlage"></select></div><div id="felder"></div></div>
+<div class="seite"><div id="urteil" aria-live="polite"></div><button class="btn primary" id="los" type="submit"><span class="de">Oben im Büro ansehen</span><span class="en">Watch it in the office above</span></button></div></form>
+<div id="ablage"><label for="datei"><span class="de">Oder eine eigene XRechnung prüfen (XML, Format UBL)</span><span class="en">Or check an XRechnung of your own (XML, UBL format)</span></label><input id="datei" type="file" accept=".xml,text/xml,application/xml">
+<p class="note"><span class="de">Die Datei bleibt auf Ihrem Gerät. Der Roboter kennt nur die erfundenen Lieferanten dieser Seite, darum schickt er fremde Rechnungen zu einem Menschen. Sie sehen aber, was er gelesen hat.</span><span class="en">The file stays on your device. The robot only knows the invented suppliers of this page, so it sends other invoices to a person. But you see what it has read.</span></p>
+<p id="dateifehler" class="error" role="alert" hidden></p><div id="gelesen"></div></div>
+</div></section>
+
+<section class="alt" id="zwoelf"><div class="wrap">
+<h2><span class="de">Zwölf Rechnungen auf einmal</span><span class="en">Twelve invoices at once</span></h2>
+<p><span class="de">Der Roboter schreibt drei Listen: was gebucht werden kann, was ein Mensch ansehen muss, und wann was passiert ist.</span><span class="en">The robot writes three lists: what can be booked, what a person has to look at, and what happened when.</span></p>
+<div class="row"><button class="btn primary" id="alle" type="button" disabled><span class="de">Roboter starten</span><span class="en">Start the robot</span></button><button class="btn" id="csv" type="button" disabled><span class="de">Buchungsliste laden (CSV)</span><span class="en">Download booking list (CSV)</span></button><button class="btn" id="reset" type="button" disabled><span class="de">Zurücksetzen</span><span class="en">Reset</span></button></div>
+<p id="summe" class="lead" role="status" tabindex="-1"></p>
+<div class="lists">
+<div class="card"><h3><span class="de">Bereit zum Buchen</span><span class="en">Ready to book</span></h3><div id="ergebnis" class="scroll"></div></div>
+<div class="card"><h3><span class="de">Hier entscheiden Sie</span><span class="en">You decide here</span></h3><div id="pruefliste"></div></div>
+<div class="card wide"><h3>Audit-Log</h3><div id="log" class="scroll" tabindex="0" aria-label="Audit-Log"></div></div>
+</div></div></section>
+
+<section><div class="wrap">
+<h2><span class="de">Zehn bestehen die offizielle Prüfung. Nur drei sollte man sofort bezahlen.</span><span class="en">Ten pass the official check. Only three should be paid at once.</span></h2>
+<p><span class="de">Das <a href="https://github.com/itplr-kosit/validator">offizielle Prüfprogramm der KoSIT</a> stellt fest, ob eine E-Rechnung richtig aufgebaut ist. Ob die Firma das Geld wirklich schuldet, kann es nicht wissen. Dafür braucht man die eigenen Daten: Lieferanten, Konten, Bestellungen. In einem Betrieb laufen darum beide Prüfungen nacheinander.</span><span class="en">The <a href="https://github.com/itplr-kosit/validator">official checker from KoSIT</a> finds out whether an e-invoice is built correctly. It cannot know whether the company really owes the money. That needs the company's own data: suppliers, accounts, orders. So in a company both checks run one after the other.</span></p>
+<div class="scroll" id="vergleich"></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<h2><span class="de">Warum jetzt? Weil es bald alle Firmen betrifft</span><span class="en">Why now? Because soon it concerns every company</span></h2>
+<ul class="dates"><li><b>2025</b><span class="de">Seit Januar muss jede Firma in Deutschland E-Rechnungen von anderen Firmen annehmen können.</span><span class="en">Since January every company in Germany must be able to accept e-invoices from other companies.</span></li>
+<li><b>2027</b><span class="de">Ab Januar müssen Firmen mit mehr als 800.000 Euro Umsatz im Vorjahr sie auch schicken.</span><span class="en">From January, companies with more than 800,000 euros of turnover in the year before must also send them.</span></li>
+<li><b>2028</b><span class="de">Ab Januar gilt das für fast alle Rechnungen zwischen Firmen im Inland.</span><span class="en">From January this applies to almost all invoices between companies within Germany.</span></li></ul>
+<p class="note"><span class="de">Quellen: <a href="https://www.gesetze-im-internet.de/ustg_1980/__14.html">§ 14</a> und <a href="https://www.gesetze-im-internet.de/ustg_1980/__27.html">§ 27 Absatz 38 Umsatzsteuergesetz</a>. Es gibt Ausnahmen, zum Beispiel für kleine Beträge. Das hier ist keine Steuerberatung.</span><span class="en">Sources: <a href="https://www.gesetze-im-internet.de/ustg_1980/__14.html">section 14</a> and <a href="https://www.gesetze-im-internet.de/ustg_1980/__27.html">section 27 (38) of the German VAT act</a> (in German). There are exceptions, for example for small amounts. This is no tax advice.</span></p>
+</div></section>
+
+<section id="werkzeuge"><div class="wrap">
+<h2><span class="de">Ein Ablauf, zwei Werkzeuge</span><span class="en">One process, two tools</span></h2>
+<p><span class="de">Viele Stellen suchen UiPath, andere n8n. Darum gibt es diesen Ablauf in beiden. Beide haben dieselben zwölf Dateien gelesen und dieselben Listen geschrieben: drei zum Buchen, neun zum Menschen. Ein Test vergleicht die Listen Zeile für Zeile.</span><span class="en">Many jobs ask for UiPath, others for n8n. So this process exists in both. Both read the same twelve files and wrote the same lists: three to book, nine to a person. A test compares the lists line by line.</span></p>
+<div class="scroll"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">UiPath</th><th scope="col">n8n</th></tr></thead><tbody>
+<tr><td><b><span class="de">Was es ist</span><span class="en">What it is</span></b></td><td data-label="UiPath"><span class="de">Ein Programm auf dem Computer. Es kann auch alte Programme ohne Schnittstelle bedienen.</span><span class="en">A program on the computer. It can also operate old software without an interface.</span></td><td data-label="n8n"><span class="de">Ein Dienst auf einem Server. Er verbindet Programme, die eine Schnittstelle haben.</span><span class="en">A service on a server. It connects programs that have an interface.</span></td></tr>
+<tr><td><b><span class="de">Aufbau hier</span><span class="en">Built here as</span></b></td><td data-label="UiPath"><span class="de">Drei Workflows: Main, Rechnung_Lesen, Rechnung_Pruefen</span><span class="en">Three workflows: Main, Rechnung_Lesen, Rechnung_Pruefen</span></td><td data-label="n8n"><span class="de">Ein Workflow mit 19 Knoten</span><span class="en">One workflow with 19 nodes</span></td></tr>
+<tr><td><b><span class="de">Was ich gelernt habe</span><span class="en">What I learned</span></b></td><td data-label="UiPath"><span class="de">Der Roboter fängt eine kaputte Datei ab, schreibt sie auf und macht weiter.</span><span class="en">The robot catches a damaged file, writes it down and carries on.</span></td><td data-label="n8n"><span class="de">Der XML-Knoten lässt eine kaputte Datei ohne Meldung weg. Ein Test hat das gefunden. Jetzt bekommt jede Datei eine Nummer, und keine geht verloren.</span><span class="en">The XML node drops a damaged file without a message. A test found this. Now every file gets a number, and none gets lost.</span></td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="alt" id="bauplan"><div class="wrap">
+<h2><span class="de">Bauplan</span><span class="en">Blueprint</span></h2>
+<figure class="plan"><div class="scroll"><img class="de" src="prozess.de.svg" alt="BPMN-Plan: Rechnung kommt an, XRechnung lesen, neun Regeln prüfen, buchen oder zum Menschen" loading="lazy"><img class="en" src="prozess.en.svg" alt="BPMN plan: invoice arrives, read XRechnung, check nine rules, book or hand to a person" loading="lazy"></div>
+<figcaption><span class="de">BPMN 2.0, die übliche Sprache für Prozesse. <a href="prozess.de.bpmn" download>Datei herunterladen</a> und zum Beispiel auf <a href="https://demo.bpmn.io/">bpmn.io</a> öffnen.</span><span class="en">BPMN 2.0, the usual language for processes. <a href="prozess.en.bpmn" download>Download the file</a> and open it, for example, at <a href="https://demo.bpmn.io/">bpmn.io</a>.</span></figcaption></figure>
+</div></section>
+
+<section><div class="wrap"><h2><span class="de">Was echt ist und was nicht</span><span class="en">What is real and what is not</span></h2>
+<p><span class="de">Die Dateien sind echte XRechnungen der Version 3.0, und die Prüfung läuft wirklich in Ihrem Browser. Die Roboter selbst laufen in UiPath Studio und n8n auf meinem Computer, nicht auf dieser Seite. Alle Firmen, Beträge, Konten und Telefonnummern sind erfunden. Der Ablauf war nie in einem Betrieb im Einsatz.</span><span class="en">The files are real XRechnung files, version 3.0, and the check really runs in your browser. The robots themselves run in UiPath Studio and n8n on my computer, not on this page. All companies, amounts, accounts and telephone numbers are invented. The process was never used in a company.</span></p>
+<p><span class="de">Grenzen: Er merkt sich Rechnungen nur während eines Laufs. Er liest die erste Position und den ersten Steuersatz. Er schreibt eine Liste und bucht nicht selbst in ein Programm für Buchhaltung.</span><span class="en">Limits: it remembers invoices only during one run. It reads the first line item and the first tax rate. It writes a list and does not book into accounting software itself.</span></p>
+<p><span class="de">Mit Hilfe von KI-Werkzeugen gebaut. 3D mit Blender, Oberflächen und Licht von Poly Haven (CC0).</span><span class="en">Built with the help of AI tools. 3D with Blender, surfaces and light from Poly Haven (CC0).</span> <a href="https://github.com/Anas9-8/invoice-intake-automation"><span class="de">Code auf GitHub</span><span class="en">Code on GitHub</span></a></p></div></section>
+</main>
+<footer><div class="wrap"><a href="../"><span class="de">Zurück zur Übersicht</span><span class="en">Back to overview</span></a></div></footer>
+<script type="module" src="rechnungen.js"></script>
+</body></html>
