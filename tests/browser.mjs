@@ -33,6 +33,25 @@ const camera = (p) => p.evaluate(() => window.lab.camera.position.toArray().map(
 const unfold = async (p) => { if (!(await p.evaluate(() => document.querySelector('.side').open))) await p.click('.side summary'); };
 const goTo = async (p, i) => { await p.click(`.route [data-i="${i}"]`); await station(p, i); };
 
+// ---- A phone shows the same screen as a computer ----
+const phones = (name, path) => { for (const [width, height] of [[390, 844], [390, 664], [360, 640], [844, 390]]) visit(`${name} phone ${width}x${height}`, path, { width, height, phone: true }, [['the whole screen is visible at every stop', async (p) => {
+  const stops = await p.locator('.route .stop').count();
+  for (let i = 0; i < stops; i++) {
+    await p.click(`.route [data-i="${i}"]`); await station(p, i, 60); await p.waitForTimeout(250);
+    const wrong = await p.evaluate(() => {
+      const box = (s) => { const e = document.querySelector(s); if (!e || !e.offsetWidth) return null; const b = e.getBoundingClientRect(); return { s, l: b.left, r: b.right, t: b.top, b: b.bottom }; }, all = ['header.top', '.desk', '.lens', '.pad', '.side', '.now', '.route'].map(box).filter(Boolean), bad = [];
+      for (const e of all) if (e.l < -1 || e.t < -1 || e.r > innerWidth + 1 || e.b > innerHeight + 1) bad.push(`${e.s} outside the screen`);
+      all.forEach((x, k) => all.slice(k + 1).forEach((y) => { if (Math.min(x.r, y.r) - Math.max(x.l, y.l) > 2 && Math.min(x.b, y.b) - Math.max(x.t, y.t) > 2) bad.push(`${x.s} covers ${y.s}`); }));
+      for (const s of ['#prev', '#play', '#next', '.now h2', ...(document.body.querySelector('.curtain') && document.querySelector('.now .open').offsetWidth ? ['.now .open'] : [])]) { const b = document.querySelector(s).getBoundingClientRect(), n = document.querySelector('.now').getBoundingClientRect(); if (b.top < n.top - 1 || b.bottom > n.bottom + 1) bad.push(`${s} is cut off`); }
+      const map = document.querySelector('.route').getBoundingClientRect(), names = [...document.querySelectorAll('.route text')].map((e) => ({ n: e.textContent, b: e.getBoundingClientRect() })); for (const { n, b } of names) if (b.left < map.left - 1 || b.right > map.right + 1) bad.push(`name ${n} is cut off`);
+      names.forEach((x, k) => names.slice(k + 1).forEach((y) => { if (Math.min(x.b.right, y.b.right) - Math.max(x.b.left, y.b.left) > 1 && Math.min(x.b.bottom, y.b.bottom) - Math.max(x.b.top, y.b.top) > 3) bad.push(`names ${x.n} and ${y.n} overlap`); }));
+      const now = document.querySelector('.now').getBoundingClientRect(), free = innerWidth < innerHeight ? document.querySelector('.pad').getBoundingClientRect().top - document.querySelector('.desk').getBoundingClientRect().bottom : innerWidth - now.right; if (free < innerHeight * 0.13) bad.push(`only ${Math.round(free)} pixels left for the room`);
+      return bad; });
+    equal(wrong, [], `stop ${i}`);
+  }
+  await noOverflow(p); await p.click('#lang'); await noOverflow(p);
+}]]); };
+
 // ---- What every 3D room has to do ----
 const room = (stops, steps = false) => [
   ['starts in the evening, the light changes everything', async (p) => {
@@ -85,7 +104,7 @@ visit('home', '/', {}, [...room(7), ['a click on a window leads to its project, 
   ['language stays on the next page, back button works', async (p) => { await p.click('#lang'); await has(p, '#projekte h2', 'All projects'); await p.goto(`${base}/aria/`); equal(await p.evaluate(() => document.documentElement.lang), 'en', 'language'); await p.goBack(); await has(p, '#projekte h2', 'All projects'); }]]);
 visit('home tour', '/', { motion: true }, [['runs alone and can be stopped', async (p) => { await wait(() => p.evaluate(() => document.querySelector('.lab').dataset.moving), (m) => m === 'no', 'lights are on'); await p.click('#play'); await wait(() => p.evaluate(() => Number(document.querySelector('.lab').dataset.station)), (n) => n >= 1, 'first stop'); await p.click('#play'); const at = await p.evaluate(() => document.querySelector('.lab').dataset.station); await p.waitForTimeout(4000); equal(await p.evaluate(() => document.querySelector('.lab').dataset.station), at, 'station after stop'); }]]);
 glide('home', '/');
-small('home', '/', async (p) => { await p.click('#next'); await station(p, 1); }); without3d('home', '/', (p) => p.click('.list a.btn.primary'));
+phones('home', '/'); small('home', '/', async (p) => { await p.click('#next'); await station(p, 1); }); without3d('home', '/', (p) => p.click('.list a.btn.primary'));
 
 // ---- ARIA ----
 const verdict = (p, cls) => wait(() => p.getAttribute('#urteil', 'class'), (c) => c?.includes(cls), `verdict ${cls}`);
@@ -98,7 +117,7 @@ visit('aria', '/aria/', {}, [...room(7), plan,
   ['all 72 series can be opened', async (p) => { equal(await p.locator('#reihe option').count(), 73, 'choices'); for (const i of [1, 36, 72]) { await p.locator('#reihe').selectOption({ index: i }); await wait(() => p.locator('#tabelle tbody tr').count(), (n) => n === 30, 'rows'); } }], english('analyser')]);
 visit('aria data missing', '/aria/', { block: '**/*.json' , fails: true }, [['explains it, own values still work', async (p) => { await has(p, '#fehler', 'nicht geladen'); await lage(p, 'eigene'); await p.fill('#vals', '4'); await p.click('#eigene button'); await verdict(p, 'fail'); }]]);
 glide('aria', '/aria/');
-small('aria', '/aria/', async (p) => { await lage(p, 'sprung'); await verdict(p, 'fail'); }); without3d('aria', '/aria/', async (p) => { await lage(p, 'sprung'); await verdict(p, 'fail'); });
+phones('aria', '/aria/'); small('aria', '/aria/', async (p) => { await lage(p, 'sprung'); await verdict(p, 'fail'); }); without3d('aria', '/aria/', async (p) => { await lage(p, 'sprung'); await verdict(p, 'fail'); });
 
 // ---- Invoices ----
 const field = (name) => `[id="f-${name}"]`, all = async (p) => { await p.click('#alle'); await has(p, '#summe', '9 warten'); }, own = (p, name, text) => p.setInputFiles('#datei', { name, mimeType: 'text/xml', buffer: Buffer.from(text) });
@@ -128,7 +147,7 @@ visit('invoices', '/rechnungen/', {}, [...room(7), plan,
 visit('invoices moving', '/rechnungen/', { motion: true }, [['reset in the middle', async (p) => { await p.click('#alle'); await p.waitForTimeout(1200); await p.click('#reset'); await has(p, '#ergebnis', 'Noch leer'); await p.waitForTimeout(1200); await has(p, '#ergebnis', 'Noch leer'); }]]);
 visit('invoices data missing', '/rechnungen/', { block: '**/daten.json', fails: true }, [['explains it', (p) => has(p, '#fehler', 'konnten nicht geladen')]]);
 glide('invoices', '/rechnungen/');
-small('invoices', '/rechnungen/', all); without3d('invoices', '/rechnungen/', all);
+phones('invoices', '/rechnungen/'); small('invoices', '/rechnungen/', all); without3d('invoices', '/rechnungen/', all);
 
 // ---- HealthAlliance ----
 const place = (p) => p.innerText('#wer');
@@ -144,7 +163,7 @@ visit('health', '/healthalliance/', {}, [...room(7), plan,
   ['stated quality matches the recorded test', async (p) => { await p.locator('#share button').filter({ hasText: '20' }).click(); await has(p, '#t1', '34'); if (await p.locator('#d1 .on').count() !== 34 && await p.locator('#d1 .on').count() !== 35) throw new Error('dots'); }], english('call')]);
 visit('health model missing', '/healthalliance/', { block: '**/forest.bin', fails: true }, [['explains it', async (p) => { await has(p, '#fehler', 'nicht geladen'); await has(p, '#faelle', 'Pflichten gelten trotzdem'); }]]);
 glide('health', '/healthalliance/');
-small('health', '/healthalliance/', async (p) => { await unfold(p); await p.fill('#capacity', '4'); }); without3d('health', '/healthalliance/', async (p) => { await p.fill('#stays', '10'); await has(p, '#wer', 'Wert'); });
+phones('health', '/healthalliance/'); small('health', '/healthalliance/', async (p) => { await unfold(p); await p.fill('#capacity', '4'); }); without3d('health', '/healthalliance/', async (p) => { await p.fill('#stays', '10'); await has(p, '#wer', 'Wert'); });
 
 // ---- biosamples ----
 visit('bio', '/biosamples/', {}, [...room(7), plan,
@@ -159,7 +178,7 @@ visit('bio', '/biosamples/', {}, [...room(7), plan,
   ['every example can be watched', async (p) => { await unfold(p); const n = await p.locator('#wahl button').count(); for (let i = 0; i < n; i++) { await p.locator('#wahl button').nth(i).click(); await wait(() => p.locator('#wahl [aria-pressed=true]').count(), (c) => c === 1, 'chosen'); } await p.click('#los'); await station(p, 1); }], english('tube')]);
 visit('bio words missing', '/biosamples/', { block: '**/data.json', fails: true }, [['explains it', (p) => has(p, '#fehler', 'nicht geladen')]]);
 glide('bio', '/biosamples/');
-small('bio', '/biosamples/', async (p) => { await p.fill('#satz', 'mouse brain'); await has(p, '#felder', 'Mus musculus'); }); without3d('bio', '/biosamples/', async (p) => { await p.fill('#satz', 'mouse brain'); await has(p, '#felder', 'Mus musculus'); });
+phones('bio', '/biosamples/'); small('bio', '/biosamples/', async (p) => { await p.fill('#satz', 'mouse brain'); await has(p, '#felder', 'Mus musculus'); }); without3d('bio', '/biosamples/', async (p) => { await p.fill('#satz', 'mouse brain'); await has(p, '#felder', 'Mus musculus'); });
 
 // ---- Documents ----
 visit('docs', '/dokumente/', {}, [...room(7), plan,
@@ -169,7 +188,7 @@ visit('docs', '/dokumente/', {}, [...room(7), plan,
   ['the table shows all questions, also the wrong ones', async (p) => { const n = await p.locator('#tabelle tbody tr').count(), right = Number((await p.innerText('#stand')).match(/(\d+) von/)[1]); if (n < 14) throw new Error(`${n} rows`); equal(await p.locator('#tabelle tbody tr').filter({ hasText: 'nein' }).count(), n - right, 'wrong answers in the table'); }], english('leafing')]);
 visit('docs recording missing', '/dokumente/', { block: '**/answers.json', fails: true }, [['explains it', (p) => has(p, '#fehler', 'nicht geladen')]]);
 glide('docs', '/dokumente/');
-small('docs', '/dokumente/'); without3d('docs', '/dokumente/', async (p) => { await p.fill('#frage', 'Kalibrierung'); await has(p, '#treffer', '12 Monate'); });
+phones('docs', '/dokumente/'); small('docs', '/dokumente/'); without3d('docs', '/dokumente/', async (p) => { await p.fill('#frage', 'Kalibrierung'); await has(p, '#treffer', '12 Monate'); });
 
 // ---- Virtual Lab ----
 const build = async (p, text) => { await p.fill('#text', text); await p.click('#build'); };
@@ -184,7 +203,7 @@ visit('labor', '/labor/', {}, [...room(9, true), plan,
   ['empty, code and very long protocol', async (p) => { await build(p, ''); await has(p, '#found', 'Noch kein Schritt erkannt'); await build(p, '<img src=x onerror=alert(1)>\nAdd 10 µl water'); await has(p, '#found', '1 von 2'); equal(await p.locator('img[src=x]').count(), 0, 'code stays text'); await build(p, 'Add 1 µl water\n'.repeat(1300)); await has(p, '#facts', '1300'); }],
   ['example and miniprep buttons', async (p) => { await p.click('#sample'); await has(p, '#facts', '7'); await p.click('#reset'); await has(p, '#facts', '21'); equal(await p.locator('.route .stop').count(), 9, 'stops'); }], english('DNA')]);
 glide('labor', '/labor/');
-small('labor', '/labor/', async (p) => { await p.click('#next'); await station(p, 1); }); without3d('labor', '/labor/', async (p) => { equal(await p.locator('#steps li').count(), 21, 'steps as text'); });
+phones('labor', '/labor/'); small('labor', '/labor/', async (p) => { await p.click('#next'); await station(p, 1); }); without3d('labor', '/labor/', async (p) => { equal(await p.locator('#steps li').count(), 21, 'steps as text'); });
 
 for (const job of jobs) await open(...job);
 await browser.close();

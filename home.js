@@ -35,7 +35,7 @@ const tour = createTour($('#lab'), { room: 'haus', plan: false, cameras: [OVERVI
   stations: () => [
     { name: t('Überblick', 'Overview'), icon: 'M3 10l7-6 7 6M5 9v7h10V9', title: t('Ich kenne das Labor und baue Systeme, die Arbeit abnehmen.', 'I know the laboratory, and I build systems that take work off people.'),
       text: t('Anas Haj Naeif, Biotechnologischer Assistent, heute zuständig für Prozessautomatisierung an einer Universität. Hinter jedem Fenster steht ein Projekt. Klicken Sie eines an.', 'Anas Haj Naeif, biotechnology assistant, now responsible for process automation at a university. Behind every window is a project. Click one of them.') },
-    ...PROJECTS.map((p, i) => ({ count: `${t('Projekt', 'Project')} ${i + 1} ${t('von', 'of')} ${PROJECTS.length}`, name: say(p.name), icon: p.icon, title: say(p.question), text: say(p.text), fact: ['who', say(p.who)], link: [t('In den Raum gehen', 'Enter the room'), page(i + 1)] }))] });
+    ...PROJECTS.map((p, i) => ({ count: `${t('Projekt', 'Project')} ${i + 1} ${t('von', 'of')} ${PROJECTS.length}`, name: say(p.name), short: say(p.name).replace('Document Agent', t('Dokumente', 'Documents')), icon: p.icon, title: say(p.question), text: say(p.text), fact: ['who', say(p.who)], link: [t('In den Raum gehen', 'Enter the room'), page(i + 1)] }))] });
 
 const curtain = $('.curtain'), calm = matchMedia('(prefers-reduced-motion: reduce)');
 /** Flies through the window, then opens the page of the project. */
