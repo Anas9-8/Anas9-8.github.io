@@ -52,9 +52,9 @@ export async function createHouse(lab, projects) {
   /** Glowing letters, the explanation stands below. On a phone every name is as high as possible, a long one a little narrower. Otherwise all names have the same size. */
   function write(board, [name, de, en]) {
     const c = board.getContext('2d'), unit = board.width / WIDE, say = (n) => t(n[0], n[1] ?? n[0]), bold = (size) => { c.font = `760 ${size * unit}px ${FONT}`; }, long = (n) => c.measureText(say(n)).width / unit;
-    bold(1); const size = PHONE ? Math.min(1, 7.2 / long(name) / 0.84) : Math.min(0.7, 7.1 / Math.max(...projects.map((p) => long(p.sign[0]))));
+    bold(1); const size = PHONE ? Math.min(1, 6.7 / long(name) / 0.84) : Math.min(0.7, 7.1 / Math.max(...projects.map((p) => long(p.sign[0]))));
     c.clearRect(0, 0, board.width, board.height); c.textBaseline = 'middle'; c.textAlign = 'center'; c.shadowColor = 'rgba(255,214,150,.7)'; c.shadowBlur = 0.05 * unit; c.fillStyle = '#fff6e6';
-    bold(size); c.fillText(say(name), board.width / 2, board.height * (PHONE ? 0.53 : 0.36), 7.2 * unit); if (PHONE) return;
+    bold(size); c.fillText(say(name), board.width / 2, board.height * (PHONE ? 0.53 : 0.36), (PHONE ? 6.7 : 7.2) * unit); if (PHONE) return;
     c.font = `600 ${0.38 * unit}px ${FONT}`; c.fillStyle = '#ffdca6'; c.fillText(t(de, en), board.width / 2, board.height * 0.815);
   }
   // what the house stands for, beside the name on the roof
