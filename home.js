@@ -1,7 +1,7 @@
 // Start page: a building in the evening. Behind every lit window is the real room of one project.
 import { $, onLanguage, t } from './assets/site.js';
 import { createTour } from './assets/tour.js';
-import { createHouse, OVERVIEW, viewOf } from './house.js';
+import { createHouse, OVERVIEW, doorOf, viewOf } from './house.js';
 
 /** In the order of the rooms, from top left to bottom right. sign: name and explanation in glowing letters above the window. */
 const PROJECTS = [
@@ -19,7 +19,7 @@ const PROJECTS = [
     question: ['Wen ruft das Team zuerst an?', 'Whom does the team call first?'], text: ['Ein Modell sortiert nur die Reihenfolge der Anrufe. Welche Hilfe jemand braucht, sagen feste Regeln. Ein Übungsprojekt, kein Medizinprodukt.', 'A model only sorts the order of the calls. Fixed rules say which help someone needs. A practice project, not a medical device.'], who: ['Für das Entlassmanagement im Krankenhaus', 'For discharge management in hospitals'] },
 ].map((p) => ({ ...p, words: () => ({ name: say(p.name), question: say(p.question) }) }));
 const say = (pair) => t(pair[0], pair[1] ?? pair[0]), page = (i) => `./${PROJECTS[i - 1].dir}/`;
-let house = null, first = true;
+let house = null, building = null, first = true;
 /** While somebody looks at a window, the room behind it is fetched already, one file after the other. Not when the visitor wants to save data. */
 const PARTS = { rechnungen: 'rechnungen', labor: 'tools', aria: 'aria', dokumente: 'docs', biosamples: 'bio', healthalliance: 'klinik' }, fetched = new Set(); let ask = 0;
 async function prepare(i) {
@@ -30,11 +30,12 @@ async function prepare(i) {
   }
 }
 
-const tour = createTour($('#lab'), { room: 'haus', plan: false, cameras: [OVERVIEW, ...PROJECTS.map((_, i) => viewOf(i))], places: () => [],
+const tour = createTour($('#lab'), { room: 'haus', plan: false, cameras: [OVERVIEW, ...PROJECTS.map((_, i) => viewOf(i))], places: () => PROJECTS.map((_, i) => ({ ...doorOf(i), n: '→', name: t('Hier klicken', 'Click here'), go: () => enter(i + 1, building) })),
   show: async (i) => { prepare(i); if (first) { first = false; await house.wakeUp(); } return house.show(i); },
   stations: () => [
     { name: t('Überblick', 'Overview'), icon: 'M3 10l7-6 7 6M5 9v7h10V9', title: t('Ich kenne das Labor und baue Systeme, die Arbeit abnehmen.', 'I know the laboratory, and I build systems that take work off people.'),
-      text: t('Anas Haj Naeif, Biotechnologischer Assistent, heute zuständig für Prozessautomatisierung an einer Universität. Hinter jedem Fenster steht ein Projekt. Klicken Sie eines an.', 'Anas Haj Naeif, biotechnology assistant, now responsible for process automation at a university. Behind every window is a project. Click one of them.') },
+      text: t('Anas Haj Naeif, Biotechnologischer Assistent, heute zuständig für Prozessautomatisierung an einer Universität.', 'Anas Haj Naeif, biotechnology assistant, now responsible for process automation at a university.'),
+      fact: ['way', t('Ein Projekt anklicken und eintreten', 'Click a project and walk in')] },
     ...PROJECTS.map((p, i) => ({ count: `${t('Projekt', 'Project')} ${i + 1} ${t('von', 'of')} ${PROJECTS.length}`, name: say(p.name), short: say(p.name).replace('Document Agent', t('Dokumente', 'Documents')), icon: p.icon, title: say(p.question), text: say(p.text), fact: ['who', say(p.who)], link: [t('In den Raum gehen', 'Enter the room'), page(i + 1)] }))] });
 
 const curtain = $('.curtain'), calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -45,12 +46,12 @@ async function enter(i, lab) {
 }
 addEventListener('pageshow', (e) => { curtain.classList.remove('on'); if (e.persisted) tour.go(tour.station); });
 tour.start(async (lab) => {
-  house = await createHouse(lab, PROJECTS);
+  building = lab; house = await createHouse(lab, PROJECTS);
   const { T, camera, renderer } = lab, canvas = renderer.domElement, ray = new T.Raycaster(), mouse = new T.Vector2();
   const hit = (e) => { const r = canvas.getBoundingClientRect(); mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2); ray.setFromCamera(mouse, camera); let o = ray.intersectObjects(house.parts, true)[0]?.object; while (o && !o.userData.index) o = o.parent; return o?.userData.index ?? 0; };
   let down = null, last = 0;
   canvas.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
-  canvas.addEventListener('pointerup', (e) => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const i = hit(e); if (i && i === tour.station) enter(i, lab); else if (i) tour.go(i); });
+  canvas.addEventListener('pointerup', (e) => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const i = hit(e); if (i) enter(i, lab); });
   canvas.addEventListener('pointermove', (e) => { if (e.buttons || e.timeStamp - last < 60) return; last = e.timeStamp; const i = hit(e); house.hover(i); $('#lab').toggleAttribute('data-pointing', i > 0); });
   canvas.addEventListener('pointerleave', () => house.hover(0));
   $('.now .open').addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey || !tour.station) return; e.preventDefault(); enter(tour.station, lab); });

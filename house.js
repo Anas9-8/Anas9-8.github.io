@@ -10,8 +10,11 @@ const BASE = new URL('./assets/rooms/haus/', import.meta.url), FONT = 'Archivo, 
 const WIDE = 7.5, HIGH = 3, GLASS = -1.35;                    // size of a glass front and its place behind the edge of the balcony, in metres
 const PLACE = (i) => ({ x: i % 2 ? 5.35 : -5.35, floor: 7.5 - 3.5 * Math.floor(i / 2) });   // from top left to bottom right
 /** Camera for one room: a little from the side of the entrance, so that the depth of the room is visible. */
-export const viewOf = (i) => { const { x, floor } = PLACE(i); return [[x * 0.72, floor + 1.75, 7], [x, floor + 1.55, GLASS], [9, 4.1], 42]; };
-export const OVERVIEW = [[2.2, 2.6, 22], [0, 5.9, 0], [20.4, 14], 42];
+export const viewOf = (i) => { const { x, floor } = PLACE(i); return [[x * 0.72, floor + 1.75, 7], [x, floor + 1.72, GLASS], [9.9, 4.7], 42]; };
+const PHONE = Math.min(innerWidth, innerHeight) < 600, TALL = PHONE ? 1.32 : 1.2;   // height of a sign in metres. A phone has room for the name alone, but larger
+/** Where the button "click here" stands: low in the window, on a phone right between two signs. */
+export const doorOf = (i) => { const { x, floor } = PLACE(i); return PHONE ? { at: [x, floor + 1.09, 0.1], middle: true } : { at: [x, floor - 0.05, -0.6], gap: 4 }; };
+export const OVERVIEW = [[2.2, 2.6, 22], [0, 5.9, 0], PHONE ? [18.6, 13.6] : [20.4, 14], 42];
 
 const SHOW = `uniform sampler2D map, later; uniform float day, power; vec4 at(vec2 p) { return mix(texture2D(map, p), texture2D(later, p), day) * vec4(vec3(power), 1.0); }`;
 const END = '\n#include <colorspace_fragment>\n}';
@@ -23,6 +26,7 @@ export async function createHouse(lab, projects) {
   const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const map = new T.CanvasTexture(c); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 16; return [c, map]; };
   const flat = (w, h, material) => new T.Mesh(new T.PlaneGeometry(w, h), material);
 
+  const plate = new T.MeshBasicMaterial({ color: '#0f1417', toneMapped: false });
   const rooms = await Promise.all(projects.map(async (project, i) => {
     const { dir } = project, { min, max, screen: [sx, sy, sz, sw, sh], cut } = sizes[dir], W = max[0] - min[0], H = max[1], deep = sizes.glass - min[2], far = sizes.dist, scale = Math.max(HIGH / H, WIDE / W), { x, floor } = PLACE(i);
     const [wall, things] = await Promise.all([picture(dir), picture(`${dir}_da`)]), group = new T.Group(), day = { value: 0 }, power = { value: 0.04 };
@@ -39,18 +43,22 @@ export async function createHouse(lab, projects) {
     // the screen on the wall asks the question of the project
     const [paper, map] = canvas(1920, Math.round((1920 * sh) / sw)), face = flat(sw, sh, new T.MeshBasicMaterial({ map, toneMapped: false })); face.position.set(sx - (min[0] + max[0]) / 2, sy - H / 2, sz - sizes.glass + 0.012); face.renderOrder = 1;
     group.add(new T.Mesh(box, back), face, bench); lab.equipment.add(group);
-    // name of the project in glowing letters above the window
-    const [board, glow] = canvas(2048, 132), sign = flat(7.4, 0.477, new T.MeshBasicMaterial({ map: glow, transparent: true, toneMapped: false })); sign.position.set(x, floor + HIGH + 0.25, 0.024); sign.userData.index = i + 1; lab.equipment.add(sign);
-    return { group, sign, day, power, face, back, front, on: 0, hover: 0, dir, paint() { paintQuestion(paper, { ...project.words(), hint: '' }, '#58d6b0'); map.needsUpdate = true; write(board, project.sign, 74); glow.needsUpdate = true; } };
+    // name of the project in large glowing letters on a board as wide as the window
+    const [board, glow] = canvas(PHONE ? 1024 : 2048, Math.round(((PHONE ? 1024 : 2048) * TALL) / WIDE)), letters = flat(WIDE, TALL, new T.MeshBasicMaterial({ map: glow, transparent: true, toneMapped: false })), sign = new T.Group(); letters.position.z = 0.04;
+    sign.add(new T.Mesh(new T.BoxGeometry(WIDE + 0.1, TALL, 0.07), plate), letters); sign.position.set(x, floor + HIGH + 0.5 - TALL / 2, 0.06); sign.userData.index = i + 1; lab.equipment.add(sign);
+    return { group, sign, letters, day, power, face, back, front, on: 0, hover: 0, dir, paint() { paintQuestion(paper, { ...project.words(), hint: '' }, '#58d6b0'); map.needsUpdate = true; write(board, project.sign); glow.needsUpdate = true; } };
   }));
 
-  /** Glowing letters: name in bold, explanation in normal weight. */
-  function write(board, [name, de, en], size) {
-    const c = board.getContext('2d'), h = board.height, line = t(de, en); c.clearRect(0, 0, board.width, h); c.textBaseline = 'middle'; c.shadowColor = 'rgba(255,214,150,.75)'; c.shadowBlur = 16; c.fillStyle = '#fff6e6';
-    c.font = `760 ${size}px ${FONT}`; const first = t(...[name].flat(), [name].flat()[0]); c.fillText(first, 44, h / 2 + 4); const w = c.measureText(first).width; c.font = `520 ${size * 0.82}px ${FONT}`; c.fillStyle = '#ffe3b4'; c.fillText(line, 44 + w + 34, h / 2 + 5);
+  /** Glowing letters, the explanation stands below. On a phone every name is as high as possible, a long one a little narrower. Otherwise all names have the same size. */
+  function write(board, [name, de, en]) {
+    const c = board.getContext('2d'), unit = board.width / WIDE, say = (n) => t(n[0], n[1] ?? n[0]), bold = (size) => { c.font = `760 ${size * unit}px ${FONT}`; }, long = (n) => c.measureText(say(n)).width / unit;
+    bold(1); const size = PHONE ? Math.min(1, 7.2 / long(name) / 0.84) : Math.min(0.7, 7.1 / Math.max(...projects.map((p) => long(p.sign[0]))));
+    c.clearRect(0, 0, board.width, board.height); c.textBaseline = 'middle'; c.textAlign = 'center'; c.shadowColor = 'rgba(255,214,150,.7)'; c.shadowBlur = 0.05 * unit; c.fillStyle = '#fff6e6';
+    bold(size); c.fillText(say(name), board.width / 2, board.height * (PHONE ? 0.53 : 0.36), 7.2 * unit); if (PHONE) return;
+    c.font = `600 ${0.38 * unit}px ${FONT}`; c.fillStyle = '#ffdca6'; c.fillText(t(de, en), board.width / 2, board.height * 0.815);
   }
   // what the house stands for, beside the name on the roof
-  const [slogan, sloganMap] = canvas(1024, 420), slogans = flat(3.4, 1.394, new T.MeshBasicMaterial({ map: sloganMap, transparent: true, toneMapped: false })); slogans.position.set(6.45, 12.5, -0.68); lab.equipment.add(slogans);
+  const [slogan, sloganMap] = canvas(1024, 420), slogans = flat(4.2, 1.722, new T.MeshBasicMaterial({ map: sloganMap, transparent: true, toneMapped: false })); slogans.position.set(6.85, 12.5, -0.68); lab.equipment.add(slogans);
   function paint() {
     rooms.forEach((r) => r.paint()); const c = slogan.getContext('2d'); c.clearRect(0, 0, 1024, 420); c.shadowBlur = 0; c.fillStyle = '#14181a'; c.beginPath(); c.roundRect(4, 4, 1016, 412, 26); c.fill(); c.font = `680 104px ${FONT}`; c.textBaseline = 'middle'; c.fillStyle = '#ffdca6'; c.shadowColor = 'rgba(255,200,120,.7)'; c.shadowBlur = 18; [t('Labor', 'Laboratory'), t('Daten', 'Data'), t('Automatisierung', 'Automation')].forEach((w, k) => c.fillText(w, 56, 84 + k * 128)); sloganMap.needsUpdate = true; lab.touch();
   }
@@ -85,7 +93,7 @@ export async function createHouse(lab, projects) {
   lab.tick((dt) => {
     const { sun, ceiling, city, accent } = lab.state, k = 1 - Math.exp(-dt * 5); if (sun > 0 && !asked) wake(); const wanted = ready ? Math.min(1, sun) : 0; day += (wanted - day) * k; if (Math.abs(wanted - day) < 0.002) day = wanted;
     const light = (0.4 + 0.72 * Math.min(1.2, ceiling)) * (1 - 0.1 * day);
-    for (const r of rooms) { r.glow = (r.glow ?? 0) + ((r.hover ? 1.22 : 1) - (r.glow ?? 0)) * k; r.day.value = day; r.power.value = Math.max(0.04, r.on * light * r.glow); r.face.material.color.setScalar(Math.min(1, r.on * (1 - 0.2 * day))); r.sign.material.opacity = Math.min(1, 0.25 + r.on) * (1 - 0.1 * day); }
+    for (const r of rooms) { r.glow = (r.glow ?? 0) + ((r.hover ? 1.22 : 1) - (r.glow ?? 0)) * k; r.day.value = day; r.power.value = Math.max(0.04, r.on * light * r.glow); r.face.material.color.setScalar(Math.min(1, r.on * (1 - 0.2 * day))); r.letters.material.opacity = Math.min(1, 0.25 + r.on) * (1 - 0.1 * day); }
     treeDay.value = day; treePower.value = day + (1 - day) * (0.3 + 0.34 * Math.min(1.5, accent) + 0.3 * city);
     trees.forEach((o) => { o.rotation.y = Math.atan2(lab.camera.position.x - o.position.x, lab.camera.position.z - o.position.z) * 0.8; });
     const now = [day, ...rooms.map((r) => r.power.value), treePower.value].map((v) => v.toFixed(3)).join(); if (now !== before) { before = now; lab.touch(); }
