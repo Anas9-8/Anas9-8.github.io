@@ -8,7 +8,7 @@ import { createWall, planText } from './wall.js';
 
 const NS = 'http://www.w3.org/2000/svg', svg = (tag, a, ...c) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); e.append(...c); return e; };
 /** The rooms in the order of the start page, so the last station of one leads to the next. */
-const ROOMS = [['rechnungen', 'Rechnungseingang', 'Invoice intake'], ['labor', 'Virtual Lab', 'Virtual Lab'], ['aria', 'ARIA', 'ARIA'], ['dokumente', 'Document Agent', 'Document Agent'], ['biosamples', 'biosamples', 'biosamples'], ['healthalliance', 'HealthAlliance', 'HealthAlliance']];
+const ROOMS = [['rechnungen', 'Rechnungseingang', 'Invoice intake'], ['labor', 'Virtual Lab', 'Virtual Lab'], ['aria', 'ARIA', 'ARIA'], ['dokumente', 'Document Agent', 'Document Agent'], ['biosamples', 'biosamples', 'biosamples'], ['healthalliance', 'HealthAlliance', 'HealthAlliance'], ['plan-to-package', 'Plan to Package', 'Plan to Package']];
 const PLAN = 'M3 4h5v4H3zM12 4h5v4h-5zM12 12h5v4h-5zM8 6h4M14.500 8v4M3 14h9';
 
 /** room: name of the room and of the folder that holds the plan. words(): text on the wall screen { name, question, hint }.

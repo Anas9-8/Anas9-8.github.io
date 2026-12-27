@@ -1,0 +1,740 @@
+[
+ {
+  "id": "fragen",
+  "de": "Ein Ordner mit Lücken",
+  "en": "A folder with gaps",
+  "plan": {
+   "dmp": {
+    "title": "Yeast at two temperatures",
+    "description": "",
+    "language": "eng",
+    "created": "2026-12-27T09:00:00Z",
+    "modified": "2026-12-27T09:00:00Z",
+    "ethical_issues_exist": "no",
+    "dmp_id": {
+     "identifier": "practice-plan",
+     "type": "other"
+    },
+    "contact": {
+     "name": "Josiah Carberry",
+     "mbox": "carberry@example.org",
+     "contact_id": {
+      "identifier": "",
+      "type": "orcid"
+     }
+    },
+    "dataset": [
+     {
+      "dataset_id": {
+       "identifier": "messungen/",
+       "type": "other"
+      },
+      "title": "Growth tables",
+      "title_de": "Wachstum in Tabellen",
+      "keyword": [
+       "yeast",
+       "growth",
+       "heat stress"
+      ],
+      "personal_data": "no",
+      "sensitive_data": "no",
+      "distribution": [
+       {
+        "title": "Growth tables",
+        "data_access": "open",
+        "format": [
+         "text/csv"
+        ],
+        "host": {
+         "title": "Zenodo",
+         "url": "https://zenodo.org"
+        }
+       }
+      ]
+     },
+     {
+      "dataset_id": {
+       "identifier": "bilder/",
+       "type": "other"
+      },
+      "title": "Microscope pictures",
+      "title_de": "Bilder vom Mikroskop",
+      "keyword": [
+       "microscopy"
+      ],
+      "personal_data": "no",
+      "sensitive_data": "no",
+      "distribution": [
+       {
+        "title": "Microscope pictures",
+        "data_access": "open",
+        "format": [
+         "image/png"
+        ],
+        "host": {
+         "title": "Zenodo",
+         "url": "https://zenodo.org"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "files": [
+   [
+    "README.md",
+    "# Yeast at two temperatures (invented practice data)\nGrowth of baker's yeast at 30 and 39 degrees Celsius, measured every two hours.\n\n## Columns\n- `sample_id`: number of the culture, Y01 to Y03\n- `time_h`: time since the start, in hours\n- `temperature_c`: temperature of the incubator, in degrees Celsius\n"
+   ],
+   [
+    "messungen/wachstum_30.csv",
+    "sample_id,time_h,temperature_c,od600\nY01,0,30,0.096\nY01,2,30,0.158\nY01,4,30,0.274\nY01,6,30,0.438\nY01,8,30,0.737\nY01,10,30,1.210\nY01,12,30,1.988\nY02,0,30,0.100\nY02,2,30,0.155\nY02,4,30,0.270\nY02,6,30,0.438\nY02,8,30,0.728\nY02,10,30,1.211\nY02,12,30,2.004\nY03,0,30,0.092\nY03,2,30,0.159\nY03,4,30,0.274\nY03,6,30,0.456\nY03,8,30,0.738\nY03,10,30,1.211\nY03,12,30,2.007\n"
+   ],
+   [
+    "messungen/wachstum_39.csv",
+    "sample_id,time_h,temperature_c,od600\nY01,0,39,0.091\nY01,2,39,0.129\nY01,4,39,0.143\nY01,6,39,0.172\nY01,8,39,0.210\nY01,10,39,0.260\nY01,12,39,0.327\nY02,0,39,0.094\nY02,2,39,0.123\nY02,4,39,0.150\nY02,6,39,0.176\nY02,8,39,0.218\nY02,10,39,0.255\nY02,12,39,0.312\nY03,0,39,0.094\nY03,2,39,0.125\nY03,4,39,0.146\nY03,6,39,0.175\nY03,8,39,0.219\nY03,10,39,0.263\nY03,12,39,0.316\n"
+   ],
+   [
+    "bilder/hefe_30.png",
+    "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",
+    1
+   ],
+   [
+    "bilder/hefe_39.png",
+    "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",
+    1
+   ]
+  ],
+  "answers": {
+   "explained": "od600: optical density at 600 nm, no unit",
+   "licence": "CC-BY-4.0",
+   "person": "0000-0002-1825-0097",
+   "described": "Growth of yeast cultures at 30 and 39 degrees Celsius with microscope pictures. Invented data for practice."
+  }
+ },
+ {
+  "id": "trec",
+  "de": "Echte Daten: TREC-Expedition",
+  "en": "Real data: TREC expedition",
+  "plan": {
+   "dmp": {
+    "title": "Spatial and temporal distances between sampling sites of the TREC expedition",
+    "description": "Pairwise temporal and spatial distance matrices between 349 sampling sites from the TREC (Traversing European Coastlines) expedition.",
+    "language": "eng",
+    "created": "2026-12-27T09:00:00Z",
+    "modified": "2026-12-27T09:00:00Z",
+    "ethical_issues_exist": "no",
+    "dmp_id": {
+     "identifier": "practice-plan",
+     "type": "other"
+    },
+    "contact": {
+     "name": "Matej Troják",
+     "contact_id": {
+      "identifier": "0000-0003-0841-2707",
+      "type": "orcid"
+     }
+    },
+    "dataset": [
+     {
+      "dataset_id": {
+       "identifier": "./",
+       "type": "other"
+      },
+      "title": "Distances between 349 sampling sites",
+      "title_de": "Abstände zwischen 349 Messorten",
+      "keyword": [
+       "TREC",
+       "distance-matrix"
+      ],
+      "personal_data": "no",
+      "sensitive_data": "no",
+      "distribution": [
+       {
+        "title": "Distances between 349 sampling sites",
+        "data_access": "open",
+        "format": [
+         "text/csv"
+        ],
+        "license": [
+         {
+          "license_ref": "https://creativecommons.org/licenses/by/4.0/",
+          "start_date": "2027-06-01"
+         }
+        ],
+        "host": {
+         "title": "Zenodo",
+         "url": "https://doi.org/10.5281/zenodo.15830268"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "real": "https://doi.org/10.5281/zenodo.15830268",
+  "load": [
+   [
+    "README.md",
+    "https://zenodo.org/records/15830268/files/README.md"
+   ],
+   [
+    "spatial_matrix_raw.csv",
+    "https://zenodo.org/records/15830268/files/spatial_matrix_raw.csv"
+   ],
+   [
+    "temporal_matrix_raw.csv",
+    "https://zenodo.org/records/15830268/files/temporal_matrix_raw.csv"
+   ],
+   [
+    "spatial_matrix_lsi_vs_tara_raw.csv",
+    "https://zenodo.org/records/15830268/files/spatial_matrix_lsi_vs_tara_raw.csv"
+   ],
+   [
+    "temporal_matrix_lsi_vs_tara_raw.csv",
+    "https://zenodo.org/records/15830268/files/temporal_matrix_lsi_vs_tara_raw.csv"
+   ]
+  ],
+  "files": [
+   {
+    "path": "README.md",
+    "size": 1598,
+    "sha256": "fbdca934178c778b271f8e9ff63a01893c62fcd2c7fd0c03f9eb2be765f866dd",
+    "kind": "md",
+    "text": "# TREC Site Distance Matrices\n\nThis dataset contains pairwise **temporal** and **spatial** distance matrices for 349 sites sampled during the **TREC (Traversing European Coastlines)** expedition. Additionally, a special matrix is included for distances between **TARA** and **LSI** site subsets.\n\n## Contents\n\n### Base matrices\n\n- `temporal_matrix_raw.csv` — Pairwise temporal distances in **days**\n- `spatial_matrix_raw.csv` — Pairwise spatial distances in **kilometers**\n\nThese two files are square matrices in CSV format:\n\n- **Rows and columns** represent site identifiers (TREC site IDs)\n- **Cell values** indicate the pairwise distance between the corresponding sites\n- Since the matrices are symmetric, the values under diagonal are empty.\n\n### Derived matrices\n\n- `temporal_matrix_lsi_vs_tara_raw.csv` — Temporal distances between TARA and LSI sites\n- `spatial_matrix_lsi_vs_tara_raw.csv` — Spatial distances between TARA and LSI sites\n\nThese two files are rectangular matrices in CSV format, derived from the base matrices.\nRows correspond to TARA sites and columns to LSI sites.\n\n## Units\n\n- **Temporal distances**: expressed in **days**\n- **Spatial distances**: expressed in **kilometers**\n\n## Notes\n\n- Site identifiers are consistent across all files.\n- These matrices can be used to assess spatiotemporal patterns, perform clustering, or integrate into biodiversity, environmental, or connectivity analyses.\n\n## Citation\n\nIf you use this dataset, please cite the TREC project and/or this Zenodo record.\n\nFor questions or feedback, feel free to contact the dataset curator.\n\n---\n",
+    "url": "https://zenodo.org/records/15830268/files/README.md"
+   },
+   {
+    "path": "spatial_matrix_raw.csv",
+    "size": 704492,
+    "sha256": "24cd49508e04873be4c19e445fdd64991beabdff4b8a3f5c2e7649cd7c73170e",
+    "kind": "csv",
+    "columns": [
+     "site_id",
+     "001-01",
+     "001-02",
+     "001-03",
+     "001-04",
+     "001-05",
+     "001-06",
+     "001-07",
+     "001-08",
+     "001-09",
+     "001-10",
+     "001-11",
+     "001-12",
+     "001-13",
+     "001-14",
+     "001-15",
+     "001-16",
+     "002-01",
+     "002-02",
+     "002-03",
+     "002-04",
+     "002-05",
+     "002-06",
+     "002-07",
+     "003-01",
+     "003-02",
+     "003-03",
+     "003-04",
+     "003-05",
+     "003-06"
+    ],
+    "rows": 404,
+    "broken": [],
+    "mail": false,
+    "width": 405,
+    "url": "https://zenodo.org/records/15830268/files/spatial_matrix_raw.csv"
+   },
+   {
+    "path": "temporal_matrix_raw.csv",
+    "size": 457490,
+    "sha256": "c083e017a80804c26018d3a56ccc8de2b9f6d2acb520cb042ddc971deff9b3ee",
+    "kind": "csv",
+    "columns": [
+     "site_id",
+     "001-01",
+     "001-02",
+     "001-03",
+     "001-04",
+     "001-05",
+     "001-06",
+     "001-07",
+     "001-08",
+     "001-09",
+     "001-10",
+     "001-11",
+     "001-12",
+     "001-13",
+     "001-14",
+     "001-15",
+     "001-16",
+     "002-01",
+     "002-02",
+     "002-03",
+     "002-04",
+     "002-05",
+     "002-06",
+     "002-07",
+     "003-01",
+     "003-02",
+     "003-03",
+     "003-04",
+     "003-05",
+     "003-06"
+    ],
+    "rows": 404,
+    "broken": [],
+    "mail": false,
+    "width": 405,
+    "url": "https://zenodo.org/records/15830268/files/temporal_matrix_raw.csv"
+   },
+   {
+    "path": "spatial_matrix_lsi_vs_tara_raw.csv",
+    "size": 164592,
+    "sha256": "40df11309ac7138309374de58b71cdd8d63fd9c38494c228a0f5118f008ced1b",
+    "kind": "csv",
+    "columns": [
+     "site_id",
+     "001-01",
+     "001-02",
+     "001-03",
+     "002-01",
+     "002-02",
+     "003-01",
+     "003-02",
+     "004-01",
+     "004-02",
+     "005-01",
+     "005-02",
+     "006-01",
+     "006-02",
+     "006-03",
+     "007-01",
+     "007-02",
+     "007-03",
+     "008-01",
+     "008-02",
+     "009-01",
+     "009-02",
+     "010-01",
+     "010-02",
+     "011-01",
+     "011-02",
+     "012-01",
+     "012-02",
+     "013-01",
+     "013-02"
+    ],
+    "rows": 188,
+    "broken": [],
+    "mail": false,
+    "width": 115,
+    "url": "https://zenodo.org/records/15830268/files/spatial_matrix_lsi_vs_tara_raw.csv"
+   },
+   {
+    "path": "temporal_matrix_lsi_vs_tara_raw.csv",
+    "size": 89297,
+    "sha256": "367557d75d64fdd730e9c40af28352519319dbae77392addee3290d2944e4375",
+    "kind": "csv",
+    "columns": [
+     "site_id",
+     "001-01",
+     "001-02",
+     "001-03",
+     "002-01",
+     "002-02",
+     "003-01",
+     "003-02",
+     "004-01",
+     "004-02",
+     "005-01",
+     "005-02",
+     "006-01",
+     "006-02",
+     "006-03",
+     "007-01",
+     "007-02",
+     "007-03",
+     "008-01",
+     "008-02",
+     "009-01",
+     "009-02",
+     "010-01",
+     "010-02",
+     "011-01",
+     "011-02",
+     "012-01",
+     "012-02",
+     "013-01",
+     "013-02"
+    ],
+    "rows": 188,
+    "broken": [],
+    "mail": false,
+    "width": 115,
+    "url": "https://zenodo.org/records/15830268/files/temporal_matrix_lsi_vs_tara_raw.csv"
+   }
+  ]
+ },
+ {
+  "id": "training",
+  "de": "Übungsordner mit Fehlern",
+  "en": "Practice folder with mistakes",
+  "plan": {
+   "dmp": {
+    "title": "Yeast at two temperatures",
+    "description": "Growth of yeast cultures at 30 and 39 degrees Celsius with microscope pictures. Invented data for practice.",
+    "language": "eng",
+    "created": "2026-12-27T09:00:00Z",
+    "modified": "2026-12-27T09:00:00Z",
+    "ethical_issues_exist": "no",
+    "dmp_id": {
+     "identifier": "practice-plan",
+     "type": "other"
+    },
+    "contact": {
+     "name": "Josiah Carberry",
+     "mbox": "carberry@example.org",
+     "contact_id": {
+      "identifier": "0000-0002-1825-0097",
+      "type": "orcid"
+     }
+    },
+    "dataset": [
+     {
+      "dataset_id": {
+       "identifier": "messungen/",
+       "type": "other"
+      },
+      "title": "Growth tables",
+      "title_de": "Wachstum in Tabellen",
+      "keyword": [
+       "yeast",
+       "growth",
+       "heat stress"
+      ],
+      "personal_data": "no",
+      "sensitive_data": "no",
+      "distribution": [
+       {
+        "title": "Growth tables",
+        "data_access": "open",
+        "format": [
+         "text/csv"
+        ],
+        "license": [
+         {
+          "license_ref": "https://creativecommons.org/licenses/by/4.0/",
+          "start_date": "2027-06-01"
+         }
+        ],
+        "host": {
+         "title": "Zenodo",
+         "url": "https://zenodo.org"
+        }
+       }
+      ]
+     },
+     {
+      "dataset_id": {
+       "identifier": "bilder/",
+       "type": "other"
+      },
+      "title": "Microscope pictures",
+      "title_de": "Bilder vom Mikroskop",
+      "keyword": [
+       "microscopy"
+      ],
+      "personal_data": "no",
+      "sensitive_data": "no",
+      "distribution": [
+       {
+        "title": "Microscope pictures",
+        "data_access": "open",
+        "format": [
+         "image/png"
+        ],
+        "license": [
+         {
+          "license_ref": "https://creativecommons.org/licenses/by/4.0/",
+          "start_date": "2027-06-01"
+         }
+        ],
+        "host": {
+         "title": "Zenodo",
+         "url": "https://zenodo.org"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "files": [
+   [
+    "README.md",
+    "# Yeast at two temperatures (invented practice data)\nGrowth of baker's yeast at 30 and 39 degrees Celsius, measured every two hours.\n\n## Columns\n- `sample_id`: number of the culture, Y01 to Y03\n- `time_h`: time since the start, in hours\n- `temperature_c`: temperature of the incubator, in degrees Celsius\n"
+   ],
+   [
+    "messungen/wachstum_30.csv",
+    "sample_id,time_h,temperature_c,od600\nY01,0,30,0.096\nY01,2,30,0.158\nY01,4,30,0.274\nY01,6,30,0.438\nY01,8,30,0.737\nY01,10,30,1.210\nY01,12,30,1.988\nY02,0,30,0.100\nY02,2,30,0.155\nY02,4,30,0.270\nY02,6,30,0.438\nY02,8,30,0.728\nY02,10,30,1.211\nY02,12,30,2.004\nY03,0,30,0.092\nY03,2,30,0.159\nY03,4,30,0.274\nY03,6,30,0.456\nY03,8,30,0.738\nY03,10,30,1.211\nY03,12,30,2.007\n"
+   ],
+   [
+    "messungen/wachstum_30_kopie.csv",
+    "sample_id,time_h,temperature_c,od600\nY01,0,30,0.096\nY01,2,30,0.158\nY01,4,30,0.274\nY01,6,30,0.438\nY01,8,30,0.737\nY01,10,30,1.210\nY01,12,30,1.988\nY02,0,30,0.100\nY02,2,30,0.155\nY02,4,30,0.270\nY02,6,30,0.438\nY02,8,30,0.728\nY02,10,30,1.211\nY02,12,30,2.004\nY03,0,30,0.092\nY03,2,30,0.159\nY03,4,30,0.274\nY03,6,30,0.456\nY03,8,30,0.738\nY03,10,30,1.211\nY03,12,30,2.007\n"
+   ],
+   [
+    "messungen/wachstum_39.csv",
+    "sample_id,time_h,temperature_c,od600\nY01,0,39,0.091\nY01,2,39,0.129\nY01,4,39,0.143\nY01,6,39,0.172\nY01,8,39\nY01,10,39,0.260\nY01,12,39,0.327\nY02,0,39,0.094\nY02,2,39,0.123\nY02,4,39,0.150\nY02,6,39,0.176\nY02,8,39,0.218\nY02,10,39,0.255\nY02,12,39,0.312\nY03,0,39,0.094\nY03,2,39,0.125\nY03,4,39,0.146\nY03,6,39,0.175\nY03,8,39,0.219\nY03,10,39,0.263\nY03,12,39,0.316\n"
+   ],
+   [
+    "messungen/proben.csv",
+    "sample_id,patient_name,birth_date,glucose_mmol_l\nP1,Erika Mustermann,1964-08-12,5.4\nP2,Max Mustermann,1971-02-03,6.1\n"
+   ],
+   [
+    "bilder/hefe_30.png",
+    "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",
+    1
+   ],
+   [
+    "bilder/hefe_39.pdf",
+    "JVBERi0xLjQKJSBpbnZlbnRlZCBwcmFjdGljZSBmaWxlCg==",
+    1
+   ],
+   [
+    "neu/notiz_final_v2.txt",
+    "please ask me later\n"
+   ]
+  ]
+ },
+ {
+  "id": "gut",
+  "de": "Ein vorbildlicher Ordner",
+  "en": "A model folder",
+  "plan": {
+   "dmp": {
+    "title": "Yeast at two temperatures",
+    "description": "Growth of yeast cultures at 30 and 39 degrees Celsius with microscope pictures. Invented data for practice.",
+    "language": "eng",
+    "created": "2026-12-27T09:00:00Z",
+    "modified": "2026-12-27T09:00:00Z",
+    "ethical_issues_exist": "no",
+    "dmp_id": {
+     "identifier": "practice-plan",
+     "type": "other"
+    },
+    "contact": {
+     "name": "Josiah Carberry",
+     "mbox": "carberry@example.org",
+     "contact_id": {
+      "identifier": "0000-0002-1825-0097",
+      "type": "orcid"
+     }
+    },
+    "dataset": [
+     {
+      "dataset_id": {
+       "identifier": "messungen/",
+       "type": "other"
+      },
+      "title": "Growth tables",
+      "title_de": "Wachstum in Tabellen",
+      "keyword": [
+       "yeast",
+       "growth",
+       "heat stress"
+      ],
+      "personal_data": "no",
+      "sensitive_data": "no",
+      "distribution": [
+       {
+        "title": "Growth tables",
+        "data_access": "open",
+        "format": [
+         "text/csv"
+        ],
+        "license": [
+         {
+          "license_ref": "https://creativecommons.org/licenses/by/4.0/",
+          "start_date": "2027-06-01"
+         }
+        ],
+        "host": {
+         "title": "Zenodo",
+         "url": "https://zenodo.org"
+        }
+       }
+      ]
+     },
+     {
+      "dataset_id": {
+       "identifier": "bilder/",
+       "type": "other"
+      },
+      "title": "Microscope pictures",
+      "title_de": "Bilder vom Mikroskop",
+      "keyword": [
+       "microscopy"
+      ],
+      "personal_data": "no",
+      "sensitive_data": "no",
+      "distribution": [
+       {
+        "title": "Microscope pictures",
+        "data_access": "open",
+        "format": [
+         "image/png"
+        ],
+        "license": [
+         {
+          "license_ref": "https://creativecommons.org/licenses/by/4.0/",
+          "start_date": "2027-06-01"
+         }
+        ],
+        "host": {
+         "title": "Zenodo",
+         "url": "https://zenodo.org"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "files": [
+   [
+    "README.md",
+    "# Yeast at two temperatures (invented practice data)\nGrowth of baker's yeast at 30 and 39 degrees Celsius, measured every two hours.\n\n## Columns\n- `sample_id`: number of the culture, Y01 to Y03\n- `time_h`: time since the start, in hours\n- `temperature_c`: temperature of the incubator, in degrees Celsius\n- `od600`: optical density at 600 nm, no unit\n\n## Licence\nCC-BY-4.0\n"
+   ],
+   [
+    "messungen/wachstum_30.csv",
+    "sample_id,time_h,temperature_c,od600\nY01,0,30,0.096\nY01,2,30,0.158\nY01,4,30,0.274\nY01,6,30,0.438\nY01,8,30,0.737\nY01,10,30,1.210\nY01,12,30,1.988\nY02,0,30,0.100\nY02,2,30,0.155\nY02,4,30,0.270\nY02,6,30,0.438\nY02,8,30,0.728\nY02,10,30,1.211\nY02,12,30,2.004\nY03,0,30,0.092\nY03,2,30,0.159\nY03,4,30,0.274\nY03,6,30,0.456\nY03,8,30,0.738\nY03,10,30,1.211\nY03,12,30,2.007\n"
+   ],
+   [
+    "messungen/wachstum_39.csv",
+    "sample_id,time_h,temperature_c,od600\nY01,0,39,0.091\nY01,2,39,0.129\nY01,4,39,0.143\nY01,6,39,0.172\nY01,8,39,0.210\nY01,10,39,0.260\nY01,12,39,0.327\nY02,0,39,0.094\nY02,2,39,0.123\nY02,4,39,0.150\nY02,6,39,0.176\nY02,8,39,0.218\nY02,10,39,0.255\nY02,12,39,0.312\nY03,0,39,0.094\nY03,2,39,0.125\nY03,4,39,0.146\nY03,6,39,0.175\nY03,8,39,0.219\nY03,10,39,0.263\nY03,12,39,0.316\n"
+   ],
+   [
+    "bilder/hefe_30.png",
+    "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",
+    1
+   ],
+   [
+    "bilder/hefe_39.png",
+    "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",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "fehlt",
+  "de": "Die Bilder fehlen",
+  "en": "The pictures are missing",
+  "plan": {
+   "dmp": {
+    "title": "Yeast at two temperatures",
+    "description": "Growth of yeast cultures at 30 and 39 degrees Celsius with microscope pictures. Invented data for practice.",
+    "language": "eng",
+    "created": "2026-12-27T09:00:00Z",
+    "modified": "2026-12-27T09:00:00Z",
+    "ethical_issues_exist": "no",
+    "dmp_id": {
+     "identifier": "practice-plan",
+     "type": "other"
+    },
+    "contact": {
+     "name": "Josiah Carberry",
+     "mbox": "carberry@example.org",
+     "contact_id": {
+      "identifier": "0000-0002-1825-0097",
+      "type": "orcid"
+     }
+    },
+    "dataset": [
+     {
+      "dataset_id": {
+       "identifier": "messungen/",
+       "type": "other"
+      },
+      "title": "Growth tables",
+      "title_de": "Wachstum in Tabellen",
+      "keyword": [
+       "yeast",
+       "growth",
+       "heat stress"
+      ],
+      "personal_data": "no",
+      "sensitive_data": "no",
+      "distribution": [
+       {
+        "title": "Growth tables",
+        "data_access": "open",
+        "format": [
+         "text/csv"
+        ],
+        "license": [
+         {
+          "license_ref": "https://creativecommons.org/licenses/by/4.0/",
+          "start_date": "2027-06-01"
+         }
+        ],
+        "host": {
+         "title": "Zenodo",
+         "url": "https://zenodo.org"
+        }
+       }
+      ]
+     },
+     {
+      "dataset_id": {
+       "identifier": "bilder/",
+       "type": "other"
+      },
+      "title": "Microscope pictures",
+      "title_de": "Bilder vom Mikroskop",
+      "keyword": [
+       "microscopy"
+      ],
+      "personal_data": "no",
+      "sensitive_data": "no",
+      "distribution": [
+       {
+        "title": "Microscope pictures",
+        "data_access": "open",
+        "format": [
+         "image/png"
+        ],
+        "license": [
+         {
+          "license_ref": "https://creativecommons.org/licenses/by/4.0/",
+          "start_date": "2027-06-01"
+         }
+        ],
+        "host": {
+         "title": "Zenodo",
+         "url": "https://zenodo.org"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "files": [
+   [
+    "README.md",
+    "# Yeast at two temperatures (invented practice data)\nGrowth of baker's yeast at 30 and 39 degrees Celsius, measured every two hours.\n\n## Columns\n- `sample_id`: number of the culture, Y01 to Y03\n- `time_h`: time since the start, in hours\n- `temperature_c`: temperature of the incubator, in degrees Celsius\n- `od600`: optical density at 600 nm, no unit\n\n## Licence\nCC-BY-4.0\n"
+   ],
+   [
+    "messungen/wachstum_30.csv",
+    "sample_id,time_h,temperature_c,od600\nY01,0,30,0.096\nY01,2,30,0.158\nY01,4,30,0.274\nY01,6,30,0.438\nY01,8,30,0.737\nY01,10,30,1.210\nY01,12,30,1.988\nY02,0,30,0.100\nY02,2,30,0.155\nY02,4,30,0.270\nY02,6,30,0.438\nY02,8,30,0.728\nY02,10,30,1.211\nY02,12,30,2.004\nY03,0,30,0.092\nY03,2,30,0.159\nY03,4,30,0.274\nY03,6,30,0.456\nY03,8,30,0.738\nY03,10,30,1.211\nY03,12,30,2.007\n"
+   ],
+   [
+    "messungen/wachstum_39.csv",
+    "sample_id,time_h,temperature_c,od600\nY01,0,39,0.091\nY01,2,39,0.129\nY01,4,39,0.143\nY01,6,39,0.172\nY01,8,39,0.210\nY01,10,39,0.260\nY01,12,39,0.327\nY02,0,39,0.094\nY02,2,39,0.123\nY02,4,39,0.150\nY02,6,39,0.176\nY02,8,39,0.218\nY02,10,39,0.255\nY02,12,39,0.312\nY03,0,39,0.094\nY03,2,39,0.125\nY03,4,39,0.146\nY03,6,39,0.175\nY03,8,39,0.219\nY03,10,39,0.263\nY03,12,39,0.316\n"
+   ]
+  ]
+ }
+]

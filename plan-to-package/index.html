@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan to Package – Anas Haj Naeif</title>
+<meta name="description" content="Passen die Forschungsdaten zum Datenplan? Zehn Regeln vergleichen Plan und Ordner, fragen nach Lücken und packen ein RO-Crate mit FAIR-Bericht.">
+<link rel="canonical" href="https://anas9-8.github.io/plan-to-package/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://anas9-8.github.io/plan-to-package/"><meta property="og:title" content="Plan to Package – Anas Haj Naeif">
+<meta property="og:description" content="Do the research data match the data management plan? Ten rules compare both, ask about gaps and pack an RO-Crate with a FAIR report."><meta property="og:image" content="https://anas9-8.github.io/plan-to-package/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lab.css"><link rel="stylesheet" href="plan.css">
+</head>
+<body class="room">
+<a class="skip" href="#ergebnis"><span class="de">Zum Ergebnis</span><span class="en">To the result</span></a>
+<header class="top"><div class="wrap"><a class="brand" href="../">Anas Haj Naeif</a><a href="#uebung"><span class="de">Üben</span><span class="en">Practise</span></a><a href="#eigene"><span class="de">Eigener Ordner</span><span class="en">Your folder</span></a><a href="#bauplan"><span class="de">Bauplan</span><span class="en">Blueprint</span></a><button class="btn lang" id="lang" type="button">English</button></div></header>
+<main>
+<h1 class="hide">Plan to Package: <span class="de">Vom Datenplan zum fertigen Datenpaket</span><span class="en">From the data plan to the finished data package</span></h1>
+<div class="lab" id="lab" data-status="loading">
+<div class="view"><canvas tabindex="0" aria-label="3D"></canvas><div class="load" role="status" style="background-image:linear-gradient(rgba(8,14,18,.25),rgba(8,14,18,.25)),url(warten.webp)"><b><span class="de">Das Datenarchiv wird aufgebaut</span><span class="en">Setting up the data archive</span></b><i></i></div></div>
+<details class="side pane"><summary><span class="q"><span class="de">Ordner wählen</span><span class="en">Choose a folder</span></span><b class="chosen"></b></summary><div class="choices" id="wahl"></div><div id="fehler" class="error" role="alert" hidden></div></details>
+</div>
+
+<section id="ergebnis"><div class="wrap">
+<h2><span class="de">Das Ergebnis: </span><span class="en">The result: </span><span id="name"></span></h2>
+<div class="fair" id="fair"></div>
+<div class="two"><div><h3><span class="de">Zehn Regeln, jede mit Grund</span><span class="en">Ten rules, each with a reason</span></h3><div id="regeln" class="rules"></div></div>
+<div><h3><span class="de">Was noch fehlt</span><span class="en">What is still missing</span></h3><div id="fragen" aria-live="polite"></div>
+<div id="paket" hidden><p class="ready"><span class="de">✓ Das Paket ist fertig.</span><span class="en">✓ The package is ready.</span></p><button class="btn primary" id="laden" type="button"></button><p class="note" id="laden-text"></p><details><summary><span class="de">Das Etikett ansehen: ro-crate-metadata.json</span><span class="en">View the label: ro-crate-metadata.json</span></summary><pre id="etikett" tabindex="0"></pre></details></div>
+<button class="btn" id="oben" type="button"><span class="de">Oben im Archiv ansehen</span><span class="en">Watch it in the archive above</span></button></div></div>
+</div></section>
+
+<section class="alt" id="uebung"><div class="wrap">
+<h2><span class="de">Üben Sie die Arbeit: Welche Dateien dürfen so nicht ins Archiv?</span><span class="en">Practise the job: which files must not enter the archive like this?</span></h2>
+<p><span class="de">Der Plan verspricht: Tabellen als CSV in <b>messungen/</b>, Bilder als PNG in <b>bilder/</b>, keine Daten von Personen, jede Spalte erklärt. Öffnen Sie die Dateien, setzen Sie Häkchen und prüfen Sie dann.</span><span class="en">The plan promises: tables as CSV in <b>messungen/</b> (measurements), pictures as PNG in <b>bilder/</b> (pictures), no data about people, every column explained. Open the files, tick the wrong ones, then check.</span></p>
+<div id="dateien" class="files"></div><p class="row"><button class="btn primary" id="pruefen" type="button"><span class="de">Meine Auswahl prüfen</span><span class="en">Check my choice</span></button><button class="btn" id="neu" type="button"><span class="de">Neu beginnen</span><span class="en">Start again</span></button></p><p id="punkte" class="score" role="status"></p>
+</div></section>
+
+<section id="eigene"><div class="wrap">
+<h2><span class="de">Ihr eigener Ordner</span><span class="en">Your own folder</span></h2>
+<p><span class="de">Die Dateien bleiben auf Ihrem Gerät. Nichts wird hochgeladen, der Vergleich läuft im Browser.</span><span class="en">The files stay on your device. Nothing is uploaded, the comparison runs in the browser.</span></p>
+<form id="formular" class="two"><div>
+<label for="titel"><span class="de">Titel des Projekts</span><span class="en">Title of the project</span></label><input id="titel" maxlength="160" required>
+<label for="text"><span class="de">Worum geht es? (ein bis zwei Sätze)</span><span class="en">What is it about? (one or two sentences)</span></label><textarea id="text" rows="3" maxlength="800"></textarea>
+<label for="worte"><span class="de">Stichwörter, mit Komma</span><span class="en">Keywords, separated by commas</span></label><input id="worte" maxlength="200">
+<label for="person"><span class="de">Verantwortliche Person</span><span class="en">Responsible person</span></label><input id="person" maxlength="100" autocomplete="off">
+<label for="orcid">ORCID</label><input id="orcid" maxlength="40" placeholder="0000-0002-1825-0097" autocomplete="off"></div><div>
+<label for="formate"><span class="de">Versprochene Formate, mit Komma</span><span class="en">Promised formats, separated by commas</span></label><input id="formate" maxlength="80" value="csv, png">
+<label for="lizenz"><span class="de">Lizenz</span><span class="en">Licence</span></label><select id="lizenz"></select>
+<label for="archiv"><span class="de">Archiv</span><span class="en">Repository</span></label><input id="archiv" maxlength="80" placeholder="Zenodo">
+<label for="ordner"><span class="de">Ordner auswählen</span><span class="en">Choose a folder</span></label><input id="ordner" type="file" webkitdirectory multiple>
+<label for="einzeln"><span class="de">oder einzelne Dateien</span><span class="en">or single files</span></label><input id="einzeln" type="file" multiple>
+<label for="planfile"><span class="de">Schon ein Plan da? Datei nach dem RDA-Standard (maDMP, JSON)</span><span class="en">Already have a plan? File in the RDA standard (maDMP, JSON)</span></label><input id="planfile" type="file" accept=".json,application/json">
+<p id="meldung" class="error" role="alert" hidden></p><button class="btn primary"><span class="de">Vergleichen</span><span class="en">Compare</span></button></div></form>
+</div></section>
+
+<section class="alt" id="luecke"><div class="wrap">
+<h2><span class="de">Die Lücke: Der Plan steht da, aber wer vergleicht?</span><span class="en">The gap: the plan exists, but who compares?</span></h2>
+<div class="gap"><p class="big">57 %</p><div><p><span class="de">In einer Untersuchung von 376 klinischen Studien passte bei 57 % das Versprechen, Daten zu teilen, nicht zu dem, was später im Artikel stand.</span><span class="en">In a study of 376 clinical trials, the promise to share data did not match the later article in 57%.</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12403310/"><span class="de">Zur Untersuchung</span><span class="en">Read the study</span></a></p>
+<p><span class="de">Ein Datenplan entsteht am Anfang, der Ordner am Ende. Dieses Werkzeug legt beide nebeneinander, bevor etwas ins Archiv geht.</span><span class="en">A data management plan is written at the start, the folder grows until the end. This tool puts both side by side before anything enters the archive.</span></p></div></div>
+<h3><span class="de">Die Wörter, einfach erklärt</span><span class="en">The words in plain language</span></h3><dl class="words" id="woerter"></dl>
+</div></section>
+
+<section id="bauplan"><div class="wrap">
+<h2><span class="de">Bauplan</span><span class="en">Blueprint</span></h2>
+<figure class="plan"><div class="scroll"><img class="de" src="prozess.de.svg" alt="BPMN-Plan: Plan und Ordner einlesen, zehn Regeln prüfen, Ordner ändern oder Frage beantworten, RO-Crate packen, Mensch gibt frei" loading="lazy"><img class="en" src="prozess.en.svg" alt="BPMN plan: read plan and folder, check ten rules, change the folder or answer a question, pack the RO-Crate, a person approves" loading="lazy"></div>
+<figcaption><span class="de">BPMN 2.0, die übliche Sprache für Prozesse. <a href="prozess.de.bpmn" download>Datei herunterladen</a> und zum Beispiel auf <a href="https://demo.bpmn.io/">bpmn.io</a> öffnen.</span><span class="en">BPMN 2.0, the usual language for processes. <a href="prozess.en.bpmn" download>Download the file</a> and open it, for example, at <a href="https://demo.bpmn.io/">bpmn.io</a>.</span></figcaption></figure>
+</div></section>
+
+<section class="alt"><div class="wrap"><h2><span class="de">Was echt ist und was nicht</span><span class="en">What is real and what is not</span></h2>
+<p><span class="de">Der Vergleich läuft wirklich, in Ihrem Browser und genauso auf der Kommandozeile. Das Beispiel TREC sind echte, öffentliche Daten von <a href="https://doi.org/10.5281/zenodo.15830268">Zenodo</a> (Matej Troják, Stéphane Pesant, CC BY 4.0). Den Plan dazu habe ich zum Üben geschrieben, er stammt nicht von ihnen. Alle anderen Ordner sind erfunden. Josiah Carberry ist die erfundene Person, die ORCID selbst für Beispiele benutzt.</span><span class="en">The comparison really runs, in your browser and in the same way on the command line. The TREC example is real public data from <a href="https://doi.org/10.5281/zenodo.15830268">Zenodo</a> (Matej Troják, Stéphane Pesant, CC BY 4.0). I wrote its plan for practice, it is not theirs. All other folders are invented. Josiah Carberry is the invented person that ORCID itself uses for examples.</span></p>
+<p><span class="de">Die Grenzen: Zehn einfache Regeln sind keine amtliche FAIR-Bewertung. Personendaten erkennt das Programm nur an Spaltennamen und E-Mail-Adressen. Ob eine Erklärung stimmt, kann nur ein Mensch sagen. Kein Projekt des EMBL und nicht im Einsatz bei einer Einrichtung.</span><span class="en">The limits: ten simple rules are not an official FAIR assessment. The program recognises personal data only by column names and e-mail addresses. Only a person can say whether an explanation is right. Not a project of EMBL and not in use at any institution.</span></p>
+<p><span class="de">Mit Hilfe von KI-Werkzeugen gebaut. Im Programm selbst arbeitet keine KI, nur feste Regeln. 3D mit Blender, Oberflächen und Licht von Poly Haven (CC0).</span><span class="en">Built with the help of AI tools. There is no AI inside the program, only fixed rules. 3D with Blender, surfaces and light from Poly Haven (CC0).</span> <a href="https://github.com/Anas9-8/Anas9-8.github.io/tree/main/plan-to-package"><span class="de">Code auf GitHub</span><span class="en">Code on GitHub</span></a></p></div></section>
+</main>
+<footer><div class="wrap"><a href="../"><span class="de">Zurück zur Übersicht</span><span class="en">Back to overview</span></a></div></footer>
+<script type="module" src="plan.js"></script>
+</body></html>

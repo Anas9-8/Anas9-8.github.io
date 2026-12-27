@@ -4,7 +4,7 @@
 
 **[Open the site](https://anas9-8.github.io/)** (German and English)
 
-A building with six windows. Behind each one is the room of one project. In every room you can change the input, follow it from station to station, see the real result of the project's own rules, and set the light yourself.
+A building with seven windows. Behind each one is the room of one project. In every room you can change the input, follow it from station to station, see the real result of the project's own rules, and set the light yourself.
 
 | Room | Question | Where the answer comes from | Code |
 |---|---|---|---|
@@ -14,6 +14,7 @@ A building with six windows. Behind each one is the room of one project. In ever
 | [Document Agent](https://anas9-8.github.io/dokumente/) | How does the AI know that? | recorded real answers of a local language model, labelled; number check and version search live | [repository](https://github.com/Anas9-8/sovereign-document-agent) |
 | [biosamples-mcp](https://anas9-8.github.io/biosamples/) | What is in this tube? | reads the sentence live in the browser, archive numbers are recorded and labelled | [repository](https://github.com/Anas9-8/biosamples-mcp) |
 | [HealthAlliance](https://anas9-8.github.io/healthalliance/) | Who gets the first call? | the trained model with 100 trees, live in the browser | [repository](https://github.com/Anas9-8/HealthAlliance-DataSpace-MLOps) |
+| [Plan to Package](https://anas9-8.github.io/plan-to-package/) | Does the folder match the plan? | ten rules compare a data management plan with the files, live in the browser; one example is real public data | [plan-to-package/](plan-to-package) |
 
 ## Run it
 
@@ -31,7 +32,7 @@ aria/ … rechnungen/             one folder for each project page
 assets/lab.js                   room, light, camera and reflections
 assets/photo.js                 lets the picture develop like a photograph when nothing moves
 assets/tour.js                  stations, map, light switches, reading aloud
-assets/rooms/                   the seven rooms with their calculated light
+assets/rooms/                   the rooms and the building with their calculated light
 ```
 
 ## How the rooms are made
@@ -40,7 +41,7 @@ Rooms, furniture and tools are built in Blender. Sun, evening sky, ceiling light
 
 ## Limits
 
-- All people, companies, documents and measurements in the examples are invented, except the public research records shown by biosamples-mcp and the public training data of HealthAlliance.
+- All people, companies, documents and measurements in the examples are invented, except the public research records shown by biosamples-mcp, the TREC tables in Plan to Package and the public training data of HealthAlliance.
 - Nothing here is in productive or clinical use.
 
 Built with the help of AI tools. 3D: three.js and meshoptimizer (MIT), Blender, surfaces and light from Poly Haven (CC0). Font: Archivo (OFL).

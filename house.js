@@ -1,4 +1,4 @@
-// The building on the start page: three floors by the river, two rooms on each floor. Behind every glass front is the real room of one project.
+// The building on the start page: three floors by the river, two rooms on each floor and one more on the roof. Behind every glass front is the real room of one project.
 // Each room was photographed through its glass front. Here the photograph is put back onto walls, floor and ceiling of a room with the real size,
 // and the bench with its equipment stands in front of it. So the view into the room changes when the visitor moves, as in reality.
 import { inRoom } from './assets/lab.js';
@@ -8,13 +8,13 @@ import { onLanguage, t } from './assets/site.js';
 
 const BASE = new URL('./assets/rooms/haus/', import.meta.url), FONT = 'Archivo, system-ui, sans-serif';
 const WIDE = 7.5, HIGH = 3, GLASS = -1.35;                    // size of a glass front and its place behind the edge of the balcony, in metres
-const PLACE = (i) => ({ x: i % 2 ? 5.35 : -5.35, floor: 7.5 - 3.5 * Math.floor(i / 2) });   // from top left to bottom right
+const ROOF = 6, PLACE = (i) => (i === ROOF ? { x: 5.35, floor: 11 } : { x: i % 2 ? 5.35 : -5.35, floor: 7.5 - 3.5 * Math.floor(i / 2) });   // from top left to bottom right, the seventh room stands on the roof
 /** Camera for one room: a little from the side of the entrance, so that the depth of the room is visible. */
 export const viewOf = (i) => { const { x, floor } = PLACE(i); return [[x * 0.72, floor + 1.75, 7], [x, floor + 1.72, GLASS], [9.9, 4.7], 42]; };
 const PHONE = Math.min(innerWidth, innerHeight) < 600, SLIM = PHONE || innerWidth < 1100, TALL = PHONE ? 1.32 : 1.2;   // height of a sign in metres. A phone has room for the name alone, but larger
 /** Where the link "click here" stands: outside, beside the window, so that the room stays visible. On a phone or tablet the building fills the screen, there it stands small in the outer corner. */
 export const doorOf = (i) => { const { x, floor } = PLACE(i); const out = Math.sign(x); return SLIM ? { at: [out * 9.25, floor + 0.95, 0.1], side: -out } : { at: [out * 9.5, floor + 1.25, 0], side: out, loose: true }; };
-export const OVERVIEW = [[2.2, 2.6, 22], [0, 5.9, 0], PHONE ? [18.6, 13.6] : SLIM ? [20.4, 14] : [22.6, 15.3], 42];
+export const OVERVIEW = [[2.2, 2.6, 22], [0, 6.5, 0], PHONE ? [19.2, 14.8] : SLIM ? [20.4, 15.2] : [22.6, 16.3], 42];
 
 const SHOW = `uniform sampler2D map, later; uniform float day, power; vec4 at(vec2 p) { return mix(texture2D(map, p), texture2D(later, p), day) * vec4(vec3(power), 1.0); }`;
 const END = '\n#include <colorspace_fragment>\n}';
@@ -58,9 +58,9 @@ export async function createHouse(lab, projects) {
     c.font = `600 ${0.38 * unit}px ${FONT}`; c.fillStyle = '#ffdca6'; c.fillText(t(de, en), board.width / 2, board.height * 0.815);
   }
   // what the house stands for, beside the name on the roof
-  const [slogan, sloganMap] = canvas(1024, 420), slogans = flat(4.2, 1.722, new T.MeshBasicMaterial({ map: sloganMap, transparent: true, toneMapped: false })); slogans.position.set(6.85, 12.5, -0.68); lab.equipment.add(slogans);
+  const [slogan, sloganMap] = canvas(2048, 150), slogans = flat(10.3, 0.754, new T.MeshBasicMaterial({ map: sloganMap, transparent: true, toneMapped: false })); slogans.position.set(-3.95, 11.6, -0.62); lab.equipment.add(slogans);
   function paint() {
-    rooms.forEach((r) => r.paint()); const c = slogan.getContext('2d'); c.clearRect(0, 0, 1024, 420); c.shadowBlur = 0; c.fillStyle = '#14181a'; c.beginPath(); c.roundRect(4, 4, 1016, 412, 26); c.fill(); c.font = `680 104px ${FONT}`; c.textBaseline = 'middle'; c.fillStyle = '#ffdca6'; c.shadowColor = 'rgba(255,200,120,.7)'; c.shadowBlur = 18; [t('Labor', 'Laboratory'), t('Daten', 'Data'), t('Automatisierung', 'Automation')].forEach((w, k) => c.fillText(w, 56, 84 + k * 128)); sloganMap.needsUpdate = true; lab.touch();
+    rooms.forEach((r) => r.paint()); const c = slogan.getContext('2d'); c.clearRect(0, 0, 2048, 150); c.shadowBlur = 0; c.fillStyle = '#14181a'; c.beginPath(); c.roundRect(4, 4, 2040, 142, 22); c.fill(); c.font = `680 98px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#ffdca6'; c.shadowColor = 'rgba(255,200,120,.7)'; c.shadowBlur = 18; [t('Labor', 'Laboratory'), t('Daten', 'Data'), t('Automatisierung', 'Automation')].forEach((w, k) => c.fillText(w, [300, 868, 1548][k], 80)); sloganMap.needsUpdate = true; lab.touch();
   }
 
   // glass: mirrors a little of the evening sky
@@ -102,6 +102,6 @@ export async function createHouse(lab, projects) {
 
   return { parts: [...rooms.flatMap((r) => [r.group, r.sign])], hover(i) { rooms.forEach((r, k) => { r.hover = k + 1 === i; }); },
     /** Evening falls: one room after the other switches its light on. */
-    async wakeUp() { const order = [3, 0, 5, 1, 4, 2]; await m.play(async () => { await m.wait(0.35); for (const i of order) { m.tween(0.5, (e, x) => { rooms[i].on = x < 0.25 ? x * 2.4 : x < 0.4 ? 0.25 : e; }).catch(() => {}); await m.wait(0.24); } await m.wait(0.6); }); rooms.forEach((r) => { r.on = 1; }); },
-    show: (i) => m.play(async () => { rooms.forEach((r) => { r.on = Math.max(r.on, 0.999); }); const to = FLOOR(i ? Math.floor((i - 1) / 2) : 2), from = lift.position.y; if (Math.abs(to - from) > 0.01) await m.tween(0.9 + Math.abs(to - from) / 3, (e) => { lift.position.y = from + (to - from) * e; }); }) };
+    async wakeUp() { const order = [3, 0, 5, 6, 1, 4, 2]; await m.play(async () => { await m.wait(0.35); for (const i of order) { m.tween(0.5, (e, x) => { rooms[i].on = x < 0.25 ? x * 2.4 : x < 0.4 ? 0.25 : e; }).catch(() => {}); await m.wait(0.24); } await m.wait(0.6); }); rooms.forEach((r) => { r.on = 1; }); },
+    show: (i) => m.play(async () => { rooms.forEach((r) => { r.on = Math.max(r.on, 0.999); }); const to = FLOOR(i === ROOF + 1 ? 0 : i ? Math.floor((i - 1) / 2) : 2), from = lift.position.y; if (Math.abs(to - from) > 0.01) await m.tween(0.9 + Math.abs(to - from) / 3, (e) => { lift.position.y = from + (to - from) * e; }); }) };
 }

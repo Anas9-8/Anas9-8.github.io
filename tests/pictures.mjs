@@ -9,13 +9,14 @@ const [W, H] = (env.SIZE ?? '1200x630').split('x').map(Number), plate = env.PLAT
 const ROOM = [[0.42, 1.62, 2.7], [0.12, 1.33, -0.4], [3.55, 1.72], 50];
 // page, title, line below it, camera: [from, to, [width, height] in metres, angle of view]
 const PAGES = [
-  ['', 'Anas Haj Naeif', 'Labor, Daten, Automatisierung: sechs Projekte hinter sechs Fenstern', [[2.2, 2.6, 22], [0, 6.35, 0], [20.4, 14.6], 42]],
+  ['', 'Anas Haj Naeif', 'Labor, Daten, Automatisierung: sieben Projekte hinter sieben Fenstern', [[2.2, 2.6, 22], [0, 7, 0], [20.4, 15.8], 42]],
   ['rechnungen', 'Rechnungseingang', 'Welche Rechnung ist gefälscht? UiPath und n8n prüfen mit neun Regeln', ROOM],
   ['labor', 'Virtual Lab', 'Ein Laborprotokoll zum Zuschauen, jeder Schritt mit Quelle', ROOM],
   ['aria', 'ARIA', 'Darf dieses Gerät heute messen?', ROOM],
   ['dokumente', 'Document Agent', 'Woher weiß die KI das? Jede Antwort zeigt ihren Beleg', ROOM],
   ['biosamples', 'biosamples-mcp', 'Was ist in diesem Röhrchen?', ROOM],
   ['healthalliance', 'HealthAlliance', 'Wen ruft das Team nach der Entlassung zuerst an?', ROOM],
+  ['plan-to-package', 'Plan to Package', 'Passt der Ordner zum Plan? Prüfen, nachfragen, verpacken', ROOM],
 ];
 const STYLE = `.lab{height:${H}px!important}.view{position:fixed!important;inset:0!important;width:${W}px!important;height:${H}px!important;z-index:50}.view>:not(canvas),.now,.side,.route,.names,.lens,header{display:none!important}html{overflow:hidden}
 .plate{position:fixed;z-index:60;left:0;right:0;bottom:0;padding:130px 48px 32px;background:linear-gradient(transparent,rgba(6,12,16,.92));color:#fff;font:700 58px/1.1 Archivo;letter-spacing:-.01em}.plate small{display:block;font:500 29px/1.35 Archivo;margin-top:8px;color:#dbe6ea}`;
