@@ -13,7 +13,7 @@ const PLACE = (i) => ({ x: i % 2 ? 5.35 : -5.35, floor: 7.5 - 3.5 * Math.floor(i
 export const viewOf = (i) => { const { x, floor } = PLACE(i); return [[x * 0.72, floor + 1.75, 7], [x, floor + 1.72, GLASS], [9.9, 4.7], 42]; };
 const PHONE = Math.min(innerWidth, innerHeight) < 600, SLIM = PHONE || innerWidth < 1100, TALL = PHONE ? 1.32 : 1.2;   // height of a sign in metres. A phone has room for the name alone, but larger
 /** Where the link "click here" stands: outside, beside the window, so that the room stays visible. On a phone or tablet the building fills the screen, there it stands small in the outer corner. */
-export const doorOf = (i) => { const { x, floor } = PLACE(i); const out = Math.sign(x); return SLIM ? { at: [out * 9.25, floor + 0.95, 0.1], side: -out } : { at: [out * 9.5, floor + 1.25, 0], side: out }; };
+export const doorOf = (i) => { const { x, floor } = PLACE(i); const out = Math.sign(x); return SLIM ? { at: [out * 9.25, floor + 0.95, 0.1], side: -out } : { at: [out * 9.5, floor + 1.25, 0], side: out, loose: true }; };
 export const OVERVIEW = [[2.2, 2.6, 22], [0, 5.9, 0], PHONE ? [18.6, 13.6] : SLIM ? [20.4, 14] : [22.6, 15.3], 42];
 
 const SHOW = `uniform sampler2D map, later; uniform float day, power; vec4 at(vec2 p) { return mix(texture2D(map, p), texture2D(later, p), day) * vec4(vec3(power), 1.0); }`;
@@ -93,7 +93,7 @@ export async function createHouse(lab, projects) {
   lab.tick((dt) => {
     const { sun, ceiling, city, accent } = lab.state, k = 1 - Math.exp(-dt * 5); if (sun > 0 && !asked) wake(); const wanted = ready ? Math.min(1, sun) : 0; day += (wanted - day) * k; if (Math.abs(wanted - day) < 0.002) day = wanted;
     const light = (0.4 + 0.72 * Math.min(1.2, ceiling)) * (1 - 0.1 * day);
-    for (const r of rooms) { r.glow = (r.glow ?? 0) + ((r.hover ? 1.22 : 1) - (r.glow ?? 0)) * k; r.day.value = day; r.power.value = Math.max(0.04, r.on * light * r.glow); r.face.material.color.setScalar(Math.min(1, r.on * (1 - 0.2 * day))); r.letters.material.opacity = Math.min(1, 0.25 + r.on) * (1 - 0.1 * day); }
+    for (const r of rooms) { const goal = r.hover ? 1.12 : 1; r.glow = (r.glow ?? 0) + (goal - (r.glow ?? 0)) * k; if (Math.abs(goal - r.glow) < 0.004) r.glow = goal; r.day.value = day; r.power.value = Math.max(0.04, r.on * light * r.glow); r.face.material.color.setScalar(Math.min(1, r.on * (1 - 0.2 * day))); r.letters.material.opacity = Math.min(1, 0.25 + r.on) * (1 - 0.1 * day); }
     treeDay.value = day; treePower.value = day + (1 - day) * (0.3 + 0.34 * Math.min(1.5, accent) + 0.3 * city);
     trees.forEach((o) => { o.rotation.y = Math.atan2(lab.camera.position.x - o.position.x, lab.camera.position.z - o.position.z) * 0.8; });
     const now = [day, ...rooms.map((r) => r.power.value), treePower.value].map((v) => v.toFixed(3)).join(); if (now !== before) { before = now; lab.touch(); }
