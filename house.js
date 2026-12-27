@@ -11,10 +11,10 @@ const WIDE = 7.5, HIGH = 3, GLASS = -1.35;                    // size of a glass
 const PLACE = (i) => ({ x: i % 2 ? 5.35 : -5.35, floor: 7.5 - 3.5 * Math.floor(i / 2) });   // from top left to bottom right
 /** Camera for one room: a little from the side of the entrance, so that the depth of the room is visible. */
 export const viewOf = (i) => { const { x, floor } = PLACE(i); return [[x * 0.72, floor + 1.75, 7], [x, floor + 1.72, GLASS], [9.9, 4.7], 42]; };
-const PHONE = Math.min(innerWidth, innerHeight) < 600, TALL = PHONE ? 1.32 : 1.2;   // height of a sign in metres. A phone has room for the name alone, but larger
-/** Where the button "click here" stands: low in the window, on a phone right between two signs. */
-export const doorOf = (i) => { const { x, floor } = PLACE(i); return PHONE ? { at: [x, floor + 1.09, 0.1], middle: true } : { at: [x, floor - 0.05, -0.6], gap: 4 }; };
-export const OVERVIEW = [[2.2, 2.6, 22], [0, 5.9, 0], PHONE ? [18.6, 13.6] : [20.4, 14], 42];
+const PHONE = Math.min(innerWidth, innerHeight) < 600, SLIM = PHONE || innerWidth < 1100, TALL = PHONE ? 1.32 : 1.2;   // height of a sign in metres. A phone has room for the name alone, but larger
+/** Where the link "click here" stands: outside, beside the window, so that the room stays visible. On a phone or tablet the building fills the screen, there it stands small in the outer corner. */
+export const doorOf = (i) => { const { x, floor } = PLACE(i); const out = Math.sign(x); return SLIM ? { at: [out * 9.25, floor + 0.95, 0.1], side: -out } : { at: [out * 9.5, floor + 1.25, 0], side: out }; };
+export const OVERVIEW = [[2.2, 2.6, 22], [0, 5.9, 0], PHONE ? [18.6, 13.6] : SLIM ? [20.4, 14] : [22.6, 15.3], 42];
 
 const SHOW = `uniform sampler2D map, later; uniform float day, power; vec4 at(vec2 p) { return mix(texture2D(map, p), texture2D(later, p), day) * vec4(vec3(power), 1.0); }`;
 const END = '\n#include <colorspace_fragment>\n}';
