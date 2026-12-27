@@ -48,6 +48,7 @@
 /* arrow pad for people who do not want to drag */
 .pad{position:absolute;right:1rem;bottom:1rem;height:6.6rem;display:grid;grid-template:1fr 1fr/repeat(3,2.7rem);gap:.3rem;padding:.45rem;z-index:2}
 .pad button{border:0;border-radius:9px;background:rgba(255,255,255,.1);font-size:1.15rem;font-weight:700;line-height:1}.pad button:hover{background:rgba(255,255,255,.24)}
+.pad .walk{display:flex;align-items:center;justify-content:center;gap:.25rem;padding:0;background:rgba(88,214,176,.22)}.pad .walk kbd{font:inherit;font-size:.95rem;line-height:1;padding:.18rem .32rem;border-radius:5px;background:#fff;color:#0c1216}.pad .walk[data-on]{background:var(--go);color:#06231b}@media(hover:none),(pointer:coarse),(max-width:760px),(max-height:520px){.pad .walk kbd{display:none}}@media(min-width:761px) and (min-height:521px){.pad:has(.walk){grid-template-columns:repeat(3,3.3rem)}.lab:has(.pad .walk) .route.wide{right:calc(3*3.3rem + 3.1rem)}}
 /* names over the things */
 .ways{position:absolute;right:1rem;bottom:8.3rem;margin:0;padding:.4rem .8rem;border-radius:99px;background:rgba(9,17,22,.82);color:#fff;font-weight:600;font-size:1rem;pointer-events:none;z-index:2;transition:opacity .8s 7s}.lab:has(.side) .ways{bottom:13.2rem}[data-looked] .ways{opacity:0}.lab:not([data-station="0"]) .ways{display:none}@media(max-width:1000px),(max-height:520px),(hover:none),(pointer:coarse){.ways{display:none}}
 .tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}

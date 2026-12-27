@@ -190,16 +190,39 @@ export async function createLab(holder, { room, start = { from: [0.5, 1.5, 2.95]
   // Looking around needs no button: the place of the mouse on the screen says where one looks. Middle is straight ahead, further left is further left.
   // The same place always shows the same view, over names, rooms and panels too, and nothing moves while the hand rests. The turn is kept apart from the place of the camera (stand, gaze), so flights, wheel and arrows go on underneath.
   const lean = new T.Vector2(), want = new T.Vector2(), stand = new T.Vector3(), gaze = new T.Vector3(), turnBy = new T.Spherical(), MOST_X = inside ? 0.6 : 0.3, MOST_Y = inside ? 0.2 : 0.1; let leaning = false, hand = null, steered = -1e4;
+  // Over a panel nothing turns. Whoever reaches quickly for a panel wants to press something there: the view waits. Only if the hand then rests on the picture, the view glides after it, and stops gliding as soon as the hand goes on.
+  let before = null, swift = 0, later = 0, owes = false; const halt = () => { if (later < 0) want.copy(lean); clearTimeout(later); later = 0; }, forget = () => { halt(); owes = false; hand = before = null; swift = 0; };
+  /** Does the hand fly towards a panel? */
+  function reaches(x, y, dx, dy) {
+    const long = Math.hypot(dx, dy) || 1; for (const n of (holder.closest('.lab') ?? holder).querySelectorAll('.pane')) { const r = n.getBoundingClientRect(); if (!r.width) continue; for (let s = 0; s <= 1000; s += 40) { const a = x + (dx / long) * s, b = y + (dy / long) * s; if (a > r.left && a < r.right && b > r.top && b < r.bottom) return true; } } return false;
+  }
   holder.addEventListener('pointermove', (e) => {
-    if (e.pointerType === 'touch' || calm.matches) return; const from = hand; hand = [e.clientX, e.clientY]; if (!from || e.buttons) return;
-    const r = holder.getBoundingClientRect(), near = closeness(); steered = performance.now(); holder.dataset.looked = 'yes';
+    if (e.pointerType === 'touch' || calm.matches) return; if (e.target.closest?.('.pane')) { forget(); return; } halt();
+    const last = before; before = [e.clientX, e.clientY, e.timeStamp]; let flies = false, starts = false;
+    if (last && !e.buttons) { const dx = e.clientX - last[0], dy = e.clientY - last[1]; swift += (Math.hypot(dx, dy) / T.MathUtils.clamp(e.timeStamp - last[2], 4, 40) - swift) * 0.5; starts = swift > 0.25 && reaches(e.clientX, e.clientY, dx, dy); flies = starts && swift > 0.9; }
+    if (flies) { hand = [e.clientX, e.clientY]; owes = true; } else turnTo(e, !starts);   // on the first bit of such a way view and mouse need not find together
+    if (e.buttons) owes = false; if (owes) later = setTimeout(glide, 210);
+  });
+  /** The way that was not followed, softly, up to the view that belongs to this place. */
+  function glide() {
+    const mine = later = -1 - performance.now(), x = want.x, y = want.y; let begin = 0; swift = 0;
+    requestAnimationFrame(function next(now) { if (later !== mine || !hand) return; begin ||= now; const part = T.MathUtils.smoothstep(now - begin, 0, 210), [a, b] = views(...hand); steered = performance.now(); want.set(x + (a - x) * part, y + (b - y) * part); if (part < 1) requestAnimationFrame(next); else { owes = false; later = 0; } });
+  }
+  /** The view that belongs to a place of the mouse. */
+  function views(x, y) {
+    const r = holder.getBoundingClientRect(), near = closeness();
     // turns quicker around the middle and calmer towards the edge, on both sides alike although the panel moves the middle
     const look = (v, start, size, off, most) => { const d = v - start - size / 2 + off, half = size / 2 + Math.sign(d) * off, u = T.MathUtils.clamp(d / Math.min(half, 1.25 * (size - half)), -1, 1); return u * (1.35 - 0.35 * u * u) * most * near; };
+    return [look(x, r.left, r.width, goal.x, MOST_X), look(y, r.top, r.height, goal.y, MOST_Y)];
+  }
+  function turnTo(e, find) {
+    const from = hand; hand = [e.clientX, e.clientY]; if (!from || e.buttons) return;
+    steered = performance.now(); holder.dataset.looked = 'yes'; const a = views(...from), b = views(...hand);
     // After a flight, or when the mouse comes in from the side, view and mouse do not agree yet. They find together while the hand moves, and never against the hand.
-    const turn = (now, a, b, most) => { const by = b - a, apart = a - now, most2 = Math.abs(by) * (apart * by < 0 ? 0.7 : 1); return T.MathUtils.clamp(now + by + T.MathUtils.clamp(apart, -most2, most2), -most, most); };
-    want.set(turn(want.x, look(from[0], r.left, r.width, goal.x, MOST_X), look(e.clientX, r.left, r.width, goal.x, MOST_X), MOST_X), turn(want.y, look(from[1], r.top, r.height, goal.y, MOST_Y), look(e.clientY, r.top, r.height, goal.y, MOST_Y), MOST_Y));
-  });
-  holder.addEventListener('pointerleave', () => { hand = null; });
+    const turn = (now, a, b, most) => { const by = b - a, apart = find ? a - now : 0, most2 = Math.abs(by) * (apart * by < 0 ? 0.7 : 1); return T.MathUtils.clamp(now + by + T.MathUtils.clamp(apart, -most2, most2), -most, most); };
+    want.set(turn(want.x, a[0], b[0], MOST_X), turn(want.y, a[1], b[1], MOST_Y));
+  }
+  holder.addEventListener('pointerleave', forget);
   /** Close to a thing the same movement turns less. */
   function closeness() { return T.MathUtils.clamp((leaning ? stand : camera.position).distanceTo(leaning ? gaze : controls.target) / 2.4, 0.25, 1); }
   /** Back to the camera without the turn. The next picture puts it on again. */
