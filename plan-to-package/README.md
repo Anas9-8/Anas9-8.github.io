@@ -36,7 +36,7 @@ It ends with 0 if the package is complete, with 2 if something is open and with 
 
 ## Tests
 
-`node --test tests/plan.test.mjs` runs 15 tests. Two finished packages were also checked with the official [rocrate-validator](https://github.com/crs4/rocrate-validator): all 38 required checks pass. One recommendation stays open, because the tool does not ask for the institution of the author.
+`node --test tests/plan.test.mjs` runs 15 tests. Two finished packages were also checked with the official [rocrate-validator](https://github.com/crs4/rocrate-validator): unpacked, all 38 required checks pass. (On Windows, version 0.14.0 of the validator does not find files in subfolders of a ZIP, so unpack the package first.) One recommendation stays open, because the tool does not ask for the institution of the author.
 
 ## Files
 
