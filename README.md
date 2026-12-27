@@ -44,4 +44,4 @@ Rooms, furniture and tools are built in Blender. Sun, evening sky, ceiling light
 - All people, companies, documents and measurements in the examples are invented, except the public research records shown by biosamples-mcp, the TREC tables in Plan to Package and the public training data of HealthAlliance.
 - Nothing here is in productive or clinical use.
 
-Built with the help of AI tools. 3D: three.js and meshoptimizer (MIT), Blender, surfaces and light from Poly Haven (CC0). Font: Archivo (OFL).
+Built with the help of AI tools. 3D: three.js and meshoptimizer (MIT), Blender, surfaces and light from Poly Haven (CC0). Window view of Plan to Package: photos of Heidelberg from Wikimedia Commons by salomon10 (evening, CC BY 2.0) and Stephan van Helden (day, CC BY-SA 4.0), adjusted. Font: Archivo (OFL).

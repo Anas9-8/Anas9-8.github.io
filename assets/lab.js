@@ -189,7 +189,7 @@ export async function createLab(holder, { room, start = { from: [0.5, 1.5, 2.95]
   }
   // Looking around needs no button: the place of the mouse on the screen says where one looks. Middle is straight ahead, further left is further left.
   // The same place always shows the same view, over names, rooms and panels too, and nothing moves while the hand rests. The turn is kept apart from the place of the camera (stand, gaze), so flights, wheel and arrows go on underneath.
-  const lean = new T.Vector2(), want = new T.Vector2(), stand = new T.Vector3(), gaze = new T.Vector3(), turnBy = new T.Spherical(), MOST_X = inside ? 0.78 : 0.3, MOST_Y = inside ? 0.3 : 0.1; let leaning = false, hand = null, steered = -1e4;
+  const lean = new T.Vector2(), want = new T.Vector2(), stand = new T.Vector3(), gaze = new T.Vector3(), turnBy = new T.Spherical(), MOST_X = inside ? 0.6 : 0.3, MOST_Y = inside ? 0.2 : 0.1; let leaning = false, hand = null, steered = -1e4;
   holder.addEventListener('pointermove', (e) => {
     if (e.pointerType === 'touch' || calm.matches) return; const from = hand; hand = [e.clientX, e.clientY]; if (!from || e.buttons) return;
     const r = holder.getBoundingClientRect(), near = closeness(); steered = performance.now(); holder.dataset.looked = 'yes';

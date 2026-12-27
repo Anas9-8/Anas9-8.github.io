@@ -8,7 +8,7 @@ import { onLanguage, t } from './assets/site.js';
 
 const BASE = new URL('./assets/rooms/haus/', import.meta.url), FONT = 'Archivo, system-ui, sans-serif';
 const WIDE = 7.5, HIGH = 3, GLASS = -1.35;                    // size of a glass front and its place behind the edge of the balcony, in metres
-const ROOF = 6, PLACE = (i) => (i === ROOF ? { x: 5.35, floor: 11 } : { x: i % 2 ? 5.35 : -5.35, floor: 7.5 - 3.5 * Math.floor(i / 2) });   // from top left to bottom right, the seventh room stands on the roof
+const ROOF = 6, PLACE = (i) => (i === ROOF ? { x: -5.35, floor: 11 } : { x: i % 2 ? 5.35 : -5.35, floor: 7.5 - 3.5 * Math.floor(i / 2) });   // from top left to bottom right, the seventh room stands on the roof on the left, the name on the right
 /** Camera for one room: a little from the side of the entrance, so that the depth of the room is visible. */
 export const viewOf = (i) => { const { x, floor } = PLACE(i); return [[x * 0.72, floor + 1.75, 7], [x, floor + 1.72, GLASS], [9.9, 4.7], 42]; };
 const PHONE = Math.min(innerWidth, innerHeight) < 600, SLIM = PHONE || innerWidth < 1100, TALL = PHONE ? 1.32 : 1.2;   // height of a sign in metres. A phone has room for the name alone, but larger
@@ -58,7 +58,7 @@ export async function createHouse(lab, projects) {
     c.font = `600 ${0.38 * unit}px ${FONT}`; c.fillStyle = '#ffdca6'; c.fillText(t(de, en), board.width / 2, board.height * 0.815);
   }
   // what the house stands for, beside the name on the roof
-  const [slogan, sloganMap] = canvas(2048, 150), slogans = flat(10.3, 0.754, new T.MeshBasicMaterial({ map: sloganMap, transparent: true, toneMapped: false })); slogans.position.set(-3.95, 11.6, -0.62); lab.equipment.add(slogans);
+  const [slogan, sloganMap] = canvas(2048, 150), slogans = flat(10.3, 0.754, new T.MeshBasicMaterial({ map: sloganMap, transparent: true, toneMapped: false })); slogans.position.set(3.95, 11.6, -0.62); lab.equipment.add(slogans);
   function paint() {
     rooms.forEach((r) => r.paint()); const c = slogan.getContext('2d'); c.clearRect(0, 0, 2048, 150); c.shadowBlur = 0; c.fillStyle = '#14181a'; c.beginPath(); c.roundRect(4, 4, 2040, 142, 22); c.fill(); c.font = `680 98px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#ffdca6'; c.shadowColor = 'rgba(255,200,120,.7)'; c.shadowBlur = 18; [t('Labor', 'Laboratory'), t('Daten', 'Data'), t('Automatisierung', 'Automation')].forEach((w, k) => c.fillText(w, [300, 868, 1548][k], 80)); sloganMap.needsUpdate = true; lab.touch();
   }
