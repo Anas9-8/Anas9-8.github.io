@@ -171,7 +171,7 @@ export async function createLab(holder, { room, start = { from: [0.5, 1.5, 2.95]
   }
   /** Flies so close that an area of size [width, height] in metres just fits into the part of the picture without panels. */
   function frame([from, target, size, angle], free, seconds) {
-    wide = angle ?? 0; const W = holder.clientWidth, H = holder.clientHeight, f = free ?? { left: 0, right: W, top: 0, bottom: H };
+    delete holder.dataset.walked; wide = angle ?? 0; const W = holder.clientWidth, H = holder.clientHeight, f = free ?? { left: 0, right: W, top: 0, bottom: H };
     // The square in front of the building is not endless. Where a narrow screen would need more distance, a wider lens shows the whole house.
     if (!inside) wide = Math.max(wide, T.MathUtils.radToDeg(2 * Math.atan(Math.max(size[0] / camera.aspect / (f.right - f.left) * W, size[1] / (f.bottom - f.top) * H) / 2 / (ROOM.max.z - 0.4))));
     const tall = Math.tan(T.MathUtils.degToRad(lens() / 2));
@@ -210,6 +210,47 @@ export async function createLab(holder, { room, start = { from: [0.5, 1.5, 2.95]
     at.copy(gaze).sub(stand); const flat = Math.hypot(at.x, at.z) || 1, step = lean.x * (inside ? 0.2 * closeness() : 5);   // a small step to the same side shows the depth
     turnBy.setFromVector3(at); camera.position.x -= step * at.z / flat; camera.position.z += step * at.x / flat; camera.position.clamp(at.copy(ROOM.min).add(LEAST), to.copy(ROOM.max).sub(MOST));
     turnBy.theta -= lean.x; turnBy.phi = T.MathUtils.clamp(turnBy.phi + lean.y, 0.6, 2.6); controls.target.copy(camera.position).add(at.setFromSpherical(turnBy)); camera.lookAt(controls.target);
+  }
+  // Walking: W A S D (by the place of the key, so every keyboard language works) or a click on the floor. The way one looks is ahead.
+  const legs = { x: 0, z: 0 }, stride = new T.Vector2(), pair = new T.Vector2(), CELL = 0.1, EYES = 1.6; let plan = null, wander = false;
+  /** Which squares of the floor carry furniture or walls, taken once from the room itself. */
+  function floorPlan() {
+    const w = Math.ceil((ROOM.max.x - ROOM.min.x) / CELL), d = Math.ceil((ROOM.max.z - ROOM.min.z) / CELL), full = new Uint8Array(w * d), p = [new T.Vector3(), new T.Vector3(), new T.Vector3()], box = new T.Box3(); glb.scene.updateMatrixWorld(true);
+    glb.scene.traverse((m) => {
+      if (!m.isMesh) return; const pos = m.geometry.attributes.position, index = m.geometry.index, n = index ? index.count : pos.count;
+      for (let i = 0; i < n; i += 3) {
+        for (let k = 0; k < 3; k++) p[k].fromBufferAttribute(pos, index ? index.getX(i + k) : i + k).applyMatrix4(m.matrixWorld); box.setFromPoints(p); if (box.max.y < ROOM.min.y + 0.25 || box.min.y > ROOM.min.y + 1.7) continue;
+        const cell = (v, from, most) => T.MathUtils.clamp(Math.floor((v - from) / CELL), 0, most - 1); for (let z = cell(box.min.z, ROOM.min.z, d); z <= cell(box.max.z, ROOM.min.z, d); z++) for (let x = cell(box.min.x, ROOM.min.x, w); x <= cell(box.max.x, ROOM.min.x, w); x++) full[z * w + x] = 1;
+      }
+    });
+    for (const [x0, z0, x1, z1] of info.keep ?? []) for (let z = Math.floor((z0 - ROOM.min.z) / CELL); z < (z1 - ROOM.min.z) / CELL; z++) for (let x = Math.floor((x0 - ROOM.min.x) / CELL); x < (x1 - ROOM.min.x) / CELL; x++) if (x >= 0 && z >= 0 && x < w && z < d) full[z * w + x] = 1;   // places with nothing to see
+    return { w, d, full };
+  }
+  /** Is there room for a person here? */
+  function free(x, z) {
+    plan ??= floorPlan(); if (x < ROOM.min.x + 0.3 || x > ROOM.max.x - 0.3 || z < ROOM.min.z + 0.9 || z > ROOM.max.z - 0.3) return false;
+    const cx = Math.floor((x - ROOM.min.x) / CELL), cz = Math.floor((z - ROOM.min.z) / CELL); for (let j = -4; j <= 4; j++) for (let i = -4; i <= 4; i++) { if (i * i + j * j > 18) continue; const a = cx + i, b = cz + j; if (a >= 0 && b >= 0 && a < plan.w && b < plan.d && plan.full[b * plan.w + a]) return false; } return true;
+  }
+  const EYE = () => Math.min(ROOM.min.y + EYES, ROOM.max.y - 0.4);
+  function walk(x, z) { legs.x = x; legs.z = z; if (x || z) { wander = true; zoom = 0; holder.dataset.moved = 'yes'; holder.dataset.walked = 'yes'; } }
+  const facing = () => Math.atan2(controls.target.x - camera.position.x, camera.position.z - controls.target.z);   // 0 is straight into the room. Nobody ends up in front of the bare wall behind.
+  /** One step of the walk, before the turn of the head is put on. */
+  function step(dt) {
+    stride.lerp(pair.set(legs.x, legs.z).multiplyScalar(1 / Math.max(1, Math.hypot(legs.x, legs.z))), 1 - Math.exp(-dt * 9)); if (!legs.x && !legs.z && stride.length() < 0.01) { stride.set(0, 0); wander = false; } if (!wander) return;
+    if (flight) { flight.ready(); flight = null; }
+    at.copy(controls.target).sub(camera.position).applyAxisAngle(camera.up, -T.MathUtils.clamp(lean.x * Math.min(1, stride.length()) * 0.9 * dt, Math.min(0, -0.7 - facing()), Math.max(0, 0.7 - facing())));   // whoever looks to the side while walking walks a curve
+    const turn = Math.atan2(at.x, -at.z) + lean.x, s = Math.sin(turn), c = Math.cos(turn), dx = (s * stride.y + c * stride.x) * 1.7 * dt, dz = (-c * stride.y + s * stride.x) * 1.7 * dt, p = camera.position, out = free(p.x, p.z);
+    // Whoever stands close over a table may leave it. Along a wall or a table one slides on.
+    if (!out) { const x = T.MathUtils.clamp(p.x + dx, ROOM.min.x + 0.3, ROOM.max.x - 0.3), z = T.MathUtils.clamp(p.z + dz, ROOM.min.z + 0.9, ROOM.max.z - 0.3); p.x = x; p.z = z; } else { if (free(p.x + dx, p.z)) p.x += dx; if (free(p.x, p.z + dz)) p.z += dz; }
+    const k = 1 - Math.exp(-dt * 3), flat = Math.hypot(at.x, at.z) || 1; p.y += (EYE() - p.y) * k; to.set(at.x / flat * 2.4, -0.35, at.z / flat * 2.4); controls.target.copy(p).add(at.lerp(to, k));
+  }
+  /** What lies under a place of the screen: the point in the room, or null. */
+  const ray = new T.Raycaster(), spot = new T.Vector2();
+  function pick(x, y) { const r = renderer.domElement.getBoundingClientRect(); ray.setFromCamera(spot.set(((x - r.left) / r.width) * 2 - 1, 1 - ((y - r.top) / r.height) * 2), camera); return ray.intersectObjects([glb.scene, equipment], true).find((h) => h.object.visible)?.point.clone() ?? null; }
+  /** Walks to a point: onto the floor there, or in front of the thing that was clicked. */
+  function walkTo(point) {
+    const eye = camera.position.clone(), back = eye.clone().sub(point).setY(0), far = back.length(); if (far < 0.05) return; back.divideScalar(far); const floor = point.y < ROOM.min.y + 0.15;
+    for (let d = floor ? 0 : 1.1; d < far; d += 0.1) { const x = point.x + back.x * d, z = point.z + back.z * d; if (!free(x, z)) continue; const y = EYE(), look = floor ? [x - back.x * 2.4, y - 0.35, z - back.z * 2.4] : [point.x, T.MathUtils.clamp(point.y, y - 0.9, y + 0.5), point.z]; holder.dataset.walked = 'yes'; return focus([x, y, z], look, T.MathUtils.clamp((far - d) / 1.8, 0.7, 2)); }
   }
   // The wheel moves closer and further away in one glide. At the outer end, and as soon as the page is scrolled, it belongs to the page.
   let turned = 0, page = false;
@@ -268,6 +309,7 @@ export async function createLab(holder, { room, start = { from: [0.5, 1.5, 2.95]
     if (now - lit > 110 && (!mixed || GROUPS.some((g) => shown[g] !== wanted[g]) || shown.colour.getHexString() !== hue.set(state.colour).getHexString())) { if (mixed) hold(now - lit > 500 ? 0.7 : 0.25); lit = now; Object.assign(shown, wanted); shown.colour.set(state.colour); } mix();
     plain();
     if (flight) { flight.t = Math.min(1, flight.t + dt / flight.seconds); const s = flight.t, e = s * s * s * (10 - 15 * s + 6 * s * s), v = flight.seconds * s * (1 - s * s * (6 - 8 * s + 3 * s * s)); camera.position.lerpVectors(flight.a, flight.b, e).addScaledVector(flight.va, v); controls.target.lerpVectors(flight.c, flight.d, e).addScaledVector(flight.vc, v); if (flight.t === 1) { const f = flight; flight = null; f.ready(); } }
+    if (wander) step(dt);
     if (shift.distanceTo(goal) > 0.3) { shift.lerp(goal, k); if (shift.distanceTo(goal) <= 0.3) shift.copy(goal); view(); }
     if (Math.abs(camera.fov - lens()) > 0.01) { camera.fov += (lens() - camera.fov) * k; if (Math.abs(camera.fov - lens()) <= 0.01) camera.fov = lens(); camera.updateProjectionMatrix(); }
     if (zoom) { const d = camera.position.distanceTo(controls.target), next = d + (zoom - d) * (calm.matches ? 1 : 1 - Math.exp(-dt * 9)); camera.position.sub(controls.target).setLength(next).add(controls.target); if (Math.abs(zoom - next) < 0.002 * next) zoom = 0; }
@@ -298,9 +340,10 @@ export async function createLab(holder, { room, start = { from: [0.5, 1.5, 2.95]
   });
   /** Prepares every kind of picture once while the loading screen is still up, so the first close-up does not have to wait. */
   function warm() {
+    if (inside) plan = floorPlan();
     const hidden = [], outside = []; equipment.traverse((o) => { if (!o.visible) { hidden.push(o); o.visible = true; } if (o.isMesh && o.frustumCulled) { outside.push(o); o.frustumCulled = false; } });   // things that appear later are prepared now
     mix(); aimSun(); renderer.render(scene, camera); blurred(scene, camera, glb.scene, city, equipment, 0.01); renderer.render(scene, camera); if (exact) { photo.begin(mixed, 0); photo.expose(1, { blur: 0, sunDir: SUN, aim, sunShare: 0, sunShadow: 0, view }); photo.stop(); }
     for (const o of hidden) o.visible = false; for (const o of outside) o.frustumCulled = true; cast = ''; holder.dataset.status = 'ready';
   }
-  return { T, scene, equipment, camera, controls, renderer, info, state, walls: glb.scene, touch: () => { version++; }, warm, picture: loadPicture, focus, frame, nudge, tick: (f) => { ticks.add(f); return () => ticks.delete(f); }, setLight: (change) => Object.assign(state, change) };
+  return { T, scene, equipment, camera, controls, renderer, info, state, walls: glb.scene, touch: () => { version++; }, warm, picture: loadPicture, focus, frame, nudge, walk, walkTo, pick, free, tick: (f) => { ticks.add(f); return () => ticks.delete(f); }, setLight: (change) => Object.assign(state, change) };
 }

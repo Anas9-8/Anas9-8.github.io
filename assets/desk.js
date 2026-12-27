@@ -22,7 +22,7 @@ export function createDesk(view, lab) {
   }
   const ways = el('p', { class: 'ways' }); view.append(ways);
   function draw() {
-    ways.textContent = matchMedia('(prefers-reduced-motion: reduce)').matches ? t('Umsehen: ziehen oder Pfeile. Näher: Mausrad', 'Look around: drag or arrows. Closer: mouse wheel') : t('Umsehen: Maus bewegen. Näher: Mausrad', 'Look around: move the mouse. Closer: mouse wheel');
+    ways.textContent = matchMedia('(prefers-reduced-motion: reduce)').matches ? t('Umsehen: ziehen oder Pfeile. Näher: Mausrad', 'Look around: drag or arrows. Closer: mouse wheel') : lab.info.outside ? t('Umsehen: Maus bewegen. Näher: Mausrad', 'Look around: move the mouse. Closer: mouse wheel') : t('Gehen: W A S D oder Boden anklicken', 'Walk: W A S D or click the floor');
     desk.setAttribute('aria-label', t('Licht', 'Light')); desk.toggleAttribute('data-open', open);
     desk.replaceChildren(
       el('div', { class: 'moods' }, ...Object.entries(NAMES).map(([id, n]) => el('button', { type: 'button', 'data-mood': id, onclick: () => change({ ...MOODS[id], ...(id === 'abend' ? evening : { colour: evening.colour }) }, id) }, t(...n))),
@@ -35,5 +35,10 @@ export function createDesk(view, lab) {
     update();
   }
   onLanguage(draw); draw();
+  if (!lab.info.outside) {
+    const held = new Set(), WAYS = { KeyW: [0, 1], KeyS: [0, -1], KeyA: [-1, 0], KeyD: [1, 0] }, go = () => lab.walk(...[...held].reduce((s, k) => [s[0] + WAYS[k][0], s[1] + WAYS[k][1]], [0, 0])), stop = () => { if (held.size) { held.clear(); go(); } };
+    addEventListener('keydown', (e) => { if (!WAYS[e.code] || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input,textarea,select,[contenteditable]') || lab.renderer.domElement.getBoundingClientRect().bottom < 200) return; e.preventDefault(); held.add(e.code); go(); });
+    addEventListener('keyup', (e) => { if (held.delete(e.code)) go(); }); addEventListener('blur', stop); document.addEventListener('visibilitychange', stop);
+  }
   lab.renderer.domElement.addEventListener('keydown', (e) => { const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1], '+': [0, 0, 1], '-': [0, 0, -1] }[e.key]; if (k) { e.preventDefault(); lab.nudge(...k); } });
 }
