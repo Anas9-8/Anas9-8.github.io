@@ -271,6 +271,21 @@ visit('labor', '/labor/', {}, [...room(9, true), plan,
 glide('labor', '/labor/');
 phones('labor', '/labor/'); small('labor', '/labor/', async (p) => { await p.click('#next'); await station(p, 1); }); without3d('labor', '/labor/', async (p) => { equal(await p.locator('#steps li').count(), 21, 'steps as text'); });
 
+// ---- The band under the room: a first visitor must see that the program itself is below ----
+for (const path of ['/', '/rechnungen/', '/labor/', '/aria/', '/dokumente/', '/biosamples/', '/healthalliance/', '/plan-to-package/']) visit(`below ${path}`, path, { width: 1536, height: 730 }, [['the way to try it is in the first screen', async (p) => {
+  const seen = await p.locator('.echt a.go').boundingBox(); if (!seen || seen.y + seen.height > 730) throw new Error(`button not in the first screen: ${JSON.stringify(seen)}`);
+  const tall = () => p.evaluate(() => Math.round(document.querySelector('.lab').getBoundingClientRect().height)), before = await tall();
+  await p.click('.echt [data-gross]'); await wait(tall, (h) => h > before + 60, 'the room should fill the screen'); await p.click('.echt [data-gross]'); await wait(tall, (h) => h === before, 'the room should be small again');
+  const to = await p.getAttribute('.echt a.go', 'href'); await p.click('.echt a.go'); await wait(() => p.evaluate((q) => Math.round(document.querySelector(q).getBoundingClientRect().top), to), (y) => y < 200, `${to} should be on the screen`);
+}]]);
+for (const path of ['/', '/aria/', '/plan-to-package/']) visit(`below phone ${path}`, path, { width: 360, height: 640, phone: true }, [['the head line leads down to the program', async (p) => {
+  const b = await p.locator('header.top a.try').boundingBox(); if (!b || b.y + b.height > 80 || b.x + b.width > 360) throw new Error(`button not in the head line: ${JSON.stringify(b)}`);
+  const to = await p.getAttribute('header.top a.try', 'href'); await p.tap('header.top a.try'); await wait(() => p.evaluate((q) => Math.round(document.querySelector(q).getBoundingClientRect().top), to), (y) => y < 200, `${to} should be on the screen`); await noOverflow(p);
+}]]);
+visit('below aria values', '/aria/', {}, [['typed values below the room get a verdict', async (p) => {
+  await p.fill('#probewerte', '0,1 -0,2 0,3'); await p.click('#probe button'); await has(p, '#urteil', 'Gerät darf messen'); await p.fill('#probewerte', '3,5'); await p.click('#probe button'); await has(p, '#urteil', 'Gerät gestoppt'); await p.fill('#probewerte', 'abc'); await p.click('#probe button'); await has(p, '#urteil', 'keine Zahl');
+}]]);
+
 for (const job of jobs) await open(...job);
 await browser.close();
 console.log(`${passed} passed, ${failed} failed`);

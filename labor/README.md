@@ -4,7 +4,12 @@
 
 <p align="center">Turns the text of a laboratory protocol into a 3D procedure, step by step, <b>with the source of every step</b>.</p>
 
-<p align="center"><a href="https://anas9-8.github.io/labor/"><img src="demo.svg" height="48" alt="Open the 3D demo"></a></p>
+<p align="center"><a href="https://anas9-8.github.io/labor/"><img src="demo.svg" height="48" alt="Try it live in the browser"></a></p>
+
+> [!IMPORTANT]
+> **This is a working program, not only a 3D animation.**
+> **[▶ Try it yourself](https://anas9-8.github.io/labor/#eigenes)** – write your own protocol, one step per line, and see it shown step by step. No sign-up.
+> The 3D room above the tool explains how the process works.
 
 <p align="center"><code>JavaScript</code> <code>three.js</code> <code>Blender</code> <code>BPMN 2.0</code> <code>node:test</code></p>
 

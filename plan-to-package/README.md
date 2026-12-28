@@ -2,9 +2,14 @@
 
 <h1 align="center">Plan to Package: does the folder match the plan?</h1>
 
+> [!IMPORTANT]
+> **This is a working program, not only a 3D animation.**
+> **[▶ Try it yourself](https://anas9-8.github.io/plan-to-package/#eigene)** – choose a folder on your device, see what is missing and download the finished data package. Nothing is uploaded. No sign-up.
+> The 3D room above the tool explains how the process works.
+
 <p align="center">Compares a data management plan with the real files, asks about every gap and packs <b>an RO-Crate with a FAIR report</b>.</p>
 
-<p align="center"><a href="https://anas9-8.github.io/plan-to-package/"><b>Open the 3D archive</b></a> (German and English)</p>
+<p align="center"><a href="https://anas9-8.github.io/plan-to-package/"><b>Try it live</b></a> (German and English)</p>
 
 > [!TIP]
 > **Practise the job.** One folder contains mistakes on purpose. Find the files that must not enter the archive, then compare your choice with the reasons.

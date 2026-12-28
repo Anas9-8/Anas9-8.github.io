@@ -53,3 +53,6 @@ let saved = null;
 try { saved = localStorage.getItem('lang'); } catch { /* ignore */ }
 setLanguage(saved === 'en' || saved === 'de' ? saved : 'de');
 $('#lang')?.addEventListener('click', () => setLanguage(lang() === 'de' ? 'en' : 'de'));
+
+// A visitor who wants the room on the whole screen gets it, and can take it back.
+for (const b of document.querySelectorAll('[data-gross]')) b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(document.documentElement.classList.toggle('gross'))); scrollTo({ top: 0, behavior: 'instant' }); dispatchEvent(new Event('resize')); });

@@ -91,3 +91,17 @@
 .room header.top{background:#0c1216;border-color:#223038}.room header.top a,.room header.top .lang{color:#fff}.room header.top .lang{background:none;border-color:rgba(255,255,255,.5)}.room header.top .lang:hover{background:rgba(255,255,255,.15)}
 /* the plan of the project below the scene */
 .plan{margin:0}.plan img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}.plan .scroll{overflow-x:auto}.plan .scroll img{min-width:46rem}.plan figcaption{margin-top:.7rem;color:var(--muted)}
+
+/* The band under the room: it says that the program itself is below, and stays visible in the first screen. */
+.echt{background:#ffd36b;color:#171b34;border-block:3px solid #171b34;padding-block:.45rem}.echt .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.5rem}
+.echt p{margin:0;max-width:none;line-height:1.4}.echt p:first-child{flex:1 1 30rem}.echt b{display:block;font-size:1.12rem;font-stretch:112%}.echt .row{display:flex;flex-wrap:wrap;gap:.5rem}
+.echt .btn{border-color:#171b34;color:#171b34;background:transparent}.echt .btn.go{background:#171b34;color:#fff;font-size:1.1rem}.echt .btn.go:hover{background:#2d3a94}
+@media(min-width:761px) and (min-height:521px){html:not(.gross) .lab{height:calc(100dvh - 3.75rem - 6.75rem);min-height:500px}}
+/* The lower room leaves less height to the story, so the story is set a little tighter and nothing of it is cut off. */
+@media(min-width:761px) and (min-height:521px) and (max-height:900px){html:not(.gross) .desk .moods button{height:2.4rem}html:not(.gross) .now{top:4.8rem;max-height:calc(100% - 12rem);min-height:calc(100% - 12rem);padding-top:.6rem}html:not(.gross) .now :is(h1,h2){font-size:1.3rem;margin:0 0 .35rem}html:not(.gross) .now .count{font-size:.85rem}html:not(.gross) .now .why{font-size:.98rem;line-height:1.35}html:not(.gross) .now .play{padding-block:.45rem .6rem}html:not(.gross) .now :is(.play button){min-height:2.3rem}}
+.echt .an,html.gross .echt .aus{display:none}html.gross .echt .an{display:inline}
+@media(max-width:599px),(max-width:760px) and (min-height:521px){.echt{padding-block:.5rem}.echt p:first-child{flex-basis:100%;font-size:.9rem}.echt b{font-size:1.02rem}}
+@media(min-width:600px) and (max-height:520px){.echt p:first-child{flex-basis:20rem;font-size:.85rem}}
+/* On a phone the room keeps the whole screen; the way down to the program sits in the head line instead. */
+header.top .wrap a.try{display:none}
+@media(max-width:760px),(max-height:520px){header.top .wrap a.try{display:inline-flex;align-items:center;min-height:2.1rem;padding:0 .6rem;border-radius:6px;background:#ffd36b;color:#171b34;font-weight:750;white-space:nowrap}header.top .wrap{flex-wrap:nowrap;gap:.6rem}header.top .wrap a:not(.brand):not(.try){display:none}.brand{white-space:nowrap}.echt [data-gross]{display:none}}

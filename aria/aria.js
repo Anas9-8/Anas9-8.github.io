@@ -98,6 +98,8 @@ function own() {
   today = { kind: 'series', name: 'eigene', run: { own: true, z: values } }; return true;
 }
 $('#eigene').addEventListener('submit', (e) => { e.preventDefault(); if (own()) { render(); tour.go(3); } });
+// The same check below the room, where a visitor looks for it: the verdict appears right under the field.
+$('#probe').addEventListener('submit', (e) => { e.preventDefault(); $('#vals').value = $('#probewerte').value; if (own()) { render(); $('#urteil').scrollIntoView({ block: 'nearest' }); } else { $('#urteil').className = 'verdict'; $('#urteil').textContent = $('#valerr').textContent; } });
 
 const failText = () => t('Die Messdaten konnten nicht geladen werden. Prüfen Sie die Verbindung und laden Sie die Seite neu. Eigene Werte können Sie trotzdem prüfen.', 'The measurements could not be loaded. Check your connection and reload the page. You can still check your own values.');
 let failed = false;
